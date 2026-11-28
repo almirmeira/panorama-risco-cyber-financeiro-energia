@@ -824,6 +824,44 @@
     de escala global relevante a financeiro/energia foi localizado na janela recente (2026-10-13 a
     2026-10-28).
 
+### Atualização 2026-11-28 — varredura rotativa (grupo 0/5): detalhamento setorial do Microsoft MDDR 2026 (financeiro e energia)
+
+- **Dado:** o detalhamento setorial do *Microsoft Digital Defense Report 2026* (gráfico dos dez setores
+  mais afetados por volume de atividade de ameaça), pendente desde 2026-10-13 por depender de uma
+  cobertura isolada (MyABT), está **confirmado** nesta janela por convergência de múltiplas fontes que
+  reproduzem o mesmo gráfico: governo 27%, TI 17%, pesquisa/academia 14%, infraestrutura de comunicações
+  9%, transporte e ONGs 8% cada, base industrial de defesa 7%, manufatura crítica 5%, **setor financeiro
+  4%** e **energia 3%** — as duas últimas posições do ranking de dez setores. O recorte de energia não
+  constava anteriormente neste dossiê a partir desta fonte.
+  - Fonte 1 (primária, blog oficial da Microsoft que acompanha o lançamento do relatório): Microsoft.
+    *Preparing governments for an era of interconnected cyber risk*. 1º de outubro de 2026.
+    https://blogs.microsoft.com/on-the-issues/2026/10/01/preparing-governments-for-an-era-of-interconnected-cyber-risk/
+  - Fonte 2 (independente): MyABT. *Microsoft Digital Defense Report 2026: What Banks, Credit Unions, and
+    Lenders Should Do First*. 2026.
+    https://www.myabt.com/blog/microsoft-digital-defense-report-2026-financial-institutions
+  - Fonte 3 (independente): f4n6. *Insights from the 2026 Microsoft Digital Defense Report*. 2026.
+    https://f4n6.co.uk/security-feed/insights-from-the-2026-microsoft-digital-defense-report/
+  - Observações: o PDF oficial do relatório (hospedado em cdn-dynmedia-1.microsoft.com) e o domínio da
+    ENISA continuam bloqueados por política de rede desta sessão (mesma restrição já registrada em ciclos
+    anteriores); a confirmação apoia-se no comunicado oficial do blog da Microsoft (acessível) mais duas
+    coberturas técnicas independentes que reproduzem os mesmos valores, satisfazendo a regra de ≥2 fontes
+    independentes. Duas métricas adicionais apareceram nas mesmas fontes consultadas — uma contagem de
+    incidentes por setor e uma métrica rotulada como "comprimento de atividade do ator de ameaça" — mas
+    com unidade ambígua entre as coberturas (não ficou claro se medem incidentes, dias de atividade ou
+    outra grandeza); **não foram incorporadas**, por risco de leitura equivocada, e ficam registradas como
+    pista para confirmação em um próximo ciclo.
+  - Nova busca pelo equivalente 2026 de "ameaças a OT como 18,2% das categorias de ameaça" (ENISA Threat
+    Landscape) **permanece [NÃO CONFIRMADO]**, agora pelo 4º ciclo consecutivo de varredura rotativa do
+    grupo 0 (checado em 2026-09-28, 2026-10-13, 2026-10-28 e 2026-11-28); uma fonte (Emerging Europe)
+    menciona reivindicações hacktivistas de ataques a OT subindo de 37 (3º tri.) para 124 (4º tri.) na
+    série 2025, mas é uma métrica distinta (contagem de reivindicações, não % de categorias de ameaça) e
+    não foi incorporada. Nenhum incidente-marco novo de escala global relevante a financeiro/energia foi
+    localizado na janela recente (2026-10-28 a 2026-11-28); nenhuma edição mais nova de IBM Cost of a Data
+    Breach, Verizon DBIR, Mandiant M-Trends, CrowdStrike Global Threat Report ou WEF além das já
+    incorporadas (todas anuais, próximas edições só entre jan/2027 e mai/2027). Nenhuma obsolescência
+    temporal nova localizada nos blocos `global`/`comparativoGlobal`/`comparativo` do painel nem nos caps.
+    01 e 04.
+
 ---
 
 ## Tabela-resumo — números-chave e status de confirmação
@@ -868,6 +906,7 @@
 | Novas vulnerabilidades divulgadas (global, com CVE) | 48.000+ (+22% a/a, atualização 2026-10-28) | ENISA Threat Landscape 2026 | Confirmado (2 fontes); substitui 42.595 (+27%) da edição 2025 |
 | Exploração de vulnerabilidades como via de entrada (acesso não autorizado) | ~60% | ENISA Threat Landscape 2026 (atualização 2026-10-28) | Confirmado (2 fontes) |
 | Setor mais afetado por volume de atividade de ameaça (telemetria própria) | Setor público, 27% (ante 17%, atualização 2026-10-28) | Microsoft Digital Defense Report 2026 | Confirmado (2 fontes); recorte distinto do ranking Mandiant/IBM X-Force acima |
+| Setor financeiro e energia no ranking de dez setores mais afetados (telemetria própria, atualização 2026-11-28) | Financeiro 4% (9º); Energia 3% (10º, último lugar) | Microsoft Digital Defense Report 2026 | Confirmado (3 fontes); substitui a nota de fonte única de 2026-10-13/10-28 |
 | IA em ataques (% de violações) | 16% (IBM) / phishing 80%+ das campanhas (ENISA) | IBM 2025 / ENISA 2025 | Confirmado (2 fontes cada); métricas não somáveis entre si |
 | Ranking WEF — cyber insecurity (2 anos) | #6 | WEF Global Risks Report 2026 | Confirmado (2 fontes) |
 | AI como driver #1 de mudança (2026) | 94% dos líderes | WEF Global Cybersecurity Outlook 2026 | Confirmado (2 fontes) |
@@ -5022,3 +5061,51 @@ editados, já sinalizados em ciclos anteriores): `02-mapa-regulatorio-financeiro
   Increase*. Outubro de 2026. https://thehackernews.com/2026/10/cloudflare-reports-182-million-network.html
 - DigiCert / EncryptionConsulting / IETF (draft-ietf-lamps-fn-dsa-certificates, maio de 2026) — status de
   FIPS 206 (FN-DSA) reverificado, ainda em rascunho.
+
+## Registro do refresh — 2026-11-28 (varredura rotativa: grupo 0 — Global/Comparativo + caps. 01 e 04)
+
+Ciclo de 3 dias. GRUPO = (dia-do-ano 332 ÷ 3) mod 5 = **0** → `global`, `comparativoGlobal`, `comparativo`
++ caps. 01 e 04. Este grupo não era auditado isoladamente desde 2026-10-28 (a checagem de 2026-11-13 foi
+um ciclo "sem novidade", sem varredura rotativa completa registrada em separado).
+
+Janela recente (item 2): nenhum incidente-marco de escala verdadeiramente global em financeiro/energia
+localizado entre 25–28/11/2026; nenhuma edição nova de IBM Cost of a Data Breach, Verizon DBIR, Mandiant
+M-Trends, CrowdStrike Global Threat Report ou WEF além das já incorporadas (todas anuais, próximas
+edições só entre jan/2027 e mai/2027).
+
+| Item auditado | Veredito |
+| :-- | :-- |
+| IBM Cost of a Data Breach 2026 (custo global, financeiro, energia, 247 dias) | Confirmado atual — sem edição mais nova |
+| Mandiant M-Trends 2026 (dwell time 14 dias; Alta Tecnologia 17%; financeiro 14,6%) | Confirmado atual — sem edição mais nova |
+| Verizon DBIR 2026 (48% ransomware; 31% exploits) | Confirmado atual — sem edição mais nova |
+| CrowdStrike Global Threat Report 2026 (29 min; 27 s; 82% malware-free) | Confirmado atual — sem edição mais nova |
+| Microsoft Digital Defense Report 2026 (phishing 23% dos casos de IR; setor público 27%) | Confirmado atual, sem edição mais nova. **Atualizado**: detalhamento setorial completo (financeiro 4%, energia 3%) resolvido nesta janela — ver "Atualização 2026-11-28" acima |
+| WEF Global Cybersecurity Outlook / Global Risks Report 2026 | Confirmado atual — sem edição mais nova |
+| ENISA Threat Landscape 2026 (ameaças a OT, % de categorias) | **Permanece [NÃO CONFIRMADO]** pelo 4º ciclo consecutivo (09-28, 10-13, 10-28, 11-28); demais números da edição 2026 seguem confirmados |
+| Sophos State of Ransomware 2026 | Sem novidade — edição 2026 já registrada; nenhum capítulo cita a Sophos com número específico, nada a substituir |
+| Prazos regulatórios citados nos caps. 01/04 (item 2c) | Nenhuma nova ocorrência de prazo futuro já vencido localizada; verificação por padrões "previsto", "até 202x", "próximos N meses", "entrará em vigor" não encontrou pendências além das já corrigidas em ciclos anteriores |
+
+Destinos atualizados: `fontes-e-referencias/dossie-pesquisa.md` (nova seção "Atualização 2026-11-28" +
+linha na tabela-resumo + este registro) e `01-panorama-global/README.md` (parágrafo do MDDR 2026
+atualizado com o detalhamento financeiro/energia; refs. [62]-[64] novas). `04-comparativo/README.md`:
+nenhuma mudança — o capítulo não cita o recorte setorial completo do MDDR. `dashboard/src/data/
+dashboard.json`: nenhum KPI numérico dos blocos `global`/`comparativoGlobal`/`comparativo` precisou
+mudar — nenhum desses blocos tem indicador dedicado ao recorte setorial do MDDR por telemetria própria
+(os KPIs de financeiro/energia já citados no painel vêm de IBM, FS-ISAC, Black Kite e Dragos, não do
+MDDR); apenas `meta.geradoEm`/`meta.verificadoEm` atualizados para 2026-11-28 e nova entrada em
+`fontes.incorporacoesRecentes`. Nenhum SVG pendente novo identificado neste ciclo (pendências já
+conhecidas seguem: `02-mapa-regulatorio-financeiro-br`, `02-superficie-pix-openfinance`,
+`03-mapa-regulatorio-energia-br`, `06-tendencias-radar`, `08-roadmap`).
+
+#### Fontes desta revisão
+
+- Microsoft. *Preparing governments for an era of interconnected cyber risk*. 1º de outubro de 2026.
+  https://blogs.microsoft.com/on-the-issues/2026/10/01/preparing-governments-for-an-era-of-interconnected-cyber-risk/
+- MyABT. *Microsoft Digital Defense Report 2026: What Banks, Credit Unions, and Lenders Should Do First*.
+  2026. https://www.myabt.com/blog/microsoft-digital-defense-report-2026-financial-institutions
+- f4n6. *Insights from the 2026 Microsoft Digital Defense Report*. 2026.
+  https://f4n6.co.uk/security-feed/insights-from-the-2026-microsoft-digital-defense-report/
+- SecurityWeek. *18% of attacks aimed at EU targeted OT, says cybersecurity agency*. 2025 (confirma que o
+  18,2% é da edição 2025, não 2026). https://www.securityweek.com/18-of-attacks-aimed-at-eu-targeted-ot-says-cybersecurity-agency/
+- Emerging Europe. *A look at ENISA's Threat Landscape 2026 report*. 2026.
+  https://emerging-europe.com/a-look-at-enisas-threat-landscape-2026-report/

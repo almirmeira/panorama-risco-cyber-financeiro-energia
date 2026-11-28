@@ -3,8 +3,8 @@
     "titulo": "Panorama de Risco Cibernético — Setor Financeiro e Energia",
     "subtitulo": "Brasil e o mundo, 2025–2026 — síntese executiva para board e comitês de risco",
     "periodo": "2025–2026",
-    "geradoEm": "2026-11-25",
-    "verificadoEm": "2026-11-25",
+    "geradoEm": "2026-11-28",
+    "verificadoEm": "2026-11-28",
     "notaMetodo": "Dados curados a partir de relatórios primários de vendors, reguladores e órgãos setoriais (CrowdStrike, IBM, Mandiant, Dragos, Verizon, Kaspersky ICS CERT, FS-ISAC, ANEEL, Banco Central etc.), com regra de duas fontes independentes por número-chave e marcação explícita de incerteza (selo ⚠ = estimativa/parcialmente confirmado). Rastreabilidade completa em fontes-e-referencias/dossie-pesquisa.md e nos capítulos 00 a 08 do repositório."
   },
   "setores": [
@@ -240,6 +240,11 @@
       }
     ],
     "incorporacoesRecentes": [
+      {
+        "data": "2026-11-28",
+        "fonte": "Varredura rotativa (grupo 0/5) — Global/Comparativo + caps. 01 e 04 (IBM CODB, Verizon DBIR, Mandiant M-Trends, CrowdStrike GTR, Microsoft MDDR, WEF, ENISA) + janela recente (item 2)",
+        "oQueMudou": "Um achado confirmado por 3 fontes independentes e incorporado ao cap. 01 e ao dossiê: o detalhamento setorial completo do Microsoft Digital Defense Report 2026 (gráfico dos dez setores mais afetados por volume de atividade de ameaça), pendente desde 2026-10-13 por depender de cobertura isolada, está resolvido — setor financeiro em 4% e energia em 3% (últimas duas posições do ranking de dez, atrás de governo 27%, TI 17%, pesquisa/academia 14%, infraestrutura de comunicações 9%, transporte e ONGs 8% cada, base industrial de defesa 7% e manufatura crítica 5%). Energia não constava anteriormente neste recorte do dossiê. Nenhum KPI numérico do dashboard.json precisou mudar: os blocos global/comparativoGlobal/comparativo não têm indicador dedicado ao recorte setorial do MDDR por telemetria própria — os KPIs de financeiro/energia já citados no painel vêm de IBM, FS-ISAC, Black Kite e Dragos. Checados e confirmados sem mudança: IBM Cost of a Data Breach, Verizon DBIR, Mandiant M-Trends, CrowdStrike Global Threat Report e WEF (sem edição mais nova; próximas só entre jan/2027 e mai/2027). Permanece [NÃO CONFIRMADO] pelo 4º ciclo consecutivo o equivalente 2026 de 'ameaças a OT como 18,2% das categorias de ameaça' (ENISA Threat Landscape). Nenhum incidente-marco novo de escala global em financeiro/energia na janela recente (25-28/11/2026); nenhuma obsolescência temporal nova localizada nos caps. 01/04. Detalhamento completo por item no dossiê."
+      },
       {
         "data": "2026-11-25",
         "fonte": "Varredura rotativa (grupo 4/5) — Tendências/Recomendações + Atores e TTPs, caps. 05-08 (MITRE ATT&CK, CrowdStrike, RaaS/Qilin, Anthropic, PQC/NIST, OWASP Agentic, insider threat, hacktivismo, NIST CSF/ISO 27001/IEC 62443/Zero Trust) + janela recente (item 2)",
