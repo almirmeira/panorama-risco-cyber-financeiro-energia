@@ -143,9 +143,16 @@ edição confirma, agora com segunda fonte jornalística independente, um achado
 fonte única: o **setor público (governos) tornou-se o mais afetado por volume de atividade de ameaça
 observada pela Microsoft, com 27% do total, ante 17% na edição anterior** — um terceiro recorte de "setor
 mais atacado", distinto tanto do *ranking* de intrusões da Mandiant (Alta Tecnologia, ver abaixo) quanto
-da base de resposta a incidentes do IBM X-Force (Manufatura) [60][61]. O detalhamento equivalente para o
-setor financeiro nesta mesma edição (uma cobertura isolada cita 4% da atividade entre os dez setores mais
-afetados) permanece em fonte única e **não foi incorporado**.
+da base de resposta a incidentes do IBM X-Force (Manufatura) [60][61]. **Atualização 2026-11-28:** o
+detalhamento setorial completo desta mesma edição — pendente desde 2026-10-13 por depender de fonte única
+— está confirmado nesta janela por convergência de múltiplas coberturas independentes que reproduzem o
+mesmo gráfico dos dez setores mais afetados: governo 27%, TI 17%, pesquisa/academia 14%, infraestrutura de
+comunicações 9%, transporte e ONGs 8% cada, base industrial de defesa 7%, manufatura crítica 5%,
+**setor financeiro 4%** e **energia 3%** (últimas duas posições do ranking) [62][63][64]. Energia não
+constava anteriormente neste recorte do dossiê. Dois outros números (contagem de incidentes de financeiro
+e energia por período, e uma métrica de "comprimento de atividade do ator de ameaça" por setor) apareceram
+nas mesmas fontes mas com unidade ambígua entre as coberturas consultadas — não foram incorporados por
+risco de leitura equivocada; registrados como pista para confirmação em um próximo ciclo.
 
 ### Setores mais atacados: por que as fontes discordam
 
@@ -530,3 +537,13 @@ https://news.microsoft.com/source/emea/features/microsoft-digital-defense-report
 
 [61] Mezha.ua. *Ukraine is first in Europe target for cyberattacks*. Outubro de 2026.
 https://mezha.ua/en/news/ukraine-is-first-in-europe-target-for-cyberattacks-315890/
+
+[62] Microsoft. *2026 Microsoft Digital Defense Report* (gráfico dos dez setores mais afetados por volume
+de atividade de ameaça). 1º de outubro de 2026.
+https://blogs.microsoft.com/on-the-issues/2026/10/01/preparing-governments-for-an-era-of-interconnected-cyber-risk/
+
+[63] MyABT. *Microsoft Digital Defense Report 2026: What Banks, Credit Unions, and Lenders Should Do
+First*. 2026. https://www.myabt.com/blog/microsoft-digital-defense-report-2026-financial-institutions
+
+[64] f4n6. *Insights from the 2026 Microsoft Digital Defense Report*. 2026.
+https://f4n6.co.uk/security-feed/insights-from-the-2026-microsoft-digital-defense-report/
