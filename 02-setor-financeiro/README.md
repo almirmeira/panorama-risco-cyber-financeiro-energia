@@ -230,6 +230,34 @@ caso GJTec/Qilin já registrado nesta seção, porém por fraude/desvio de trans
 **[Valor exato não confirmado em 2026-11-16 — divergência entre €100 milhões (Reuters/banco) e €118
 milhões (OCCRP); tratar como estimativa até o banco publicar um número final]** [108][109][110].
 
+### Ataque a fornecedor compartilhado expõe dados de clientes de JPMorgan Chase, Visa e Mastercard (novembro de 2026)
+
+Em **16 de novembro de 2026**, o grupo de extorsão autodenominado **n0n** listou **Visa**, **Mastercard**
+e **JPMorgan Chase** em seu site de vazamento, alegando ter obtido dados das três empresas a partir do
+comprometimento de um prestador de serviços terceirizado compartilhado entre elas — não identificado
+publicamente até o fechamento desta pesquisa —, e deu um prazo de 48 horas para negociação antes de
+divulgar os dados. Vencido o prazo, o grupo publicou arquivos que, segundo contagem da Reuters, somam
+mais de **16 mil endereços de e-mail** de clientes; a CyberInsider não conseguiu confirmar de forma
+independente a autenticidade dos dados publicados [118][119].
+
+Em **19 de novembro de 2026**, o Chase confirmou, por meio do porta-voz Joe Evangelisti, que atacantes
+tiveram como alvo fornecedores terceirizados e que podem ter acessado dados de marketing — possivelmente
+incluindo nomes e e-mails de clientes, sem dados de cartão —, sem impacto aos sistemas próprios do banco;
+o Chase esclareceu que o episódio não tem relação com uma instabilidade de serviço não cibernética
+(atribuída a um *bug* de software) que afetou vários grandes bancos americanos na mesma semana [118][120].
+A Visa confirmou um incidente de segurança envolvendo um prestador de serviços terceirizado, e a
+Mastercard divulgou incidente semelhante; ambas afirmaram que suas próprias redes de pagamento não foram
+comprometidas e que não há evidência de exposição de dados de cartão [119][120].
+
+A escala real das reivindicações do grupo n0n é disputada entre analistas: uma leitura aponta 108 vítimas
+reivindicadas pelo grupo segundo a SOCRadar, outra cita 365; a Bitdefender removeu 126 entradas atribuídas
+ao n0n de sua base de vítimas de *ransomware* de outubro de 2026, o que sugere que o grupo pode estar
+inflando suas reivindicações [121]. **[Fornecedor terceirizado não identificado e escala exata das
+vítimas não confirmada em 2026-12-01]** — o caso ilustra, em escala global e em três das maiores marcas do
+setor financeiro mundial, a mesma categoria de ameaça "ataques à cadeia de suprimentos/terceiros" já
+registrada nesta seção para o caso Crédit Mutuel Arkéa e, no recorte Brasil, para os casos C&M Software,
+Sinqia e FictorPay [1][2][108][109][110][118].
+
 ### Deepfake e engenharia social: a nova fronteira da fraude
 
 Tentativas de fraude por *deepfake* cresceram **2.137%** em três anos, passando de 0,1% para **6,5%** de
@@ -1047,3 +1075,16 @@ Março de 2026. https://capitalaberto.com.br/artigos/novo-marco-regulatorio-e-co
 [117] Convergência Digital. *Banco Central impõe mais governança, responsabilidade e resiliência
 operacional à segurança cibernética nas instituições financeiras*. Março de 2026.
 https://convergenciadigital.com.br/seguranca/banco-central-impoe-mais-governanca-responsabilidade-e-resiliencia-operacional-a-seguranca-cibernetica-nas-instituicoes-financeiras/
+
+[118] Associated Press (reproduzida pela WOWT). *Chase Bank announces cyberattack, says hackers may have
+obtained customers' personal information*. 19 de novembro de 2026.
+https://www.wowt.com/2026/11/19/chase-bank-announces-cyberattack-says-hackers-may-have-obtained-customers-personal-information/
+
+[119] TechRadar Pro. *Visa confirms apparent cyberattack, hackers also claim hit on JPMorgan*. Novembro de
+2026. https://www.techradar.com/pro/security/visa-confirms-apparent-cyberattack-hackers-also-claim-hit-on-jpmorgan
+
+[120] CyberInsider. *Chase says vendor cyberattack may have exposed customer data*. Novembro de 2026.
+https://cyberinsider.com/jpmorgan-chase-vendor-cyberattack-customer-data/
+
+[121] Dexpose. *n0n Ransomware Group Targets Visa Inc.*. Novembro de 2026.
+https://www.dexpose.io/n0n-ransomware-group-targets-visa-inc/
