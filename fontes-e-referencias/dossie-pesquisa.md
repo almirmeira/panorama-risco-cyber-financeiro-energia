@@ -5109,3 +5109,100 @@ conhecidas seguem: `02-mapa-regulatorio-financeiro-br`, `02-superficie-pix-openf
   18,2% é da edição 2025, não 2026). https://www.securityweek.com/18-of-attacks-aimed-at-eu-targeted-ot-says-cybersecurity-agency/
 - Emerging Europe. *A look at ENISA's Threat Landscape 2026 report*. 2026.
   https://emerging-europe.com/a-look-at-enisas-threat-landscape-2026-report/
+
+## Registro do refresh — 2026-12-01 (varredura rotativa: grupo 1 — setor financeiro, recorte global + cap. 02)
+
+Ciclo de 3 dias. GRUPO = (dia-do-ano 335 ÷ 3) mod 5 = **1** → `setores[id=financeiro]` itens **globais**
+(custo, *ransomware* contra o setor, motivação DBIR, *deepfake*, DDoS, barra, pizza) + cap. 02 (FS-ISAC,
+IBM, DBIR Finance, Black Kite, Akamai/Cloudflare/Radware). Este mesmo grupo foi auditado em 2026-11-16 (15
+dias atrás), por isso o volume de itens "confirmado atual, sem mudança" é alto, resultado esperado.
+
+| Item do grupo 1 | Veredito | Evidência |
+| :-- | :-: | :-- |
+| Custo médio de violação (IBM CODB 2026, US$ 6,3 mi) | Confirmado atual | Edição anual; próxima só em jul/2027 |
+| *Ransomware* direto (Black Kite, 156→202; Q1 2026 +76%; Q2 2026: 135) | Confirmado atual | Nenhum relatório financeiro trimestral novo da Black Kite localizado; o *2026 Ransomware Report* (jul/2026, cross-setorial) já estava incorporado em ciclo anterior |
+| Motivação DBIR 2026 (98%/3%; 3.336/927 base 2025) | Confirmado atual | Nenhum *Finance Snapshot* 2026 avulso publicado pela Verizon; seção financeira segue coberta apenas no corpo do DBIR 2026 |
+| *Deepfake* (Signicat 6,5%/Entrust 20%) | Confirmado atual | Nenhuma atualização 2026 localizada para o estudo da Signicat; o *2026 Identity Fraud Report* da Entrust é o mesmo já citado (publicado em 18/11/2025, dados set/2024-set/2025) |
+| DDoS (Akamai SOTI 2026: +738% global; Radware H1 2026: 2º setor, 20,8%) | Confirmado atual | Sem edição mais nova da Akamai; relatório H2 2026 da Radware ainda não publicado (padrão histórico aponta início de 2027) |
+| FS-ISAC *Navigating Cyber 2026* | Não localizado (reconfirmado) | Edição mais recente continua sendo a de maio de 2025 |
+
+Janela recente (item 2) — fora do recorte estrito do grupo 1, mas dentro da regra de checagem de
+incidentes-marco a cada ciclo: um incidente de escala global relevante foi localizado e incorporado ao
+cap. 02 e à dimensão "Ransomware" do painel (como caso correlato de ataque a terceiro/cadeia de
+suprimentos, não confirmado como *ransomware* clássico).
+
+- **Ataque a fornecedor compartilhado expõe dados de clientes de JPMorgan Chase, Visa e Mastercard
+  (novembro de 2026):** em 16/11/2026 o grupo de extorsão autodenominado n0n listou Visa, Mastercard e
+  JPMorgan Chase em seu site de vazamento, alegando ter obtido dados das três empresas a partir de um
+  prestador de serviços terceirizado compartilhado entre elas (não identificado publicamente), com prazo
+  de 48 horas para negociação. Vencido o prazo, o grupo publicou arquivos que a Reuters contou em mais de
+  16 mil endereços de e-mail de clientes; a CyberInsider não confirmou de forma independente a
+  autenticidade dos dados. Em 19/11/2026, o Chase confirmou, pelo porta-voz Joe Evangelisti, ataque a
+  fornecedores terceiros com possível acesso a dados de marketing (nomes/e-mails, sem dados de cartão),
+  sem impacto a seus próprios sistemas e sem relação com uma instabilidade de serviço não cibernética
+  (*bug* de software) que afetou vários bancos americanos na mesma semana. A Visa confirmou incidente de
+  segurança envolvendo prestador terceirizado; a Mastercard divulgou incidente semelhante; ambas afirmaram
+  que suas redes de pagamento próprias não foram comprometidas.
+  - Fonte 1 (agência de notícias, reproduzida por afiliada): Associated Press (reproduzida pela WOWT).
+    *Chase Bank announces cyberattack, says hackers may have obtained customers' personal information*.
+    19 de novembro de 2026.
+    https://www.wowt.com/2026/11/19/chase-bank-announces-cyberattack-says-hackers-may-have-obtained-customers-personal-information/
+  - Fonte 2 (independente, imprensa especializada em segurança): TechRadar Pro. *Visa confirms apparent
+    cyberattack, hackers also claim hit on JPMorgan*. Novembro de 2026.
+    https://www.techradar.com/pro/security/visa-confirms-apparent-cyberattack-hackers-also-claim-hit-on-jpmorgan
+  - Fonte 3 (independente, imprensa especializada em segurança): CyberInsider. *Chase says vendor
+    cyberattack may have exposed customer data*. Novembro de 2026.
+    https://cyberinsider.com/jpmorgan-chase-vendor-cyberattack-customer-data/
+  - Fonte complementar (escala disputada das vítimas do n0n, fonte única — tratada como referência
+    qualitativa, não como número confirmado): Dexpose. *n0n Ransomware Group Targets Visa Inc.*. Novembro
+    de 2026. https://www.dexpose.io/n0n-ransomware-group-targets-visa-inc/
+  - Observações: **[Fornecedor terceirizado não identificado e escala exata das vítimas do grupo n0n não
+    confirmada em 2026-12-01]** — uma leitura (via Dexpose/SOCRadar) aponta 108 vítimas reivindicadas pelo
+    grupo, outra cita 365; a Bitdefender removeu 126 entradas atribuídas ao n0n de sua base de vítimas de
+    *ransomware* de outubro de 2026, sugerindo inflação de reivindicações — por isso a escala do grupo não
+    é tratada como número confirmado, apenas como contexto qualitativo de disputa. Não é um caso confirmado
+    de *ransomware* clássico (criptografia de sistemas) — é extorsão por exfiltração de dados via
+    comprometimento de terceiro; incorporado à dimensão "Ransomware" do painel por ser, como os casos
+    Crédit Mutuel Arkéa e GJTec/Qilin já registrados nesta seção, outro exemplo concreto de como o risco de
+    terceiros amplifica o impacto em escala global no setor financeiro, com nota explícita distinguindo-o
+    de *ransomware* confirmado. Não altera nenhum KPI numérico do bloco financeiro — não há métrica
+    dedicada a este tipo de incidente no `dashboard.json`.
+
+Outras checagens da janela recente (item 2): nenhuma atualização regulatória nova do Banco Central do
+Brasil localizada (fora do recorte deste grupo, que é global); nenhum desfecho novo publicado para o valor
+exato do desvio do Crédit Mutuel Arkéa (segue entre €100-118 milhões, disputado); nenhum incidente-marco
+novo em energia localizado nesta janela (checagem qualitativa — o grupo 3/energia foi auditado em
+profundidade em 22/11/2026).
+
+**Não confirmado, não incorporado (nesta janela):** nenhum outro gap do grupo 1 ficou sem arbitragem em
+condições de ser incorporado nesta passagem.
+
+Obsolescência temporal (item 2c): nenhuma ocorrência de prazo/data futura já vencida foi localizada nos
+itens do grupo 1 nem no texto novo incorporado nesta passagem; o prazo de 120 dias da Ordem Executiva
+14421 (EUA, energia — 24/12/2026) permanece corretamente no futuro, ainda não vencido.
+
+Destinos atualizados: `fontes-e-referencias/dossie-pesquisa.md` (este registro), `02-setor-financeiro/README.md`
+(nova seção "Ataque a fornecedor compartilhado expõe dados de clientes de JPMorgan Chase, Visa e
+Mastercard (novembro de 2026)", refs. [118]-[121] novas) e `dashboard/src/data/dashboard.json` (dimensão
+"Ransomware" do setor financeiro ampliada com o caso, com nota distinguindo-o de *ransomware* confirmado;
+`meta.geradoEm`/`meta.verificadoEm` atualizados para 2026-12-01; nova entrada em
+`fontes.incorporacoesRecentes`). Nenhum KPI numérico do bloco financeiro precisou mudar. Nenhum SVG
+pendente novo identificado neste ciclo (pendências já conhecidas de ciclos anteriores seguem:
+`02-mapa-regulatorio-financeiro-br`, `02-superficie-pix-openfinance`, `03-mapa-regulatorio-energia-br`,
+`06-tendencias-radar`, `08-roadmap`).
+
+#### Fontes desta revisão
+
+- Associated Press (reproduzida pela WOWT). *Chase Bank announces cyberattack, says hackers may have
+  obtained customers' personal information*. 19 de novembro de 2026.
+  https://www.wowt.com/2026/11/19/chase-bank-announces-cyberattack-says-hackers-may-have-obtained-customers-personal-information/
+- TechRadar Pro. *Visa confirms apparent cyberattack, hackers also claim hit on JPMorgan*. Novembro de
+  2026. https://www.techradar.com/pro/security/visa-confirms-apparent-cyberattack-hackers-also-claim-hit-on-jpmorgan
+- CyberInsider. *Chase says vendor cyberattack may have exposed customer data*. Novembro de 2026.
+  https://cyberinsider.com/jpmorgan-chase-vendor-cyberattack-customer-data/
+- Dexpose. *n0n Ransomware Group Targets Visa Inc.*. Novembro de 2026.
+  https://www.dexpose.io/n0n-ransomware-group-targets-visa-inc/
+- IBM / Verizon / Black Kite / Akamai / Signicat / Entrust / FS-ISAC / Radware. Confirmação de ausência de
+  edições novas (Cost of a Data Breach, DBIR Finance Snapshot, State of Financial Services Report, SOTI
+  financeiro, estudos de fraude por deepfake, Navigating Cyber 2026, Global Threat Report H2) até
+  01/12/2026 (checagem direta das páginas de publicações e busca dedicada). 2026.
