@@ -11,7 +11,7 @@
 >   todas as tentativas de fraude detectadas pela Signicat (dado de 2025), com casos concretos de dezenas de milhões de dólares desviados por
 >   clonagem de voz de executivos.
 > - No Brasil, o Pix concentra o epicentro do risco de fraude ao consumidor, enquanto o Open Finance
->   — com mais de 200 milhões de consentimentos ativos em julho de 2026 — abre uma superfície de ataque
+>   — com cerca de 288 milhões de consentimentos ativos em outubro de 2026 — abre uma superfície de ataque
 >   nova via API; a resposta regulatória do Banco Central (Resolução CMN nº 4.893/2021 e Resolução BCB
 >   nº 85/2021, atualizadas em 2025, com prazo de adequação vencido em 1º/3/2026) é uma das mais maduras
 >   do mundo em cibersegurança financeira.
@@ -403,17 +403,30 @@ Finance Brasil reproduzida pela Zetta: **154 milhões** era o número de **dezem
 milhões em dez/2024 e 41,9 milhões em dez/2023), de modo que os 128 milhões da Sensedia já estavam
 defasados em relação ao dashboard quando publicados [52].
 
-O número mais recente supera com folga os dois: em **julho de 2026** o ecossistema passou de **200 milhões
-de consentimentos ativos**. As duas leituras do dashboard oficial localizadas divergem entre si — **208,79
-milhões** em 31/7/2026, segundo a Let's Money, e **239,8 milhões** em julho de 2026 (consulta em
-18/8/2026), segundo o relatório da Zetta, que fala em "quase 240 milhões" e cerca de 800 instituições
-participantes [51][52]. A divergência, provavelmente de recorte ou de data de extração, não foi arbitrada
-nesta pesquisa; por isso o panorama adota o piso comum, "mais de 200 milhões". O que é inequívoco é a
-direção: a expansão da API abre nova superfície
-de ataque, na qual cada nova integração mal protegida representa um ponto de entrada adicional. Fraudadores
-já exploram roubo e manipulação de tokens, criação de consentimentos híbridos fraudulentos, *bots*
-especializados simulando comportamento humano, e engenharia social hiperpersonalizada com apoio de IA
-generativa [24][25] — vetores detalhados na Figura 1, adiante.
+Em **julho de 2026** o ecossistema já havia superado **200 milhões de consentimentos ativos**, com duas
+leituras do dashboard oficial que divergiam entre si — **208,79 milhões** em 31/7/2026, segundo a Let's
+Money, e **239,8 milhões** em julho de 2026 (consulta em 18/8/2026), segundo o relatório da Zetta, que fala
+em "quase 240 milhões" e cerca de 800 instituições participantes [51][52]. O número mais recente supera com
+folga ambas as leituras de julho: em **outubro de 2026**, o estudo "Evolução do Open Finance no Brasil", da
+consultoria BIP, apurou **288,2 milhões de consentimentos totais ativos** (alta de 7% sobre setembro) e
+**166,8 milhões de consentimentos únicos** (também +7% no mês); Nubank, Mercado Pago e Belvo concentram
+36,3% dos consentimentos computados entre janeiro e outubro, num ecossistema de cerca de 800 instituições
+participantes [122]. Uma cobertura independente baseada no Dashboard do Cidadão oficial do Open Finance
+Brasil, de novembro de 2026, descreve o sistema "se aproximando de 290 milhões" de consentimentos ativos e
+167 milhões de clientes/contas conectados — compatível com a leitura da BIP [123]. O que é inequívoco é a
+direção: a expansão da API abre nova superfície de ataque, na qual cada nova integração mal protegida
+representa um ponto de entrada adicional. Fraudadores já exploram roubo e manipulação de tokens, criação de
+consentimentos híbridos fraudulentos, *bots* especializados simulando comportamento humano, e engenharia
+social hiperpersonalizada com apoio de IA generativa [24][25] — vetores detalhados na Figura 1, adiante.
+
+Em **22 de outubro de 2026**, o CMN e o Banco Central editaram a **Resolução Conjunta nº 21/2026**, que
+altera a Resolução Conjunta nº 1/2020 (norma de implementação do Open Finance) e passa a exigir **contrato
+de parceria formal** no âmbito do Open Finance antes de instituições participantes — ou prestadoras de
+agregação de dados a terceiros — repassarem dados do ecossistema a empresas fora do sistema financeiro;
+instituições com repasses já contratados devem comunicar ao BC a relação de entidades parceiras até **1º de
+dezembro de 2026**. A norma também facilita o compartilhamento de dados por clientes pessoa jurídica
+[124][125]. É a resposta regulatória mais recente ao risco de terceiros na camada de dados do Open Finance,
+o mesmo vetor de ataque descrito acima.
 
 ### Regulação: Resolução CMN nº 4.893/2021 e Resolução BCB nº 85/2021
 
@@ -678,7 +691,7 @@ exigência-chave associada [23][26][27][28][29].*
 | Fraude por engenharia social / *deepfake*      | Alta            | Alto              | *Deepfake* 0,1%→6,5% das tentativas em 3 anos (Signicat, 2025); 20% das tentativas de fraude biométrica (Entrust 2026) [67][68][69][70]          |
 | Risco de terceiros / cadeia de suprimentos     | Média-Alta      | Crítico           | C&M Software (R$ 813 mi, PF; estimativa inicial ≥ R$ 400 mi); Sinqia (R$ 710 mi); GJTec (32 instituições); Banco do Nordeste (R$ 146,6 mi) [10][11][32][33][42][43][58][59][60][61] |
 | Roubo de ativos digitais (atores DPRK-nexus)   | Média           | Alto              | USD 2,02 bi roubados em 2025, +51% a/a [8][9]                   |
-| Abuso de API / consentimento fraudulento (Open Finance) | Média  | Alto              | Mais de 200 milhões de consentimentos ativos em jul/2026 (208,8–239,8 mi, conforme a leitura do dashboard), superfície em expansão [51][52] |
+| Abuso de API / consentimento fraudulento (Open Finance) | Média  | Alto              | ~288,2 milhões de consentimentos ativos em out/2026 (ante 208,8–239,8 mi em jul/2026), superfície em expansão [51][52][122][123] |
 | DDoS                                          | Alta            | Baixo-Médio       | Alvo nº 1 de DDoS volumétrico em 2024, L7 +23% (2023→2024); duração mediana L3/L4 +738% desde 2024 [71][72][73][74] |
 | Vazamento de dados em massa                    | Média           | Alto              | Caso Banco Neon (alegação de 30 milhões de clientes) [30][31]   |
 
@@ -695,6 +708,7 @@ exigência-chave associada [23][26][27][28][29].*
 | Resolução CMN nº 5.274/2025 + BCB nº 538/2025 | CMN / Banco Central do Brasil | Atualização do marco de segurança cibernética | MFA, *security by design*, pentest anual independente, trilhas de auditoria | Vencido em 1º/3/2026  |
 | Resolução BCB nº 587/2026                  | Banco Central do Brasil  | Participantes do Pix                       | Marcação de suspeita de fraude no DICT (até 5 anos), bloqueio e contestação | Imediato (18/9/2026); demais itens 1º/2/2027 e 1º/7/2027 |
 | Resolução BCB nº 552/2026                  | Banco Central do Brasil  | Prestadoras de Serviços de Ativos Virtuais (PSAVs) | Estende a BCB 85/2021: política de segurança cibernética documentada e demais normativos de conformidade | Em vigor desde 3/3/2026 |
+| Resolução Conjunta nº 21/2026               | CMN / Banco Central do Brasil | Instituições participantes do Open Finance e agregadoras de dados a terceiros | Contrato de parceria formal para repasse de dados a terceiros fora do SFN | Em vigor desde 22/10/2026; comunicação de contratos vigentes ao BC até 1º/12/2026 |
 
 ## Fontes
 
@@ -1088,3 +1102,17 @@ https://cyberinsider.com/jpmorgan-chase-vendor-cyberattack-customer-data/
 
 [121] Dexpose. *n0n Ransomware Group Targets Visa Inc.*. Novembro de 2026.
 https://www.dexpose.io/n0n-ransomware-group-targets-visa-inc/
+
+[122] Let's Money (citando estudo "Evolução do Open Finance no Brasil", BIP). *Open Finance atinge 288,2
+milhões de consentimentos em outubro, segundo estudo da BIP*. Novembro de 2026.
+https://www.letsmoney.com.br/noticias/open-finance-288-milhoes-consentimentos-outubro-bip/
+
+[123] Finsiders Brasil (citando o Dashboard do Cidadão oficial, Open Finance Brasil). *Open Finance se
+aproxima de 290 milhões de consentimentos ativos*. Novembro de 2026.
+https://finsidersbrasil.com.br/?p=376890
+
+[124] Mercado&Consumo. *CMN e BC atualizam regras de segurança e transparência do Open Finance*. 23 de
+outubro de 2026. https://mercadoeconsumo.com.br/23/10/2026/economia/cmn-e-bc-atualizam-regras-de-seguranca-e-transparencia-do-open-finance/
+
+[125] Capital Aberto. *BC endurece regras de parcerias no Open Finance*. Outubro de 2026.
+https://capitalaberto.com.br/regulacao/2026/10/bc-endurece-regras-de-parcerias-no-open-finance
