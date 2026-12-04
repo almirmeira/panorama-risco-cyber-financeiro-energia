@@ -1803,6 +1803,89 @@ os recursos de acesso disponíveis neste ambiente; mantido o intervalo já regis
 
 ---
 
+### Atualização 2026-12-04 — varredura rotativa (grupo 2/5): setor financeiro, recorte Brasil
+
+Grupo da rotação de 2026-12-04 (dia do ano 338 → (338÷3)%5 = 2): mesmo recorte dos ciclos anteriores (grupo
+2, 2026-10-04/10-19/11-19) — `setores[id=financeiro]` itens do BRASIL (golpes, Open Finance, incidentes
+reportados ao BC, Pix/MED, terceiros/PSTI, regulação CMN/BCB) + cap. 02. Esta passagem reverifica cada item
+do grupo contra a edição mais recente publicada até hoje (15 dias após o ciclo anterior).
+
+| Item do grupo 2 | Veredito | Evidência |
+| :-- | :-- | :-- |
+| Fraude Pix (28 mi casos jan–set/2025, ADDP; 24 mi vítimas jul/2024–jun/2025) | Confirmado atual | Sem edição mais recente localizada |
+| Prejuízo com golpes financeiros no Brasil (R$ 10,1 bi, 2024, Febraban) | Confirmado atual | Pesquisa Febraban de Tecnologia Bancária 2026 (34ª edição, Deloitte, dados coletados dez/2025–mar/2026) segue sem balanço oficial de prejuízo de 2025 em reais; mantido o dado de 2024 como mais recente da série |
+| Prejuízo Pix formalmente apurado (R$ 2,7 bi/2 anos, +43%, Febraban) | Confirmado atual | Sem mudança |
+| Golpe da falsa venda (174 mil ocorrências, +314% a/a, Febraban, 1º sem./2025) | Confirmado atual | Sem edição mais nova |
+| Estelionato FBSP (2,26 milhões de registros em 2025, +2,7%) | Confirmado atual | 20ª edição do Anuário (jul/2026) segue a mais recente; a 21ª só é esperada em 2027 |
+| GASA — Estado dos Golpes no Brasil 2026 (~16,5 mi vítimas; ~R$ 21,2 bi) | Confirmado atual | Sem edição mais nova |
+| **Open Finance — consentimentos ativos** | **Atualizado — nova leitura out/2026** | BIP ("Evolução do Open Finance no Brasil") e cobertura independente do Dashboard do Cidadão oficial convergem para **~288 milhões de consentimentos ativos totais em outubro de 2026** (+7% sobre setembro), bem acima do intervalo 208,8–239,8 mi (jul/2026) já registrado — ver detalhamento abaixo |
+| Incidentes relevantes/cibernéticos reportados ao BC (99 em jan–set/2026, 68 fraude) | Confirmado atual — valor mais recente com fonte dupla | Localizada citação de "115 incidentes/78 fraudes em 2026" em cobertura de um único veículo (texto identificado como gerado por IA a partir de uma única fonte, sem data de corte explícita para a contagem); **[NÃO CONFIRMADO em 2026-12-04 — fonte única, sem segunda cobertura independente]**; mantido 99 incidentes (REF, 27/10/2026) como o valor mais recente confirmado por múltiplas fontes |
+| Regulação CMN 4.893/2021, BCB 85/2021, CMN 5.274/2025, BCB 538/2025 (prazo vencido em 1º/3/2026) | Confirmado atual | Sem mudança |
+| MED 2.0 — Resolução BCB nº 493/2025 / Resolução BCB nº 587/2026 | Confirmados atuais | Sem mudança |
+| Regulação de credenciamento de PSTI (Res. BCB nº 498/2025, IN 664/2025, Res. BCB nº 547/2026) | Confirmado atual | Sem mudança |
+| Regulação — PSAVs (Res. BCB nº 552/2026) | Confirmado atual | Sem mudança |
+| **Regulação — Open Finance, parcerias de dados com terceiros** | **Novo — incorporado** | Localizada a **Resolução Conjunta nº 21, de 22/10/2026** (CMN/BC, pré-existente, ainda não incorporada ao dossiê), que altera a Resolução Conjunta nº 1/2020 e passa a exigir contrato de parceria formal para o repasse de dados do Open Finance a terceiros fora do sistema financeiro, com prazo de comunicação ao BC até 1º/12/2026 para contratos já vigentes — ver detalhamento abaixo |
+| Vazamentos de chaves Pix (série de 2026: Agibank, MPGO, Pefisa, Credifit, Tesouro Nacional; >37,6 mil chaves) | Confirmado atual, sem 6º episódio localizado | Sem novo episódio nesta janela |
+| Casos de terceiros/PSTI (C&M, Sinqia, FictorPay, Banco do Nordeste, BTG Pactual, Pane Seca, TAG/Stone) | Confirmados atuais, sem mudança | Sem novo caso localizado nesta janela |
+| Caso BRB/TJBA (520 Pix, R$ 53,1 milhões, 17/9/2026) | Confirmado atual, sem desfecho novo | Disputa sobre a prorrogação do contrato BRB/TJBA segue em tramitação no STF (Reclamação; prorrogação de 90 dias concedida em 25/8/2026, válida até fim de novembro; pedido de nova extensão de 180 dias ainda sem decisão localizada); origem técnica do ataque e eventual rescisão contratual seguem sem decisão publicada — **[DESFECHO NÃO CONFIRMADO em 2026-12-04]** |
+| Atores de ameaça (Slim Spider, BREEZE COMET, Qilin, FIN7 etc.) | Confirmados atuais | Sem novo ator localizado nesta janela |
+
+**Gaps identificados e incorporados nesta janela (ao capítulo `02-setor-financeiro/README.md`,
+`dashboard/src/data/dashboard.json` e à tabela-resumo abaixo):**
+
+- **Open Finance Brasil — consentimentos ativos saltam para ~288 milhões em outubro de 2026:** segundo o
+  Let's Money, citando o estudo "Evolução do Open Finance no Brasil" da consultoria BIP, o ecossistema de
+  Open Finance alcançou **288,2 milhões de consentimentos totais ativos** para compartilhamento de dados em
+  outubro de 2026, alta de 7% sobre setembro; os consentimentos únicos somaram **166,8 milhões** no mês,
+  também com alta de 7%. Nubank, Mercado Pago e Belvo concentram 36,3% dos consentimentos computados entre
+  janeiro e outubro. Cerca de 800 instituições participam do ecossistema. Uma cobertura independente, da
+  Finsiders Brasil (novembro de 2026), citando o Dashboard do Cidadão oficial do site Open Finance Brasil,
+  descreve o sistema "se aproximando de 290 milhões" de consentimentos ativos e 167 milhões de
+  clientes/contas conectados — número compatível com o do Let's Money/BIP, embora sem a mesma precisão. Este
+  novo número substitui o intervalo de 208,8–239,8 milhões (jul/2026) já registrado no dossiê, preservado no
+  campo `delta` do painel.
+  - Fonte 1: Let's Money. *Open Finance atinge 288,2 milhões de consentimentos em outubro, segundo estudo da
+    BIP*. Novembro de 2026. https://www.letsmoney.com.br/noticias/open-finance-288-milhoes-consentimentos-outubro-bip/
+  - Fonte 2 (independente, cobertura do Dashboard do Cidadão oficial): Finsiders Brasil. *Open Finance se
+    aproxima de 290 milhões de consentimentos ativos*. Novembro de 2026. https://finsidersbrasil.com.br/?p=376890
+  - Observações: acesso direto via *fetch* automatizado a ambas as fontes foi bloqueado pelo proxy de saída
+    deste ambiente; números confirmados por convergência de busca entre as duas coberturas independentes, com
+    atribuição a fontes primárias distintas (estudo BIP vs. Dashboard do Cidadão oficial do Open Finance
+    Brasil) — mesmo padrão de confirmação já usado em ciclos anteriores deste dossiê para dados bloqueados por
+    proxy.
+
+- **Resolução Conjunta nº 21/2026 — regras de parceria para repasse de dados do Open Finance a terceiros
+  (22/10/2026, dado pré-existente, ainda não incorporado ao dossiê):** o Conselho Monetário Nacional e o
+  Banco Central editaram, em 22 de outubro de 2026, a **Resolução Conjunta nº 21**, que altera a Resolução
+  Conjunta nº 1/2020 (norma de implementação do Open Finance). A nova regra passa a exigir que instituições
+  participantes — e prestadoras de serviço de agregação de dados a terceiros — celebrem **contrato de
+  parceria formal no âmbito do Open Finance** antes de repassar dados obtidos no ecossistema a empresas fora
+  do sistema financeiro; instituições que já mantinham esse tipo de repasse por contratos preexistentes devem
+  comunicar ao Banco Central a relação de entidades parceiras até **1º de dezembro de 2026**. A norma também
+  traz ajustes para facilitar o compartilhamento de dados por clientes pessoa jurídica. É relevante ao escopo
+  deste dossiê por tratar diretamente da gestão de risco de terceiros na camada de dados do Open Finance, um
+  vetor já identificado neste capítulo como superfície de ataque em expansão.
+  - Fonte 1: Mercado&Consumo. *CMN e BC atualizam regras de segurança e transparência do Open Finance*.
+    23/10/2026. https://mercadoeconsumo.com.br/23/10/2026/economia/cmn-e-bc-atualizam-regras-de-seguranca-e-transparencia-do-open-finance/
+  - Fonte 2 (independente): Capital Aberto. *BC endurece regras de parcerias no Open Finance*. Outubro de
+    2026. https://capitalaberto.com.br/regulacao/2026/10/bc-endurece-regras-de-parcerias-no-open-finance
+  - Observações: corroborado adicionalmente por Times Brasil, A Crítica (Campo Grande) e Finsiders Brasil,
+    todos de outubro de 2026, convergentes quanto ao número da resolução e à data de publicação. Acesso
+    direto às fontes via *fetch* automatizado foi bloqueado pelo proxy de saída deste ambiente; conteúdo
+    confirmado por convergência de busca entre coberturas independentes. Não altera nenhum KPI numérico do
+    painel — atualização qualitativa/regulatória, incorporada à seção de regulação do cap. 02 e à dimensão
+    "Regulação" do painel.
+
+**Não confirmado, não incorporado (em 2026-12-04):** a cifra de "115 incidentes cibernéticos (78 fraudes) em
+2026", atribuída pela brapi.dev a um dirigente do Banco Central, não pôde ser corroborada por uma segunda
+cobertura jornalística independente nem por documento primário do BC — a própria página de origem se
+descreve como um resumo gerado por IA a partir de uma única fonte, sem data de corte explícita para a
+contagem. **[NÃO CONFIRMADO em 2026-12-04 — fonte única, sem segunda fonte independente]**; mantido o valor
+de 99 incidentes (68 fraude, jan–set/2026, Relatório de Estabilidade Financeira de 27/10/2026) como o mais
+recente confirmado por múltiplas fontes.
+
+---
+
 ### Tabela-resumo — Financeiro
 
 | Métrica | Valor | Relatório primário | Status |
@@ -1823,7 +1906,7 @@ os recursos de acesso disponíveis neste ambiente; mantido o intervalo já regis
 | Fraudes envolvendo Pix (casos, jan–set/2025) | 28 milhões | ADDP (via Contábeis) | Confirmado (2 fontes); não somar com "24 milhões de vítimas" (outra métrica/período) |
 | Prejuízo com golpes financeiros no Brasil (2024) | R$ 10,1 bilhões (+17% a/a) | Pesquisa Febraban de Tecnologia Bancária 2025 | Confirmado (2 fontes) |
 | Prejuízo específico com golpes Pix (2 anos) | R$ 2,7 bilhões (+43%) | Pesquisa Febraban de Tecnologia Bancária 2025 | Confirmado (2 fontes) |
-| Consentimentos ativos — Open Finance Brasil | 128 milhões (jan/2026) | Sensedia/Let's Money *State of Open Finance* | Confirmado (2 fontes); diverge de 154M (Febraban, fev/2026) — ver observação |
+| Consentimentos ativos — Open Finance Brasil | **[SUPERADO em 2026-12-04 — ver linha abaixo]** 128 milhões (jan/2026) | Sensedia/Let's Money *State of Open Finance* | Confirmado (2 fontes); diverge de 154M (Febraban, fev/2026) — ver observação |
 | Vazamento Banco Neon (fev/2025) | 30 milhões de clientes (alegado) | Divulgação em fórum cibercriminoso | Parcialmente confirmado — banco nega extensão |
 | Ataque C&M Software / suspensão Pix (jul/2025) | R$ 400 milhões desviados; 3 fintechs suspensas | Banco Central (Resolução BC nº 30) | Confirmado (2 fontes) |
 | Ataque FictorPay (out/2025) | R$ 26 milhões desviados; ~280 transações Pix | Cobertura de imprensa especializada | Confirmado (2 fontes) para o valor da FictorPay isoladamente |
@@ -1845,6 +1928,8 @@ os recursos de acesso disponíveis neste ambiente; mantido o intervalo já regis
 | Vazamento Tesouro Nacional / chaves Pix (5º de 2026, nov/2026) | ~30 mil cadastros + ~4 mil chaves Pix; apenas dados cadastrais | Tesouro Nacional (via IstoÉ / Times Brasil) | Confirmado (2 fontes); incorporado em 2026-11-19 |
 | Agregado — vazamentos de chaves Pix em 2026 (5 episódios) | Mais de 37,6 mil chaves Pix expostas no ano | Banco Central (soma de Agibank+MPGO+Pefisa+Credifit+Tesouro Nacional) | Confirmado (2 fontes); incorporado em 2026-11-19 |
 | Regulação — PSAVs / segurança cibernética (Res. BCB nº 552/2026) | Estende a política de segurança cibernética da Res. BCB nº 85/2021 às Prestadoras de Serviços de Ativos Virtuais | Banco Central (via Capital Aberto / Convergência Digital) | Confirmado (2 fontes); incorporado em 2026-11-19 |
+| Consentimentos ativos — Open Finance Brasil (out/2026) | ~288,2 milhões (+7% sobre set/2026); 166,8 milhões de consentimentos únicos | BIP *Evolução do Open Finance no Brasil* (via Let's Money) / Dashboard do Cidadão oficial (via Finsiders Brasil) | Confirmado (2 fontes); incorporado em 2026-12-04; substitui o intervalo de 208,8–239,8 mi (jul/2026) |
+| Regulação — Open Finance, parcerias de dados com terceiros (Resolução Conjunta nº 21/2026) | Exige contrato de parceria formal para repasse de dados do Open Finance a terceiros fora do SFN; prazo de comunicação ao BC até 1º/12/2026 | Banco Central/CMN (via Mercado&Consumo / Capital Aberto) | Confirmado (2 fontes); incorporado em 2026-12-04 |
 
 **Legenda:** idêntica à da tabela-resumo Global. Itens "Parcialmente confirmado" indicam que o valor numérico
 central foi localizado e é consistente entre as fontes disponíveis, mas ao menos uma condição da regra de ouro
@@ -5206,3 +5291,57 @@ pendente novo identificado neste ciclo (pendências já conhecidas de ciclos ant
   edições novas (Cost of a Data Breach, DBIR Finance Snapshot, State of Financial Services Report, SOTI
   financeiro, estudos de fraude por deepfake, Navigating Cyber 2026, Global Threat Report H2) até
   01/12/2026 (checagem direta das páginas de publicações e busca dedicada). 2026.
+
+---
+
+## Registro do refresh — 2026-12-04 (varredura rotativa: grupo 2 — setor financeiro, recorte Brasil)
+
+Grupo da rotação de 2026-12-04 (dia do ano 338 → (338÷3)%5 = 2): `setores[id=financeiro]` itens do BRASIL
+(golpes, Open Finance, incidentes reportados ao BC, Pix/MED, terceiros/PSTI, regulação CMN/BCB) + cap. 02.
+Ver detalhamento completo item por item na seção "Atualização 2026-12-04 — varredura rotativa (grupo 2/5):
+setor financeiro, recorte Brasil", acima, na subseção Financeiro deste dossiê.
+
+**Resumo do que mudou:** dois gaps confirmados por ≥2 fontes independentes e incorporados: (1) os
+consentimentos ativos de Open Finance saltaram de um intervalo de 208,8–239,8 milhões (jul/2026) para
+~288,2 milhões (out/2026, +7% sobre set/2026; BIP/Let's Money e Dashboard do Cidadão oficial/Finsiders
+Brasil) — atualiza o KPI "Consentimentos ativos de Open Finance" do painel (valor anterior preservado no
+campo `delta`) e o eixo "Superfície de ataque predominante" do comparativo; (2) a Resolução Conjunta nº
+21/2026 (22/10/2026, CMN/BC, dado pré-existente ainda não incorporado), que passa a exigir contrato de
+parceria formal para repasse de dados do Open Finance a terceiros fora do SFN (prazo de comunicação ao BC
+até 1º/12/2026) — incorporada à dimensão "Regulação" e à seção de regulação do cap. 02, sem alterar nenhum
+KPI numérico. Verificado e descartado por falta de segunda fonte independente: a cifra de "115 incidentes
+cibernéticos (78 fraudes) em 2026" atribuída ao Banco Central, localizada em cobertura de veículo único
+gerada por IA — mantido o valor de 99 incidentes (jan–set/2026, REF de 27/10/2026) como o mais recente
+confirmado. Verificação de obsolescência temporal (item 2c): o caso BRB/TJBA segue sem desfecho público
+sobre a disputa contratual (prorrogação de 90 dias do STF válida até o fim de novembro de 2026; pedido de
+nova extensão de 180 dias ainda sem decisão) — mantido o tempo verbal de disputa em curso, sem marcação de
+prazo futuro já vencido; nenhum outro trecho do cap. 02 ou do bloco `financeiro` do `dashboard.json` trata
+como futuro algo cuja data já passou.
+
+**Não confirmado, não incorporado (nesta janela):** a cifra de "115 incidentes/78 fraudes em 2026" (ver
+acima); nenhum 6º episódio da série de vazamentos de chaves Pix nem novo caso de terceiros/PSTI foi
+localizado nesta janela.
+
+Destinos atualizados: `fontes-e-referencias/dossie-pesquisa.md` (este registro e a seção "Atualização
+2026-12-04" acima, na subseção Financeiro), `02-setor-financeiro/README.md` (resumo executivo, seção "Open
+Finance", seção "Regulação" e tabela de superfície de ataque atualizados; refs. [122]-[125] novas) e
+`dashboard/src/data/dashboard.json` (KPI "Consentimentos ativos de Open Finance" atualizado com valor
+anterior preservado no campo `delta`; dimensão "Regulação" e eixo "Superfície de ataque predominante"
+ampliados; `meta.geradoEm`/`meta.verificadoEm` atualizados para 2026-12-04; nova entrada em
+`fontes.incorporacoesRecentes`). Nenhum SVG pendente novo identificado neste ciclo (pendências já
+conhecidas de ciclos anteriores seguem: `02-mapa-regulatorio-financeiro-br`, `02-superficie-pix-openfinance`,
+`03-mapa-regulatorio-energia-br`, `06-tendencias-radar`, `08-roadmap`).
+
+#### Fontes desta revisão
+
+- Let's Money. *Open Finance atinge 288,2 milhões de consentimentos em outubro, segundo estudo da BIP*.
+  Novembro de 2026. https://www.letsmoney.com.br/noticias/open-finance-288-milhoes-consentimentos-outubro-bip/
+- Finsiders Brasil. *Open Finance se aproxima de 290 milhões de consentimentos ativos*. Novembro de 2026.
+  https://finsidersbrasil.com.br/?p=376890
+- Mercado&Consumo. *CMN e BC atualizam regras de segurança e transparência do Open Finance*. 23/10/2026.
+  https://mercadoeconsumo.com.br/23/10/2026/economia/cmn-e-bc-atualizam-regras-de-seguranca-e-transparencia-do-open-finance/
+- Capital Aberto. *BC endurece regras de parcerias no Open Finance*. Outubro de 2026.
+  https://capitalaberto.com.br/regulacao/2026/10/bc-endurece-regras-de-parcerias-no-open-finance
+- brapi.dev (MercadoRegulação e Justiça). *BC vê 115 incidentes cibernéticos em 2026 e alerta para uso de
+  IA*. 2026. https://brapi.dev/news/bc-ve-115-incidentes-ciberneticos-em-2026-e-alerta-para-uso-de-4596581e
+  — checado e não incorporado (fonte única gerada por IA, sem segunda cobertura independente localizada).
