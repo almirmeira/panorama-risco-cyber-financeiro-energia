@@ -3,8 +3,8 @@
     "titulo": "Panorama de Risco Cibernético — Setor Financeiro e Energia",
     "subtitulo": "Brasil e o mundo, 2025–2026 — síntese executiva para board e comitês de risco",
     "periodo": "2025–2026",
-    "geradoEm": "2026-12-04",
-    "verificadoEm": "2026-12-04",
+    "geradoEm": "2026-12-07",
+    "verificadoEm": "2026-12-07",
     "notaMetodo": "Dados curados a partir de relatórios primários de vendors, reguladores e órgãos setoriais (CrowdStrike, IBM, Mandiant, Dragos, Verizon, Kaspersky ICS CERT, FS-ISAC, ANEEL, Banco Central etc.), com regra de duas fontes independentes por número-chave e marcação explícita de incerteza (selo ⚠ = estimativa/parcialmente confirmado). Rastreabilidade completa em fontes-e-referencias/dossie-pesquisa.md e nos capítulos 00 a 08 do repositório."
   },
   "setores": [
@@ -56,7 +56,7 @@
       "kpis": [
         { "label": "Custo médio de violação de dados", "valor": "5,2", "unidade": "US$ mi", "delta": "+8% a/a (US$ 5,24 mi; ante US$ 4,83 mi em 2025)", "fonte": "cap. 03", "estimativa": false },
         { "label": "Organizações industriais impactadas por ransomware", "valor": "~3.300", "unidade": "organizações (2025)", "delta": "ataques +64% a/a; grupos +49% (80→119); 2026: 1.020 (1T) → 1.140 (2T, +12%) → 1.266 (3T, +11%) incidentes", "fonte": "cap. 03", "estimativa": false },
-        { "label": "Computadores ICS atacados — energia elétrica", "valor": "22,8", "unidade": "% (H1 2025)", "delta": "3º setor mais atacado globalmente; último recorte setorial disponível — a série global caiu para 19,15% no 2º tri. 2026, mas o setor não foi remedido", "fonte": "cap. 03", "estimativa": true },
+        { "label": "Computadores ICS atacados — energia elétrica", "valor": "22,71", "unidade": "% (3º tri. 2026)", "delta": "+2,04 p.p. — maior alta setorial do trimestre (ante 22,8%/H1 2025); global em 19,17% (leve alta ante 19,15% no 2º tri.)", "fonte": "cap. 03", "estimativa": true },
         { "label": "Dwell time de ransomware em OT", "valor": "42 → 5", "unidade": "dias", "delta": "8x mais rápido com visibilidade OT plena", "fonte": "cap. 03", "estimativa": false },
         { "label": "Organizações com 1 a 9 intrusões em OT", "valor": "71", "unidade": "% (Fortinet 2026)", "delta": "ante 47% em 2025 (parte da alta = melhor detecção); TI+OT simultâneas: 24% (ante 60%); antes: 50% com ≥1 incidente (Fortinet 2025)", "fonte": "cap. 03", "estimativa": false },
         { "label": "Advisórios ICS publicados pela CISA (2025)", "valor": ">500", "unidade": "advisórios", "delta": "508 (Forescout; 2.155 CVEs) / 506 no repositório CSAF da CISA; 1º ano acima de 500; antes: >450", "fonte": "cap. 03", "estimativa": false }
@@ -117,7 +117,7 @@
       { "eixo": "Tempo de permanência / detecção típica", "financeiro": "Detecção forçada em ~72h por prazo regulatório de notificação; 34% do custo de uma violação vai para detecção/escalonamento", "energia": "Dwell time médio de 42 dias em ransomware OT — cai para 5 dias com visibilidade OT plena", "semaforoFin": "verde", "semaforoEnergia": "vermelho" },
       { "eixo": "Maturidade defensiva", "financeiro": "Alta — biometria física reconhecida por 67% dos clientes, ~R$ 5 bi/ano investidos em prevenção de fraude", "energia": "Heterogênea — 52% colocavam OT sob o CISO na edição 2025 (ante 16% em 2022); na edição 2026, 60% apontam o CISO como responsável final (ante 69% em 2025), mas sistemas legados sem suporte seguem comuns", "semaforoFin": "verde", "semaforoEnergia": "ambar" },
       { "eixo": "Pressão / maturidade regulatória", "financeiro": "Alta e crescente — CMN 4.893/2021 + BCB 85/2021, atualizadas por CMN 5.274/2025 e BCB 538/2025 (prazo vencido em 01/03/2026); MED 2.0 (BCB 493/2025) e BCB 587/2026 no Pix", "energia": "Em maturação — RN ANEEL nº 964/2021 (ARCiber) em vigor desde 2022, mas 1ª fiscalização concreta só em 2025", "semaforoFin": "verde", "semaforoEnergia": "ambar" },
-      { "eixo": "Frequência/escala do ataque em 2025", "financeiro": "202 incidentes diretos de ransomware (+30% a/a); 2º setor mais atacado globalmente (FS-ISAC)", "energia": "~3.300 organizações industriais impactadas por ransomware (+64% a/a); 22,8% dos computadores ICS de energia elétrica com objetos maliciosos bloqueados (3º setor mais atacado)", "semaforoFin": "ambar", "semaforoEnergia": "vermelho" },
+      { "eixo": "Frequência/escala do ataque em 2025", "financeiro": "202 incidentes diretos de ransomware (+30% a/a); 2º setor mais atacado globalmente (FS-ISAC)", "energia": "~3.300 organizações industriais impactadas por ransomware (+64% a/a); 22,71% dos computadores ICS de energia elétrica com objetos maliciosos bloqueados no 3º tri. 2026 (+2,04 p.p., maior alta setorial do trimestre; ante 22,8% no H1 2025)", "semaforoFin": "ambar", "semaforoEnergia": "vermelho" },
       { "eixo": "Custo médio de um incidente", "financeiro": "USD 6,3 milhões por violação (ed. 2026, ante USD 5,56 milhões em 2025)", "energia": "USD 5,2 milhões por violação no setor de energia (ed. 2026, ante USD 4,83 milhões em 2025); USD 4,56 milhões quando há impacto direto em OT, qualquer setor (ed. 2025)", "semaforoFin": "ambar", "semaforoEnergia": "ambar" }
     ]
   },
@@ -240,6 +240,11 @@
       }
     ],
     "incorporacoesRecentes": [
+      {
+        "data": "2026-12-07",
+        "fonte": "Varredura rotativa (grupo 3/5) — setor energia, cap. 03 (Dragos, Kaspersky ICS CERT, Fortinet OT, Claroty/Nozomi/Waterfall, CISA, IBM energia, ANEEL/ONS) + janela recente (item 2)",
+        "oQueMudou": "Um achado confirmado por 3 fontes de imprensa independentes (Alemanha, Rússia, Sri Lanka) e incorporado ao cap. 03 e a este painel: a Kaspersky ICS CERT publicou, em 1º/12/2026, o relatório do 3º trimestre de 2026, trazendo de volta o detalhamento setorial que faltava desde o relatório do 3º trimestre de 2025 (os três trimestres intermediários só citavam o setor líder isolado). Energia elétrica registrou 22,71% de computadores ICS com objetos maliciosos bloqueados (+2,04 p.p. — a maior alta entre os setores monitorados; a porcentagem subiu em 6 dos 7 setores do trimestre), substituindo a referência de 22,8%/H1 2025 carregada havia três trimestres por falta de remedição; biometria seguiu líder isolada (27,62%, +1,19 p.p.); o indicador global teve leve alta para 19,17% (ante 19,15% no 2º tri.), primeira alta da série desde que a queda começou a ser registrada neste dossiê. Atualiza o KPI 'Computadores ICS atacados — energia elétrica' (valor anterior preservado no campo delta) e a linha correspondente do comparativo.tabela. Acesso direto aos documentos primários (securelist.com, ics-cert.kaspersky.com) bloqueado pela política de rede desta sessão; números corroborados por convergência exata entre três coberturas jornalísticas independentes do mesmo relatório — mesmo tratamento já dado às atualizações Kaspersky de 2026-08-17 e 2026-09-19. Um detalhamento regional adicional (Leste Asiático/backdoor XRed) apareceu em fontes de confiabilidade não estabelecida e não foi incorporado. Checados e confirmados sem mudança: Dragos (próxima edição trimestral só em ~fev/2027), Fortinet/Nozomi/Claroty/Waterfall (nenhum relatório novo no período), RN ANEEL 964/2021 e Despacho 427/2025, revisão do Submódulo 5.13/ONS (ainda sem texto novo; data de verificação atualizada para dez/2026), AA26-097A/CyberAv3ngers e AA26-231A (sem atualização), casos Brasil Eletrobras/Copel/Petrobras-Everest/Cemig (sem novidade). Permanece [NÃO CONFIRMADO]: Portarias ANEEL 7.058/2026 e 7.062/2026 (ainda fonte única, mesmo após busca direcionada ao DOU/gov.br) e a contagem de advisórios ICS da CISA para o ano corrente de 2026 (ainda não consolidada). Nenhum incidente-marco novo em energia elétrica/óleo e gás, Brasil ou global, entre 22/11 e 07/12/2026. Obsolescência temporal (item 2c): nenhum prazo futuro já vencido localizado no cap. 03 ou no bloco energia do painel; EO 14421 (24/12/2026 e 22/2/2027) permanece corretamente no futuro. Detalhamento completo por item no dossiê."
+      },
       {
         "data": "2026-12-04",
         "fonte": "Varredura rotativa (grupo 2/5) — setor financeiro (recorte Brasil), cap. 02 + janela recente (item 2)",

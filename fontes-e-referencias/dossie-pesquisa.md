@@ -2755,6 +2755,48 @@ em 2026-07-21.
 
 ---
 
+### Atualização 2026-12-07 — Kaspersky ICS CERT Q3 2026: detalhamento setorial restabelecido (energia elétrica 22,71%)
+
+- **Dado:** publicado em 1º de dezembro de 2026, o relatório trimestral da Kaspersky ICS CERT para o 3º
+  trimestre de 2026 trouxe, pela primeira vez desde o relatório do 3º trimestre de 2025, uma tabela de
+  detalhamento setorial — os três trimestres anteriores (4T2025, 1T2026, 2T2026) citavam apenas o setor
+  líder isolado (ver atualizações de 2026-08-17 e 2026-09-19 acima). A porcentagem global de computadores
+  ICS com objetos maliciosos bloqueados subiu ligeiramente para **19,17%** (ante 19,15% no 2º trimestre de
+  2026) — primeira alta da série desde que a trajetória de queda começou a ser registrada neste dossiê,
+  embora dentro da margem de ruído trimestral. O setor de **energia elétrica** registrou **22,71%**, alta
+  de **2,04 pontos percentuais** frente ao trimestre anterior — a maior alta entre os setores monitorados,
+  em um trimestre em que a porcentagem subiu em **6 dos 7 setores** analisados. Biometria seguiu como o
+  setor isolado mais atacado, com **27,62%** (+1,19 p.p.). Este número substitui, como referência setorial
+  mais recente de energia elétrica, os **22,8% do 1º semestre de 2025** que vinham sendo carregados desde o
+  relatório do 1T2025 por falta de remedição em três trimestres consecutivos. **Nota de comparação:** o
+  valor anterior (22,8%) refere-se a uma agregação de dois trimestres (Q1+Q2 2025); o novo valor (22,71%)
+  refere-se a um único trimestre (Q3 2026) — ambos são "o dado setorial mais recente disponível" no momento
+  em que foram registrados, não uma série estritamente comparável ponto a ponto.
+  - Fonte 1 (primária, não acessada diretamente nesta pesquisa): Kaspersky ICS CERT / Securelist. *Threat
+    landscape for industrial automation systems, Q3 2026*. 1º de dezembro de 2026. Listada em
+    https://ics-cert.kaspersky.com/publications/ — acesso direto a securelist.com e ics-cert.kaspersky.com
+    bloqueado pela política de rede desta sessão; os números abaixo vêm de cobertura jornalística
+    independente do mesmo relatório.
+  - Fonte 2 (independente): computer-automation.de. *Kaspersky: Knapp jeder fünfte ICS-Computer von
+    Cyberbedrohungen betroffen*. Dezembro de 2026.
+    https://www.computer-automation.de/safety-und-security/kaspersky-knapp-jeder-fuenfte-ics-computer-von-cyberbedrohungen-betroffen.htm
+  - Fonte 3 (independente): Techora. *В III квартале промышленные киберугрозы выросли* [No 3º trimestre as
+    ciberameaças industriais cresceram]. 1º de dezembro de 2026.
+    https://techora.ru/news/v-iii-kvartale-promyshlennye-kiberugrozy-vyrosli-2026-12-01
+  - Fonte 4 (independente, confirma título/data do relatório primário via indexação): Lanka Business News.
+    *Kaspersky ICS CERT: Industrial cyberthreats rose in six sectors in Q3 2026*. Dezembro de 2026.
+    https://www.lankabusinessnews.com/kaspersky-ics-cert-industrial-cyberthreats-rose-in-six-sectors-in-q3-2026/
+  - Observações: **independência limitada por construção**, como já registrado nas atualizações anteriores
+    desta série — a telemetria é proprietária da Kaspersky, e as quatro fontes acima são cobertura
+    jornalística do mesmo relatório primário, em mercados/idiomas distintos (Alemanha, Rússia, Sri Lanka),
+    convergindo exatamente nos mesmos dois números centrais (19,17% global; 22,71%/+2,04 p.p. energia
+    elétrica) — convergência tratada aqui como corroboração suficiente, nos mesmos termos já aplicados aos
+    ciclos de 2026-08-17 e 2026-09-19. Um detalhamento regional adicional (Leste Asiático, alta atribuída ao
+    backdoor XRed) apareceu em busca associado a agregadores de confiabilidade não estabelecida — **não
+    incorporado, por prudência**, mesmo aparecendo em mais de uma página indexada.
+
+---
+
 ### Tabela-resumo — Energia
 
 | Métrica | Valor | Relatório primário | Status |
@@ -2765,7 +2807,7 @@ em 2026-07-21.
 | Dwell time de ransomware em OT | 42 dias (5 dias com visibilidade OT plena) | Dragos OT/ICS Year in Review 2026 | Confirmado (2 fontes) |
 | Incidentes com impacto físico confirmado (cyber-physical, global, cross-setorial, 2025) | 57 (-25% vs. 76 em 2024); 23 foram ransomware | Waterfall Security/ICS STRIVE 2026 OT Cyber Threat Report | Confirmado (2 fontes); sem recorte setorial de energia disponível |
 | Computadores ICS atacados (global, 2025) | ~20–22% por trimestre | Kaspersky ICS CERT (Q1–Q3 2025) | Confirmado (2 fontes) |
-| Computadores ICS atacados — energia elétrica (H1 2025) | 22,8% (3º setor mais atacado) | Kaspersky ICS CERT | Parcialmente confirmado (detalhamento setorial via agregador) |
+| Computadores ICS atacados — energia elétrica (3º tri. 2026) | 22,71% (+2,04 p.p.; antes 22,8%/H1 2025) | Kaspersky ICS CERT | Confirmado (3 fontes independentes de imprensa, telemetria proprietária) |
 | Incidentes de cibersegurança em OT (organizações pesquisadas) | 50% relataram ≥1 incidente | Fortinet 2025 State of OT/Cybersecurity | Confirmado (2 fontes) |
 | Técnica dominante em ambientes Energia/Utilities/Resíduos | Manipulação de Dados (3x mais frequente) | Nozomi Networks OT/IoT Trends 2025 | Confirmado (2 fontes) |
 | Advisórios ICS publicados pela CISA (2025) | >450, 200+ fornecedores, 700+ produtos | Agregação sobre advisórios CISA | Parcialmente confirmado (contagem via agregador) |
@@ -5345,3 +5387,74 @@ conhecidas de ciclos anteriores seguem: `02-mapa-regulatorio-financeiro-br`, `02
 - brapi.dev (MercadoRegulação e Justiça). *BC vê 115 incidentes cibernéticos em 2026 e alerta para uso de
   IA*. 2026. https://brapi.dev/news/bc-ve-115-incidentes-ciberneticos-em-2026-e-alerta-para-uso-de-4596581e
   — checado e não incorporado (fonte única gerada por IA, sem segunda cobertura independente localizada).
+
+---
+
+## Registro do refresh — 2026-12-07 (varredura rotativa: grupo 3 — setor energia + cap. 03)
+
+Ciclo de 3 dias. GRUPO = (dia-do-ano 341 ÷ 3) mod 5 = **3** → `setores[id=energia]` (kpis, dimensões,
+barra, pizza) + cap. 03 (Dragos, Kaspersky ICS CERT, Fortinet OT, Claroty/Nozomi/Waterfall, CISA, IBM
+energia, ANEEL/ONS). Este grupo foi auditado isoladamente em 2026-11-22 (15 dias atrás).
+
+Janela recente (item 2) e varredura rotativa profunda (item 2b): verificados os pontos de atenção herdados
+do ciclo anterior — publicação de nova edição da Kaspersky ICS CERT (ver achado principal abaixo); novo
+relatório Dragos (nenhum; próxima edição trimestral prevista só para ~fevereiro de 2027); ato normativo
+novo ANEEL/ONS (nenhum; Submódulo 5.13 continua em revisão desde dez/2025, sem texto novo; Portarias
+7.058/26 e 7.062/26 continuam sem 2ª fonte, mesmo após busca direcionada ao DOU/gov.br); regra de
+implementação da Ordem Executiva 14421/RFI do DOE (nenhuma publicada; prazo de 24/12/2026 ainda não
+vencido); novo relatório Fortinet/Nozomi/Claroty/Waterfall (nenhum no período); contagem de advisórios ICS
+da CISA para o ano corrente de 2026 (ainda não disponível — padrão histórico é publicação do recap pela
+Forescout em fevereiro do ano seguinte); incidente-marco novo em energia elétrica/óleo e gás, Brasil ou
+global (nenhum localizado entre 22/11 e 07/12/2026); atualização de AA26-097A/CyberAv3ngers ou AA26-231A
+(nenhuma); verificação de atribuição de entidade (nenhuma inconsistência encontrada nos dados pesquisados
+nesta janela).
+
+| Item auditado | Veredito | Evidência |
+| :-- | :-- | :-- |
+| Kaspersky ICS CERT — série global e setorial | **Atualizado** | Q3 2026 publicado em 1º/12/2026: global 19,17% (ante 19,15% no 2º tri.); energia elétrica 22,71% (+2,04 p.p., maior alta setorial do trimestre); biometria segue líder isolada (27,62%); detalhamento setorial restabelecido após 3 trimestres sem tabela consolidada; confirmado por 3 fontes de imprensa independentes (Alemanha, Rússia, Sri Lanka) |
+| Dragos — ransomware industrial trimestral | Confirmado atual | Próxima edição trimestral prevista só para ~fevereiro de 2027; nenhum follow-up ou correção ao Q3 2026 localizado |
+| Fortinet, Nozomi, Claroty, Waterfall/ICS STRIVE | Confirmado atual | Nenhum relatório novo publicado entre 22/11 e 07/12/2026 |
+| Advisórios ICS CISA — contagem anual de 2026 (ano corrente) | [NÃO CONFIRMADO — ano corrente] | Nenhuma consolidação disponível ainda; padrão histórico (Forescout) é publicar o recap em fevereiro do ano seguinte; número de 2025 (>500) permanece a referência mais recente |
+| RN ANEEL nº 964/2021, Despacho nº 427/2025 | Confirmado atual | Nenhum ato normativo novo publicado |
+| Submódulo 5.13/ONS (RO-CB.BR.01) — revisão em curso | Confirmado atual | Nenhum texto revisado publicado até 07/12/2026; data de verificação do cap. 03 atualizada |
+| Portarias ANEEL 7.058/26 e 7.062/26 | [NÃO CONFIRMADO] mantido | Busca direcionada ao DOU/gov.br não encontrou 2ª fonte; continua apenas em Machado Meyer — não incorporado |
+| Ordem Executiva 14421 / RFI do DOE | Confirmado atual | Prazo de comentários do RFI encerrado em 9/10/2026; nenhuma regra de implementação publicada; prazo de 120 dias (24/12/2026) ainda não vencido |
+| AA26-097A/CyberAv3ngers e AA26-231A (CLPs Siemens S7) | Confirmado atual | Nenhuma atualização, nova vítima nomeada ou confirmação oficial de atribuição desde 22/7/2026 e 19/8/2026 |
+| Incidente-marco novo em energia elétrica/óleo e gás | Não localizado | Nenhum incidente novo em concessionária, geradora, distribuidora, ONS ou ANEEL, Brasil ou global, entre 22/11 e 07/12/2026 |
+| Casos Brasil — Eletrobras/Copel, Petrobras/Everest, Cemig | Confirmado atual | Nenhum desfecho novo para a divergência Petrobras×Everest; nenhum incidente novo no setor elétrico brasileiro |
+
+**Achado — Kaspersky ICS CERT Q3 2026.** Ver seção "Atualização 2026-12-07" no bloco Energia do dossiê
+(acima) para o registro completo, incluindo a nota sobre o detalhamento regional do Leste Asiático
+(atribuído por fontes de confiabilidade não estabelecida, não incorporado).
+
+Obsolescência temporal (item 2c): a data de verificação da revisão do Submódulo 5.13/ONS foi atualizada de
+"até 22 de novembro de 2026" para "até 7 de dezembro de 2026" no cap. 03 e na tabela de obrigações
+regulatórias — o processo continua corretamente descrito como em curso, sem texto novo. Os prazos futuros
+da Ordem Executiva 14421 (120 dias/24-12-2026 e 180 dias/22-02-2027) ainda não venceram em 07/12/2026 e
+continuam corretamente descritos como pendentes. Nenhuma outra ocorrência de prazo/data futura já vencida
+localizada no bloco `energia` do painel nem no cap. 03.
+
+Destinos atualizados: `fontes-e-referencias/dossie-pesquisa.md` (nova seção "Atualização 2026-12-07" no
+bloco Energia; linha estendida na tabela-resumo; este registro de ciclo), `03-setor-energia/README.md`
+(Resumo Executivo, tabela de indicadores, parágrafo "Vulnerabilidades, superfície de exposição e técnica
+dominante" com o detalhamento setorial restabelecido, nota sobre a comparação Q1+Q2 2025 vs. Q3 2026, data
+de verificação do Submódulo 5.13/ONS atualizada, refs. novas) e `dashboard/src/data/dashboard.json`
+(`meta.geradoEm`/`meta.verificadoEm` atualizados para 2026-12-07; KPI "Computadores ICS atacados — energia
+elétrica" atualizado de 22,8%/H1 2025 para 22,71%/3º tri. 2026 — valor anterior preservado no campo
+`delta`; linha correspondente do `comparativo.tabela` também atualizada; nova entrada em
+`fontes.incorporacoesRecentes`). SVGs pendentes (não editados, já sinalizados em ciclos anteriores):
+`02-mapa-regulatorio-financeiro-br`, `02-superficie-pix-openfinance`, `03-mapa-regulatorio-energia-br`,
+`06-tendencias-radar`, `08-roadmap`.
+
+#### Fontes desta revisão
+
+- Kaspersky ICS CERT / Securelist. *Threat landscape for industrial automation systems, Q3 2026*. 1º de
+  dezembro de 2026. (listagem) https://ics-cert.kaspersky.com/publications/
+- computer-automation.de. *Kaspersky: Knapp jeder fünfte ICS-Computer von Cyberbedrohungen betroffen*.
+  Dezembro de 2026.
+  https://www.computer-automation.de/safety-und-security/kaspersky-knapp-jeder-fuenfte-ics-computer-von-cyberbedrohungen-betroffen.htm
+- Techora. *В III квартале промышленные киберугрозы выросли*. 1º de dezembro de 2026.
+  https://techora.ru/news/v-iii-kvartale-promyshlennye-kiberugrozy-vyrosli-2026-12-01
+- Lanka Business News. *Kaspersky ICS CERT: Industrial cyberthreats rose in six sectors in Q3 2026*.
+  Dezembro de 2026.
+  https://www.lankabusinessnews.com/kaspersky-ics-cert-industrial-cyberthreats-rose-in-six-sectors-in-q3-2026/

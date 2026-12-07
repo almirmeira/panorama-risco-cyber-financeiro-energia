@@ -23,9 +23,9 @@
 >   incidentes conhecidos (Eletrobras/Copel 2021, Petrobras/Everest 2025, Cemig 2026) mostram, até
 >   aqui, segmentação bem-sucedida entre TI corporativa/atendimento comprometidos e OT crítico
 >   preservado.
-> - **Número-chave:** no 1º semestre de 2025, **22,8%** dos computadores ICS do setor de energia
->   elétrica tiveram objetos maliciosos bloqueados — 3º setor mais atacado globalmente, atrás apenas
->   de biometria e automação predial [1][2].
+> - **Número-chave:** no 3º trimestre de 2026, **22,71%** dos computadores ICS do setor de energia
+>   elétrica tiveram objetos maliciosos bloqueados (+2,04 pontos percentuais — a maior alta setorial do
+>   trimestre; ante 22,8% no 1º semestre de 2025) [50][51][90][91].
 
 ## Contexto Global
 
@@ -50,8 +50,8 @@ pesquisa.
 | *Ransomware* industrial (1º→3º tri. 2026)                           | 1.020 → 1.140 → 1.266 incidentes (+12%; +11%)  | Dragos [61][62][83][84]      |
 | Incidentes com impacto físico confirmado (*cyber-physical*, global, cross-setorial) | 57 em 2025 (-25% vs. 76 em 2024); 23 foram *ransomware* (ante 45) | Waterfall Security/ICS STRIVE [85][86] |
 | *Dwell time* de *ransomware* em ambientes OT                        | 42 dias (5 dias com visibilidade OT plena)     | Dragos [3][4]                |
-| Computadores ICS atacados — energia elétrica (1º sem. 2025)        | 22,8% (3º setor mais atacado globalmente)      | Kaspersky ICS CERT [50][51]  |
-| Computadores ICS atacados — global (2º tri. 2026)                   | 19,15% (menor patamar desde 2022)              | Kaspersky ICS CERT [50][59][60] |
+| Computadores ICS atacados — energia elétrica (3º tri. 2026)        | 22,71% (+2,04 p.p.; antes 22,8% no 1º sem. 2025) | Kaspersky ICS CERT [50][51][90][91] |
+| Computadores ICS atacados — global (3º tri. 2026)                   | 19,17% (leve alta; ante 19,15% no 2º tri.)     | Kaspersky ICS CERT [50][59][60][90][91] |
 | Intrusões em OT (organizações pesquisadas, ed. 2026)                | 71% relataram de 1 a 9 intrusões (ante 47%); 24% com intrusão simultânea TI+OT (ante 60%) — ed. 2025: 50% com ≥ 1 incidente | Fortinet [63][64] (ed. 2025: [5][6]) |
 | Técnica dominante em ambientes Energia/Utilities/Resíduos           | Manipulação de Dados (3x mais frequente)       | Nozomi Networks [7][8]       |
 | Advisórios ICS publicados pela CISA (2025)                         | > 500 (508 segundo a Forescout; 506 no repositório CSAF da CISA) — antes: > 450 | Forescout; CISA [9][10]       |
@@ -103,31 +103,39 @@ pesquisa.)
 ### Vulnerabilidades, superfície de exposição e técnica dominante
 
 A Kaspersky ICS CERT mediu, ao longo de 2025, entre **20,1% e 21,9%** de computadores ICS globais com
-objetos maliciosos bloqueados por trimestre, e a série seguiu **em queda** desde então: **19,7%** no 4º
-trimestre de 2025, **19,6%** no 1º trimestre de 2026 e **19,15%** no 2º trimestre de 2026 — o menor
-patamar desde 2022 [50][51][52][59][60]. A dispersão regional é muito maior que a variação global: no 2º
-trimestre de 2026 o indicador foi de **8,1%** no Norte da Europa a **27,9%** na África [59][60]. No
-recorte específico do setor de **energia elétrica**, o 1º semestre de 2025 registrou **22,8%**, tornando
-o setor o **3º mais atacado globalmente**, atrás apenas de biometria (28,1%) e automação predial (25%)
-[50][51]. A internet permanece a principal fonte de infecção — **7,88%** dos computadores ICS no 1º
-trimestre de 2026 (ante ~10% no 1T2025) —, seguida por clientes de e-mail (**2,59%**) e mídia removível
-(**0,26%**, em queda contínua) [50]. Um sinal em direção oposta à do indicador agregado: a porcentagem de
-computadores ICS visados especificamente por *ransomware* **subiu em quase todas as regiões** entre o 1º
-e o 2º trimestre de 2026 — Austrália/Nova Zelândia (+67%), Sudeste Asiático (+50%), América do Sul (+38%),
-África e Ásia Central (+31% cada) e Oriente Médio (+11%) [59][60].
+objetos maliciosos bloqueados por trimestre, e a série seguiu **em queda** até o 2º trimestre de 2026:
+**19,7%** no 4º trimestre de 2025, **19,6%** no 1º trimestre de 2026 e **19,15%** no 2º trimestre de 2026
+— o menor patamar desde 2022 —, revertendo para uma leve alta de **19,17%** no 3º trimestre de 2026
+[50][51][52][59][60][90][91]. A dispersão regional é muito maior que a variação global: no 2º trimestre
+de 2026 o indicador foi de **8,1%** no Norte da Europa a **27,9%** na África [59][60]. No recorte
+específico do setor de **energia elétrica**, o 1º semestre de 2025 registrou **22,8%** — dado que
+permaneceu como referência setorial mais recente por três trimestres consecutivos sem remedição, até o
+relatório do 3º trimestre de 2026 trazer de volta o detalhamento setorial: **22,71%**, alta de **2,04
+pontos percentuais** frente ao trimestre anterior e a **maior alta entre os setores monitorados** — a
+porcentagem subiu em **6 dos 7 setores** analisados naquele trimestre; biometria seguiu como setor isolado
+mais atacado, com **27,62%** (+1,19 p.p.) [50][51][90][91]. A internet permanece a principal fonte de
+infecção — **7,88%** dos computadores ICS no 1º trimestre de 2026 (ante ~10% no 1T2025) —, seguida por
+clientes de e-mail (**2,59%**) e mídia removível (**0,26%**, em queda contínua) [50]. Um sinal em direção
+oposta à do indicador agregado: a porcentagem de computadores ICS visados especificamente por *ransomware*
+**subiu em quase todas as regiões** entre o 1º e o 2º trimestre de 2026 — Austrália/Nova Zelândia (+67%),
+Sudeste Asiático (+50%), América do Sul (+38%), África e Ásia Central (+31% cada) e Oriente Médio (+11%)
+[59][60].
 
-**Duas notas de precisão.** Primeira: o detalhamento setorial exato (biometria/energia/óleo e gás) não
-foi confirmado linha a linha contra o documento primário de cada trimestre — o valor foi obtido por
-agregação de cobertura especializada que cita a mesma série trimestral da Kaspersky, e é tratado aqui
-como parcialmente confirmado [51]. Segunda: os relatórios do 4º trimestre de 2025, do 1º trimestre de
-2026 e do 2º trimestre de 2026 **não publicam tabela setorial consolidada**, apenas o setor líder isolado
-(óleo e gás em alta no 4T2025; manufatura, +1,0 p.p., no 1T2026; biometria segue líder isolada, com
-**26,44%**, no 2T2026) [50][52][59][60]. Por isso os **22,8%** do 1º semestre de 2025 seguem sendo o dado
-setorial mais recente disponível para energia elétrica — a queda do indicador global **não** deve ser lida
-como queda equivalente no setor elétrico, que não foi medido de novo. Uma busca inicial sobre o 2T2026
-retornou uma alegação avulsa de **21,3%** especificamente para energia elétrica, mas uma segunda checagem
-direcionada ao conteúdo do relatório primário não a reproduziu — não incorporada, por não atender à regra
-de duas fontes com o mesmo número.
+**Notas de precisão.** O acesso direto aos documentos primários (securelist.com e ics-cert.kaspersky.com)
+esteve bloqueado pela política de rede desta sessão de pesquisa nos ciclos de 2026-08-17, 2026-09-19 e
+2026-12-07; os valores dessas três atualizações vêm de cobertura jornalística independente que cita a
+mesma série trimestral da Kaspersky — telemetria proprietária, portanto com independência limitada por
+construção, mas com convergência exata do número central entre fontes de mercados/idiomas distintos em
+cada ocasião, tratada aqui como corroboração suficiente [51][90][91]. Os relatórios do 4º trimestre de
+2025, do 1º e do 2º trimestre de 2026 não publicaram tabela setorial consolidada, apenas o setor líder
+isolado (óleo e gás em alta no 4T2025; manufatura, +1,0 p.p., no 1T2026; biometria líder isolada, com
+26,44%, no 2T2026) [50][52][59][60] — lacuna que o relatório do 3º trimestre de 2026 encerrou ao
+restabelecer o detalhamento setorial completo, acima. Uma busca inicial sobre o 2T2026 havia retornado uma
+alegação avulsa de **21,3%** especificamente para energia elétrica, mas uma segunda checagem direcionada
+ao conteúdo do relatório primário não a reproduziu — não incorporada, por não atender à regra de duas
+fontes com o mesmo número; permanece descartada. Um detalhamento regional adicional do 3º trimestre de
+2026 (Leste Asiático, alta atribuída ao backdoor XRed) apareceu em busca associado a agregadores de
+confiabilidade não estabelecida e não foi incorporado a este capítulo.
 
 A CISA publicou mais de **500 advisórios ICS** em 2025 — **508**, com **2.155 CVEs**, segundo a
 Forescout, o primeiro ano acima de 500; o repositório CSAF oficial da CISA contém **506** advisórios de
@@ -366,7 +374,7 @@ enviar à ANEEL as informações necessárias ao acompanhamento da implementaç�
 segurança cibernética, conforme exigido pela RN nº 964/2021 [40][41]. Em **2 de dezembro de 2025**, o ONS
 abriu uma pesquisa com os agentes do setor para colher sugestões e pontos de atenção sobre a versão em
 vigor da RO-CB.BR.01, como insumo para um ciclo de revisão **previsto para ocorrer ao longo de 2026**,
-com foco em modernizar as exigências e incorporar práticas internacionais; até 22 de novembro de 2026 não
+com foco em modernizar as exigências e incorporar práticas internacionais; até 7 de dezembro de 2026 não
 havia texto revisado publicado nem cronograma definitivo de conclusão — a versão vigente (rev. 00,
 9/7/2021) permanece em vigor [78][79]. A Figura 2 organiza essas camadas
 regulatórias em linha do tempo, incluindo a referência técnica internacional da IEC 62443 (não é norma
@@ -438,7 +446,7 @@ ao cliente comprometidos sem impacto confirmado em OT.
 | LGPD (Lei nº 13.709/2018)                                    | Congresso Nacional / ANPD | Todos os setores, dados pessoais                   | Consentimento e governança de dados                  | Em vigor desde 2020 (transversal)                |
 | Resolução CNPE nº 24/2021                                    | CNPE                       | Coordenação setorial de resposta a incidentes       | Atribui à ANEEL a coordenação setorial                | Em vigor                                          |
 | RN ANEEL nº 964/2021                                        | ANEEL                      | Concessionárias, permissionárias, autorizadas, ONS  | Política de segurança cibernética + define o ARCiber  | Vigente desde 1º/7/2022                          |
-| Submódulo 5.13 — RO-CB.BR.01 (ONS)                           | ONS / ANEEL                | Centros de operação e infraestrutura ONS↔agentes    | Controles mínimos de segurança cibernética no ARCiber | Vigente desde 9/7/2021; ondas de 18 e 27 meses (até out/2023); revisão em curso (consulta aberta em dez/2025, prevista ao longo de 2026, sem texto novo até nov/2026) |
+| Submódulo 5.13 — RO-CB.BR.01 (ONS)                           | ONS / ANEEL                | Centros de operação e infraestrutura ONS↔agentes    | Controles mínimos de segurança cibernética no ARCiber | Vigente desde 9/7/2021; ondas de 18 e 27 meses (até out/2023); revisão em curso (consulta aberta em dez/2025, prevista ao longo de 2026, sem texto novo até dez/2026) |
 | Despacho ANEEL nº 427/2025                                   | ANEEL                      | Todos os agentes sob a RN nº 964/2021               | Envio de informações sobre implementação da política  | Prazo encerrado em 30/6/2025                     |
 | ISA/IEC 62443                                                | ISA/IEC (internacional)   | IACS em geral — referência técnica                  | Zonas, conduítes, Níveis de Segurança (SL 1–4)        | Referência técnica; não é lei brasileira         |
 
@@ -732,3 +740,12 @@ https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Arti
 [89] SecurityAffairs. *NSA, CISA, FBI, DOE, and EPA Warn of Active AI-Assisted Attacks on Siemens S7
 PLCs*. 19 de agosto de 2026.
 https://securityaffairs.com/197566/ics-scada/nsa-cisa-fbi-doe-and-epa-warn-of-active-ai-assisted-attacks-on-siemens-s7-plcs.html
+
+[90] computer-automation.de. *Kaspersky: Knapp jeder fünfte ICS-Computer von Cyberbedrohungen betroffen*
+(cobertura independente do relatório Kaspersky ICS CERT Threat landscape for industrial automation
+systems, Q3 2026). Dezembro de 2026.
+https://www.computer-automation.de/safety-und-security/kaspersky-knapp-jeder-fuenfte-ics-computer-von-cyberbedrohungen-betroffen.htm
+
+[91] Techora. *В III квартале промышленные киберугрозы выросли* (cobertura independente do mesmo
+relatório). 1º de dezembro de 2026.
+https://techora.ru/news/v-iii-kvartale-promyshlennye-kiberugrozy-vyrosli-2026-12-01
