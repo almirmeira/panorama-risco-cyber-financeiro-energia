@@ -1,0 +1,107 @@
+1.1.1-cramfs FALHA   módulo cramfs desabilitado                                insmod /lib/modules/6.8.0-111-generic/kernel/fs/cramfs/cramfs.ko.zst 
+1.1.1-freevxfs FALHA   módulo freevxfs desabilitado                              insmod /lib/modules/6.8.0-111-generic/kernel/fs/freevxfs/freevxfs.ko.zst 
+1.1.1-hfs FALHA   módulo hfs desabilitado                                   insmod /lib/modules/6.8.0-111-generic/kernel/fs/hfs/hfs.ko.zst 
+1.1.1-hfsplus FALHA   módulo hfsplus desabilitado                               insmod /lib/modules/6.8.0-111-generic/kernel/fs/hfsplus/hfsplus.ko.zst 
+1.1.1-jffs2 FALHA   módulo jffs2 desabilitado                                 insmod /lib/modules/6.8.0-111-generic/kernel/fs/jffs2/jffs2.ko.zst 
+1.1.1-udf FALHA   módulo udf desabilitado                                   insmod /lib/modules/6.8.0-111-generic/kernel/fs/udf/udf.ko.zst 
+1.1.1-usb-storage FALHA   módulo usb-storage desabilitado                           insmod /lib/modules/6.8.0-111-generic/kernel/drivers/usb/storage/usb-storage.ko.zst 
+1.1.2    FALHA   /tmp em partição própria com nodev,nosuid,noexec        sem montagem própria
+1.1.3    FALHA   /dev/shm com nodev,nosuid,noexec                           rw,nosuid,nodev,inode64
+1.2.1    FALHA   sem atualizações pendentes                               84 pacotes
+1.2.2    OK      atualização automática de segurança ligada             APT::Periodic::Unattended-Upgrade "1";
+1.3.1    OK      AppArmor carregado                                         118 profiles are loaded.
+1.5.1    OK      ASLR completo (randomize_va_space=2)                       2
+1.5.2    OK      ptrace restrito (yama>=1)                                  1
+1.5.3    FALHA   core dump de setuid desligado (fs.suid_dumpable=0)         2
+1.5.4    FALHA   core dumps limitados (hard core 0)                         #root            hard    core            100000
+1.6.1    FALHA   aviso legal em /etc/issue.net                              Ubuntu 24.04.4 LTS 
+2.1-ModemManager FALHA   serviço desnecessário ModemManager parado                active
+2.1-udisks2 FALHA   serviço desnecessário udisks2 parado                     active
+2.1-upower FALHA   serviço desnecessário upower parado                      active
+2.1-multipathd FALHA   serviço desnecessário multipathd parado                  active
+2.1-fwupd OK      serviço desnecessário fwupd parado                       inactive
+2.1-avahi-daemon OK      serviço desnecessário avahi-daemon parado                inactive
+2.1-cups OK      serviço desnecessário cups parado                        inactive
+2.1-rpcbind OK      serviço desnecessário rpcbind parado                     inactive
+2.2.1    OK      sincronização de horário ativa                          yes
+2.3.1    FALHA   cron: /etc/crontab 600 root                                644 root
+2.3-cron.hourly FALHA   cron: /etc/cron.hourly 700                                 755
+2.3-cron.daily FALHA   cron: /etc/cron.daily 700                                  755
+2.3-cron.weekly FALHA   cron: /etc/cron.weekly 700                                 755
+2.3-cron.monthly FALHA   cron: /etc/cron.monthly 700                                755
+2.3-cron.d FALHA   cron: /etc/cron.d 700                                      755
+3.3-all.send_redirects FALHA   net.ipv4.conf.all.send_redirects=0                         1
+3.3-default.send_redirects FALHA   net.ipv4.conf.default.send_redirects=0                     1
+3.3-all.accept_redirects OK      net.ipv4.conf.all.accept_redirects=0                       0
+3.3-default.accept_redirects OK      net.ipv4.conf.default.accept_redirects=0                   0
+3.3-all.secure_redirects FALHA   net.ipv4.conf.all.secure_redirects=0                       1
+3.3-default.secure_redirects FALHA   net.ipv4.conf.default.secure_redirects=0                   1
+3.3-all.accept_source_route OK      net.ipv4.conf.all.accept_source_route=0                    0
+3.3.log  FALHA   log de pacotes marcianos (log_martians=1)                  0
+3.3.syn  OK      SYN cookies                                                1
+3.3.rp   OK      filtro de rota reversa (rp_filter>=1)                      2
+3.3.fwd  EXCEÇÃO roteamento IPv4 desligado                                  ip_forward=1 (exigido pelo Docker)
+3.4.1    OK      IPv6 desligado ou filtrado                                 ipv6.disable=1
+3.5.1    FALHA   firewall de entrada com negação por padrão              
+3.5.2    FALHA   regras de firewall persistidas                             enabled
+3.5.3    OK      portas do Docker contidas (DOCKER-USER)                    2 regras DROP
+5.1.1    FALHA   sshd_config 600 root                                       644 root
+5.1.2    OK      SSH: root não entra                                       no
+5.1.3    FALHA   SSH: MaxAuthTries <= 4                                     6
+5.1.4    FALHA   SSH: X11Forwarding no                                      yes
+5.1.5    FALHA   SSH: LoginGraceTime <= 60                                  120
+5.1.6    FALHA   SSH: ClientAliveInterval 1-900                             0
+5.1.7    FALHA   SSH: sem MAC fraco (sha1/umac-64)                          4 fracos
+5.1.8    FALHA   SSH: banner de aviso                                       none
+5.1.9    FALHA   SSH: MaxStartups 10:30:60                                  10:30:100
+5.1.10   OK      SSH: MaxSessions <= 10                                     10
+5.1.11   OK      SSH: senha desligada (só chave)                           no
+5.1.12   EXCEÇÃO SSH: AllowTcpForwarding no                                 yes (usado para chegar ao MISP)
+5.2.1    OK      sudo com pty (use_pty)                                     Defaults	use_pty
+5.2.2    FALHA   sudo com log próprio                                      
+5.2.3    EXCEÇÃO sudo exige senha                                           almir ALL=(ALL) NOPASSWD:ALL (automação do deploy usa sudo -n)
+5.3.1    FALHA   qualidade de senha (pam_pwquality)                         0
+5.3.2    FALHA   bloqueio por tentativas (pam_faillock)                     0
+5.4.1    FALHA   validade de senha padrão <= 365 dias                      99999
+5.4.2    FALHA   umask padrão 027                                          022
+awk: cmd. line:1: $3==0{printf $1\" \"}
+awk: cmd. line:1:                ^ backslash not last character on line
+5.4.3    OK      só root com UID 0                                         
+6.1.1    FALHA   journald persistente e comprimido                          
+6.2.1    OK      auditd ativo                                               active
+6.2-time-change FALHA   auditd: regra time-change                                  0
+6.2-identity FALHA   auditd: regra identity                                     0
+6.2-sudoers FALHA   auditd: regra sudoers                                      0
+6.2-logins FALHA   auditd: regra logins                                       0
+6.2-perm_mod FALHA   auditd: regra perm_mod                                     0
+6.2-mounts FALHA   auditd: regra mounts                                       0
+6.2-session FALHA   auditd: regra session                                      0
+6.2-scope FALHA   auditd: regra scope                                        0
+6.2-privileged FALHA   auditd: regra privileged                                   0
+6.2.e    FALHA   auditd: regras imutáveis (-e 2)                           1
+6.3.1    FALHA   AIDE instalado e inicializado                              sem base
+6.3.2    FALHA   AIDE verificado diariamente                                not-found
+7.1.1    OK      /etc/shadow 640 ou mais restrito                           640
+7.1.2    FALHA   nenhum arquivo gravável por todos                         6 arquivos
+N2.5.1   FALHA   nginx: server_tokens off                                   
+N2.1     FALHA   nginx: site padrão removido                               default score ttx 
+N4.1.4   FALHA   nginx: só TLS 1.2/1.3                                      ssl_protocols TLSv1.2 TLSv1.3;|	ssl_protocols TLSv1 TLSv1.1 TLSv1.2 TLSv1.3; # Dropping SSLv3, ref: POODLE|
+N4.1.5   FALHA   nginx: cifras fortes definidas                             0 diretivas
+N2.4.3   FALHA   nginx: limite de corpo e tempo                             0
+N5.2     FALHA   nginx: limite de taxa (limit_req)                          0 zonas
+N2.3     OK      nginx: conf 640 ou mais restrito / chave TLS 600           600
+W-Strict-Transport-Security FALHA   painel envia Strict-Transport-Security                     
+W-Content-Security-Policy FALHA   painel envia Content-Security-Policy                       
+W-X-Content-Type-Options FALHA   painel envia X-Content-Type-Options                        
+W-Referrer-Policy FALHA   painel envia Referrer-Policy                               
+W-Permissions-Policy FALHA   painel envia Permissions-Policy                            
+W-X-Frame-Options FALHA   painel envia X-Frame-Options                               
+W-Server FALHA   painel não revela versão do servidor                     Server: nginx/1.24.0 (Ubuntu)
+W-Login  OK      tela de login com CSP e no-store                           2
+W-Anon   OK      painel exige login                                         302
+W-TLS10  OK      TLS 1.0 recusado                                           
+D2.x     FALHA   docker: rotação de log dos contêineres                  sem daemon.json
+D2.y     FALHA   docker: live-restore                                       
+D2.z     EXCEÇÃO docker: no-new-privileges padrão                           (MISP precisa trocar de usuário)
+---
+OK=27 FALHA=72 EXCEÇÃO=4
