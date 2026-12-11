@@ -103,7 +103,11 @@ etapa_nginx() {
   install -m 644 "$DEPLOY/nginx-cabecalhos.conf" /etc/nginx/snippets/cabecalhos-seguranca.conf
   install -m 644 "$DEPLOY/nginx-csp.conf" /etc/nginx/snippets/csp-painel.conf
   install -m 644 "$DEPLOY/nginx-score.conf" /etc/nginx/sites-available/score
-  sed -i -E 's/^(\s*)ssl_protocols TLSv1 TLSv1.1/\1# CIS: em conf.d\/00-hardening.conf\n\1# ssl_protocols TLSv1 TLSv1.1/' /etc/nginx/nginx.conf
+  # Diretiva repetida no mesmo contexto http derruba o nginx -t: comenta no
+  # nginx.conf toda diretiva que o 00-hardening.conf passa a definir.
+  for d in $(grep -oE '^[a-z_]+' "$DEPLOY/nginx-hardening.conf" | sort -u); do
+    sed -i -E "s/^(\s*)($d\s)/\1# (CIS, ver conf.d\/00-hardening.conf) \2/" /etc/nginx/nginx.conf
+  done
   rm -f /etc/nginx/sites-enabled/default
   if nginx -t 2>/dev/null; then systemctl reload nginx; log "nginx recarregado"
   else nginx -t || true; rm -rf /etc/nginx && cp -a "$BK/etc/nginx" /etc/nginx; log "nginx -t falhou, revertido"; return 1; fi
