@@ -5,6 +5,8 @@ padrão, como o resto do lado servidor do projeto.
 """
 
 import base64
+import contextlib
+import fcntl
 import hashlib
 import hmac
 import json
@@ -135,8 +137,14 @@ def csrf_da_sessao(segredo, token):
     return hmac.new(segredo, b"csrf|" + token.encode(), hashlib.sha256).hexdigest()[:40]
 
 
+def iguais(a, b):
+    """Comparação em tempo constante que não explode com texto fora do ASCII
+    (hmac.compare_digest lança TypeError com str não-ASCII)."""
+    return hmac.compare_digest((a or "").encode("utf-8"), (b or "").encode("utf-8"))
+
+
 def csrf_confere(segredo, token, recebido):
-    return bool(token and recebido) and hmac.compare_digest(csrf_da_sessao(segredo, token), recebido)
+    return bool(token and recebido) and iguais(csrf_da_sessao(segredo, token), recebido)
 
 
 def resolver_sessao(segredo, armazem, token, agora=None):
@@ -187,6 +195,9 @@ def caminho_volta_seguro(volta):
     """Destino depois do login: só caminho interno, nunca outro site."""
     if not volta or not isinstance(volta, str) or not volta.startswith("/"):
         return "/"
+    # Vai para o cabeçalho Location, que só aceita ASCII.
+    if not volta.isascii() or not urllib.parse.unquote(volta).isascii():
+        return "/"
     if any(c in volta for c in "\r\n\t\\") or volta.startswith("//"):
         return "/"
     decodificado = urllib.parse.unquote(volta)
@@ -216,6 +227,33 @@ class Limitador:
                 self._ate.pop(chave, None)
                 return 0
             return int(restante) + 1
+
+    def tentar(self, chave, agora=None):
+        """Conta a tentativa ANTES de conferir a senha, sob a mesma trava.
+
+        Consultar e só registrar a falha depois do PBKDF2 (~0,3 s) deixava uma
+        rajada em paralelo inteira passar pela consulta antes da primeira falha
+        ser anotada: 40 senhas testadas com limite de 5. Devolve 0 se pode
+        tentar, ou os segundos de bloqueio restantes."""
+        agora = time.time() if agora is None else agora
+        with self._trava:
+            restante = self._ate.get(chave, 0) - agora
+            if restante > 0:
+                return int(restante) + 1
+            recentes = [t for t in self._falhas.get(chave, []) if agora - t < self.janela]
+            if len(recentes) >= self.maximo:
+                self._ate[chave] = agora + self.bloqueio
+                self._falhas[chave] = []
+                return int(self.bloqueio) + 1
+            recentes.append(agora)
+            self._falhas[chave] = recentes
+            return 0
+
+    def devolver(self, chave):
+        """Tentativa que deu certo não conta contra a origem."""
+        with self._trava:
+            if self._falhas.get(chave):
+                self._falhas[chave].pop()
 
     def registrar_falha(self, chave, agora=None):
         agora = time.time() if agora is None else agora
@@ -275,6 +313,21 @@ class Armazem:
         st = os.stat(self.caminho)
         self._assinatura = (st.st_ino, st.st_mtime_ns, st.st_size)
 
+    @contextlib.contextmanager
+    def _exclusivo(self):
+        """Trava entre processos: a CLI e o serviço podem gravar ao mesmo tempo,
+        e sem isto a última escrita apagaria a outra (um "Desativar" desfeito em
+        silêncio, com a geração voltando e as sessões revivendo)."""
+        pasta = os.path.dirname(self.caminho) or "."
+        os.makedirs(pasta, mode=0o700, exist_ok=True)
+        with self._trava, open(self.caminho + ".lock", "a") as fh:
+            fcntl.flock(fh, fcntl.LOCK_EX)
+            try:
+                self._recarregar()
+                yield
+            finally:
+                fcntl.flock(fh, fcntl.LOCK_UN)
+
     def obter(self, usuario):
         with self._trava:
             self._recarregar()
@@ -287,8 +340,7 @@ class Armazem:
             return [{"usuario": k, **v} for k, v in sorted(self._dados["usuarios"].items())]
 
     def _alterar(self, usuario, **campos):
-        with self._trava:
-            self._recarregar()
+        with self._exclusivo():
             u = self._dados["usuarios"].get(usuario)
             if not u:
                 raise ErroUsuario("Usuário não encontrado.")
@@ -308,8 +360,7 @@ class Armazem:
         if perfil not in PERFIS:
             raise ErroUsuario("Perfil inválido.")
         nome = (nome or "").strip()[:80] or usuario
-        with self._trava:
-            self._recarregar()
+        with self._exclusivo():
             if usuario in self._dados["usuarios"]:
                 raise ErroUsuario("Já existe um usuário com esse nome.")
             self._dados["usuarios"][usuario] = {
@@ -335,8 +386,7 @@ class Armazem:
 
     def registrar_acesso(self, usuario):
         """Não mexe na geração: entrar não derruba as outras sessões da pessoa."""
-        with self._trava:
-            self._recarregar()
+        with self._exclusivo():
             if usuario in self._dados["usuarios"]:
                 self._dados["usuarios"][usuario]["ultimoAcesso"] = _agora_iso()
                 self._gravar()

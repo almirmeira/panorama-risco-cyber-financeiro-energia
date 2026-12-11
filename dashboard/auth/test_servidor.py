@@ -162,6 +162,73 @@ class Login(Base):
         self.assertEqual((s, h["location"]), (302, "/x"))
 
 
+class Endurecimento(Base):
+    """Achados da revisão de segurança de 2026-12-11."""
+
+    def test_rajada_em_paralelo_nao_fura_o_limite(self):
+        _, _, html, ck = self.req("GET", "/login")
+        csrf = re.search(r'name="csrf" value="([^"]+)"', html).group(1)
+        resultados = []
+
+        def tentar():
+            resultados.append(self.req("POST", "/login", cookies={CSRF_LOGIN: csrf},
+                                       form={"usuario": "con", "senha": "errada errada", "csrf": csrf})[0])
+        ts = [threading.Thread(target=tentar) for _ in range(30)]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
+        avaliadas = sum(1 for r in resultados if r == 401)
+        self.assertLessEqual(avaliadas, srv.MAX_FALHAS_USUARIO)
+        self.assertEqual(len(resultados), 30)
+
+    def test_outro_ip_nao_tranca_o_usuario(self):
+        for _ in range(srv.MAX_FALHAS_USUARIO + 1):
+            self.entrar_de("203.0.113.9", "con", "senha errada aqui")
+        self.assertEqual(self.entrar_de("198.51.100.7", "con", "senha do consultor")[0], 303)
+
+    def entrar_de(self, ip, usuario, senha):
+        _, _, html, _ = self.req("GET", "/login")
+        csrf = re.search(r'name="csrf" value="([^"]+)"', html).group(1)
+        return self.req("POST", "/login", cookies={CSRF_LOGIN: csrf}, cabecalhos={"X-Real-IP": ip},
+                        form={"usuario": usuario, "senha": senha, "csrf": csrf})
+
+    def test_cookie_com_espaco_nao_troca_a_sessao(self):
+        vis = self.arm
+        vis.definir_senha("vis", "senha do visitante 2")
+        cv = self.sessao("vis", "senha do visitante 2")[SESSAO]
+        cc = self.sessao("con", "senha do consultor")[SESSAO]
+        h = {"Cookie": f"{SESSAO}={cv}; tema=x {SESSAO}={cc}", "X-Original-URI": "/data/x.json"}
+        self.assertEqual(self.req("GET", "/verificar", cabecalhos=h)[0], 403)
+
+    def test_cookie_com_aspas_de_outro_sistema_nao_derruba_a_sessao(self):
+        cc = self.sessao("con", "senha do consultor")[SESSAO]
+        h = {"Cookie": f'prefs={{"tema":"escuro"}}; {SESSAO}={cc}', "X-Original-URI": "/"}
+        self.assertEqual(self.req("GET", "/verificar", cabecalhos=h)[0], 200)
+
+    def test_conta_limita_tentativas_da_senha_atual(self):
+        ck = self.sessao("con", "senha do consultor")
+        csrf = self.csrf(ck)
+        for _ in range(srv.MAX_FALHAS_USUARIO):
+            self.req("POST", "/conta", cookies=ck, form={"csrf": csrf, "atual": "chute chute",
+                                                         "nova": "outra senha bem boa", "confirmacao": "outra senha bem boa"})
+        s = self.req("POST", "/conta", cookies=ck, form={"csrf": csrf, "atual": "senha do consultor",
+                                                         "nova": "outra senha bem boa", "confirmacao": "outra senha bem boa"})[0]
+        self.assertEqual(s, 429)
+
+    def test_sair_invalida_o_cookie_no_servidor(self):
+        ck = self.sessao("con", "senha do consultor")
+        self.req("POST", "/sair", cookies=ck, form={"csrf": self.csrf(ck)})
+        self.assertEqual(self.verificar(ck), 401)
+
+    def test_volta_e_csrf_fora_do_ascii_nao_derrubam(self):
+        self.assertEqual(n.caminho_volta_seguro("/%E3%80%82"), "/")
+        self.assertEqual(n.caminho_volta_seguro("/ação"), "/")
+        s = self.req("POST", "/login", cookies={CSRF_LOGIN: "abc"},
+                     form={"usuario": "con", "senha": "x", "csrf": "ção"})[0]
+        self.assertEqual(s, 400)
+
+
 class Perfis(Base):
     def test_consultor(self):
         ck = self.sessao("con", "senha do consultor")

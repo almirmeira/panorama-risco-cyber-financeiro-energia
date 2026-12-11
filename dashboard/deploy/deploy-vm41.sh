@@ -35,6 +35,10 @@
 #   ./deploy-vm41.sh --force    # reconstrói e publica mesmo sem commit novo
 #
 set -euo pipefail
+# O CIS põe UMASK 027 no login.defs; o build tem de sair legível pelo nginx
+# (www-data) mesmo assim. As permissões da publicação também são fixadas no
+# rsync, que senão copiaria o modo de origem.
+umask 022
 
 REPO_DIR="$HOME/panorama-repo"
 DASH_DIR="$REPO_DIR/dashboard"
@@ -106,7 +110,9 @@ fi
 cd "$DASH_DIR"
 if [ ! -d node_modules ] || [ package-lock.json -nt node_modules ]; then
   log "instalando dependências (npm ci)"
-  npm ci --silent --no-audit --no-fund >>"$LOG_FILE" 2>&1 || die "npm ci falhou"
+  # --ignore-scripts: nenhum postinstall de dependência roda nesta VM (o
+  # usuário do build tem sudo). Medido: o build não precisa de nenhum.
+  npm ci --ignore-scripts --silent --no-audit --no-fund >>"$LOG_FILE" 2>&1 || die "npm ci falhou"
 fi
 
 log "buildando edição financeiro"
@@ -129,7 +135,7 @@ sudo cp -a "$WEB_ROOT" "$BACKUP_PATH"
 log "backup em $BACKUP_PATH"
 
 # --- 4. Publicação ------------------------------------------------------------
-sudo rsync -a --delete dist/ "$WEB_ROOT/"
+sudo rsync -a --delete --chmod=D755,F644 dist/ "$WEB_ROOT/"
 sudo chown -R root:root "$WEB_ROOT"
 log "publicado em $WEB_ROOT"
 
@@ -139,10 +145,12 @@ log "publicado em $WEB_ROOT"
 # confere à parte que, SEM sessão, o painel manda para o login.
 TOKEN="$(cd "$DASH_DIR" && python3 -m auth token-tecnico 2>/dev/null || true)"
 [ -n "$TOKEN" ] || log "AVISO: não consegui emitir a sessão técnica (dashboard/auth)"
-COOKIE="Cookie: __Host-panorama_sessao=$TOKEN"
-HTTP="$(curl -sk -o /dev/null -w '%{http_code}' -H "$COOKIE" --max-time 20 "$SMOKE_URL" || echo 000)"
+# O token vai pela entrada padrão (printf é builtin): em argumento do curl ele
+# ficaria visível no `ps` de qualquer usuário da VM durante o teste.
+com_sessao() { printf 'Cookie: __Host-panorama_sessao=%s\n' "$TOKEN" | curl -sk -H @- "$@"; }
+HTTP="$(com_sessao -o /dev/null -w '%{http_code}' --max-time 20 "$SMOKE_URL" || echo 000)"
 ASSET="$(basename "$BUNDLE")"
-ASSET_HTTP="$(curl -sk -o /dev/null -w '%{http_code}' -H "$COOKIE" --max-time 30 "${SMOKE_URL}assets/$ASSET" || echo 000)"
+ASSET_HTTP="$(com_sessao -o /dev/null -w '%{http_code}' --max-time 30 "${SMOKE_URL}assets/$ASSET" || echo 000)"
 
 if [ "$HTTP" != "200" ] || [ "$ASSET_HTTP" != "200" ]; then
   log "SMOKE TEST FALHOU (index=$HTTP, asset=$ASSET_HTTP) — revertendo"
@@ -155,7 +163,8 @@ log "smoke test ok (index=$HTTP, asset=$ASSET_HTTP)"
 ANONIMO="$(curl -sk -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 20 "$SMOKE_URL" || echo 000)"
 case "$ANONIMO" in
   302\ */login*) log "login exigido ok (sem sessão: $ANONIMO)" ;;
-  *) log "ALERTA: o painel respondeu SEM login ($ANONIMO) — conferir nginx e panorama-auth" ;;
+  *) # Sem gravar o estado: o ciclo seguinte tenta de novo e volta a registrar o erro.
+     die "o painel respondeu SEM login ($ANONIMO) — conferir nginx e panorama-auth" ;;
 esac
 
 # --- 6. Estado e limpeza ------------------------------------------------------

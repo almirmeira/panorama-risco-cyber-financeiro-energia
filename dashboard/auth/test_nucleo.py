@@ -113,6 +113,31 @@ class Limitador(unittest.TestCase):
         self.assertEqual(lim.bloqueado("x", agora=1), 0)
 
 
+class LimitadorAtomico(unittest.TestCase):
+    def test_tentar_reserva_antes_de_conferir(self):
+        lim = n.Limitador(maximo=3, janela=900, bloqueio=900)
+        self.assertEqual([lim.tentar("x", agora=1) for _ in range(5)], [0, 0, 0, 901, 901])
+
+    def test_sucesso_devolve_a_vaga(self):
+        lim = n.Limitador(maximo=2, janela=900, bloqueio=900)
+        lim.tentar("x", agora=1)
+        lim.limpar("x")
+        self.assertEqual(lim.tentar("x", agora=2), 0)
+
+
+class TravaEntreProcessos(unittest.TestCase):
+    def test_duas_instancias_nao_apagam_a_escrita_uma_da_outra(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = n.Armazem(os.path.join(d, "u.json"))
+            b = n.Armazem(os.path.join(d, "u.json"))
+            a.criar("ana", "Ana", "consultor", "x" * 12)
+            b.obter("ana")                       # b carrega o estado
+            a.criar("bia", "Bia", "consultor", "x" * 12)
+            b.encerrar_sessoes("ana")            # b precisa reler antes de gravar
+            self.assertIsNotNone(n.Armazem(os.path.join(d, "u.json")).obter("bia"))
+            self.assertTrue(os.path.exists(os.path.join(d, "u.json.lock")))
+
+
 class ArmazemTeste(unittest.TestCase):
     def setUp(self):
         d = tempfile.TemporaryDirectory()

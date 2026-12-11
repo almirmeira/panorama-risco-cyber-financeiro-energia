@@ -14,7 +14,6 @@ Todos aceitam --dados DIR (padrão /var/lib/panorama-auth).
 """
 
 import argparse
-import hmac
 import json
 import os
 import secrets
@@ -22,7 +21,7 @@ import sys
 import time
 import urllib.parse
 from html import escape
-from http.cookies import SimpleCookie
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import nucleo as n
@@ -37,6 +36,9 @@ CORPO_MAXIMO = 16 * 1024
 MAX_FALHAS_USUARIO = 5
 MAX_FALHAS_IP = 20
 JANELA_S = BLOQUEIO_S = 15 * 60
+# PBKDF2 custa ~0,3 s de CPU; sem teto, uma rajada enfileira dezenas e o login
+# de quem é legítimo leva quase um minuto.
+PBKDF2_SIMULTANEOS = 4
 
 CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; "
        "frame-ancestors 'none'; base-uri 'none'")
@@ -54,6 +56,8 @@ class Servidor(ThreadingHTTPServer):
         self.segredo = n.carregar_segredo(os.path.join(dados, "segredo"))
         self.por_usuario = n.Limitador(MAX_FALHAS_USUARIO, JANELA_S, BLOQUEIO_S)
         self.por_ip = n.Limitador(MAX_FALHAS_IP, JANELA_S, BLOQUEIO_S)
+        self.por_conta = n.Limitador(MAX_FALHAS_USUARIO, JANELA_S, BLOQUEIO_S)
+        self.pbkdf2 = threading.BoundedSemaphore(PBKDF2_SIMULTANEOS)
         super().__init__(endereco, Handler)
 
 
@@ -74,12 +78,17 @@ class Handler(BaseHTTPRequestHandler):
         return self.server
 
     def _cookies(self):
-        c = SimpleCookie()
-        try:
-            c.load(self.headers.get("Cookie", ""))
-        except Exception:  # noqa: BLE001 — cookie malformado = sem cookie
-            return {}
-        return {k: m.value for k, m in c.items()}
+        """Leitura simples, separando só por ';'. O SimpleCookie do Python trata
+        espaço como separador e para de ler ao ver aspas: um cookie de outro
+        sistema de *.cecyber.com com o valor "x __Host-panorama_sessao=<outro>"
+        trocava a sessão, e um JSON entre aspas derrubava todas. Vale a primeira
+        ocorrência de cada nome."""
+        d = {}
+        for parte in ";".join(self.headers.get_all("Cookie") or []).split(";"):
+            nome, sep, valor = parte.strip().partition("=")
+            if sep and nome not in d:
+                d[nome] = valor.strip()
+        return d
 
     def _token(self):
         return self._cookies().get(COOKIE_SESSAO)
@@ -189,31 +198,36 @@ class Handler(BaseHTTPRequestHandler):
     def post_login(self, form):
         volta = n.caminho_volta_seguro(form.get("volta"))
         esperado = self._cookies().get(COOKIE_LOGIN, "")
-        if not esperado or not hmac.compare_digest(esperado, form.get("csrf", "")):
+        if not esperado or not n.iguais(esperado, form.get("csrf", "")):
             return self._responder(400, paginas.erro_formulario())
 
         usuario = form.get("usuario", "").strip().lower()[:64]
         senha = form.get("senha", "")
-        chave_u, chave_ip = f"u:{usuario}", f"ip:{self._ip()}"
-        espera = max(self.s.por_usuario.bloqueado(chave_u), self.s.por_ip.bloqueado(chave_ip))
+        # Chave por usuário E origem: só por usuário, qualquer um na internet
+        # trancava o admin para sempre com 5 tentativas a cada 15 min.
+        chave_u, chave_ip = f"u:{usuario}|{self._ip()}", f"ip:{self._ip()}"
+        espera = self.s.por_ip.tentar(chave_ip) or self.s.por_usuario.tentar(chave_u)
         if espera:
             log(f"login BLOQUEADO usuario={usuario!r} ip={self._ip()}")
             minutos = max(1, round(espera / 60))
             return self._tela_login(429, volta, usuario, ("erro", f"Muitas tentativas. Tente de novo em {minutos} min."))
-
-        u = self.s.armazem.obter(usuario)
-        if u and u["ativo"]:
-            ok = n.conferir_senha(senha, u["hash"])
-        else:
-            n.gastar_tempo_como_se_conferisse(senha)
-            ok = False
+        if not self.s.pbkdf2.acquire(blocking=False):
+            return self._tela_login(429, volta, usuario, ("erro", "Servidor ocupado. Tente de novo em instantes."))
+        try:
+            u = self.s.armazem.obter(usuario)
+            if u and u["ativo"]:
+                ok = n.conferir_senha(senha, u["hash"])
+            else:
+                n.gastar_tempo_como_se_conferisse(senha)
+                ok = False
+        finally:
+            self.s.pbkdf2.release()
         if not ok:
-            self.s.por_usuario.registrar_falha(chave_u)
-            self.s.por_ip.registrar_falha(chave_ip)
             log(f"login FALHOU usuario={usuario!r} ip={self._ip()}")
             return self._tela_login(401, volta, usuario, ("erro", "Usuário ou senha inválidos."))
 
         self.s.por_usuario.limpar(chave_u)
+        self.s.por_ip.devolver(chave_ip)
         self.s.armazem.registrar_acesso(usuario)
         log(f"login ok usuario={usuario!r} perfil={u['perfil']} ip={self._ip()}")
         token = n.emitir_token(self.s.segredo, usuario, u["geracao"])
@@ -225,7 +239,10 @@ class Handler(BaseHTTPRequestHandler):
         if not self._csrf_ok(form):
             return self._responder(400, paginas.erro_formulario())
         sessao = self._sessao()
-        if sessao:
+        if sessao and not sessao.get("tecnico"):
+            # Apagar só o cookie do navegador deixaria uma cópia dele valendo
+            # por até 7 dias. Encerra as sessões da pessoa no servidor.
+            self.s.armazem.encerrar_sessoes(sessao["usuario"])
             log(f"saiu usuario={sessao['usuario']!r}")
         self._redirecionar("/login", 303, cookies=[self._cookie(COOKIE_SESSAO, "", 0)])
 
@@ -255,9 +272,15 @@ class Handler(BaseHTTPRequestHandler):
 
         usuario = sessao["usuario"]
         atual, nova = form.get("atual", ""), form.get("nova", "")
+        # Quem copiou um cookie não pode usar esta tela para adivinhar a senha.
+        chave = f"conta:{usuario}"
+        if self.s.por_conta.tentar(chave):
+            log(f"troca de senha BLOQUEADA usuario={usuario!r} ip={self._ip()}")
+            return self._responder(429, paginas.conta(sessao, csrf, ("erro", "Muitas tentativas. Tente de novo mais tarde.")))
         if not n.conferir_senha(atual, self.s.armazem.obter(usuario)["hash"]):
             log(f"troca de senha recusada (senha atual errada) usuario={usuario!r}")
             return recusar("A senha atual não confere.")
+        self.s.por_conta.limpar(chave)
         if nova != form.get("confirmacao", ""):
             return recusar("A senha nova e a repetição não são iguais.")
         if nova == atual:
