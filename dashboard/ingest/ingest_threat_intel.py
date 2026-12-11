@@ -10,11 +10,12 @@ execução. O painel continua sem backend: quem fala com o MISP é este script.
 Fontes:
   - MISP (primária)  — a instância local, que por sua vez sincroniza os feeds
                        abertos (CIRCL OSINT, abuse.ch, botvrij).
-  - ThreatFox (complementar) — o export público traz o nome da família de
+  - ThreatFox (complementar) — a API traz o nome da família de
                        malware de forma muito mais confiável que o texto livre
                        dos atributos MISP, e é dele que sai o recorte por
                        família bancária. Sem ele, o recorte financeiro fica
-                       cego para a maior parte dos IoCs.
+                       cego para a maior parte dos IoCs. Exige a variável de
+                       ambiente ABUSECH_AUTH_KEY (ver README.md).
 
 Uso:
     ./ingest_threat_intel.py [--saida CAMINHO] [--dias N] [--sem-misp]
@@ -39,7 +40,12 @@ from datetime import datetime, timedelta, timezone
 AQUI = os.path.dirname(os.path.abspath(__file__))
 TAXONOMIA = os.path.join(AQUI, "taxonomia-financeira.json")
 
-THREATFOX_URL = "https://threatfox.abuse.ch/export/json/recent/"
+# O abuse.ch encerrou em 2026-10-21 os exports anônimos (HTTP 410): tudo passou a
+# exigir uma Auth-Key gratuita. Entre a API e os novos exports, usamos a API
+# porque nela a chave viaja no cabeçalho; nos exports ela faz parte da URL, e URL
+# acaba em log.
+THREATFOX_URL = "https://threatfox-api.abuse.ch/api/v1/"
+THREATFOX_DIAS_MAX = 7      # teto do get_iocs; o resto da janela vem da memória local
 # Endpoint setorial, não o /recentvictims. O "recentes" devolve as 100 últimas
 # vítimas de TODOS os setores, o que na prática cobre uns 3 dias e rende meia
 # dúzia de casos financeiros — anunciar isso como janela de 90 dias seria
@@ -109,33 +115,76 @@ def buscar_json(url, headers=None, dados=None):
 # Fontes
 # --------------------------------------------------------------------------
 
-def coletar_threatfox(dias):
-    """Export público do ThreatFox. Traz família de malware confiável."""
-    bruto = buscar_json(THREATFOX_URL)
+def coletar_threatfox(dias, chave, memoria):
+    """API do ThreatFox. Traz família de malware confiável.
+
+    A API só devolve os últimos 7 dias e o painel anuncia uma janela de 14. Para
+    o número não encolher em silêncio, cada coleta é somada à 'memoria' local,
+    que guarda os itens até saírem da janela. Ela complementa uma coleta que deu
+    certo; nunca substitui uma que falhou — fonte fora do ar tem de aparecer.
+    """
+    if not chave:
+        raise RuntimeError("a fonte passou a exigir chave de acesso (ainda não configurada)")
+    try:
+        bruto = buscar_json(
+            THREATFOX_URL,
+            headers={"Auth-Key": chave, "Content-Type": "application/json"},
+            dados=json.dumps({"query": "get_iocs",
+                              "days": min(dias, THREATFOX_DIAS_MAX)}).encode(),
+        )
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            raise RuntimeError(f"a fonte recusou a chave de acesso (HTTP {e.code})") from e
+        raise
+    # A API também relata erro no corpo, com HTTP 200. Sem esta checagem, uma
+    # recusa viraria "0 indicadores" com status ok.
+    estado = bruto.get("query_status") if isinstance(bruto, dict) else None
+    entradas = bruto.get("data") if estado == "ok" else []
+    if estado not in ("ok", "no_result") or not isinstance(entradas, list):
+        raise RuntimeError(f"resposta inesperada da API ({estado or 'sem query_status'})")
+
+    try:
+        with open(memoria, encoding="utf-8") as fh:
+            guardados = json.load(fh)
+        if not isinstance(guardados, dict):
+            guardados = {}
+    except (OSError, ValueError):
+        guardados = {}
+    guardados.update({str(e.get("id")): e for e in entradas})
+
     corte = datetime.now(timezone.utc) - timedelta(days=dias)
-    saida = []
-    for _id, entradas in bruto.items():
-        for e in entradas if isinstance(entradas, list) else [entradas]:
-            visto = e.get("first_seen_utc") or ""
-            try:
-                quando = datetime.strptime(visto, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
-            except ValueError:
-                continue
-            if quando < corte:
-                continue
-            saida.append({
-                "valor": e.get("ioc_value", ""),
-                "tipo": e.get("ioc_type", "desconhecido"),
-                "familiaBruta": e.get("malware_printable") or e.get("malware") or "",
-                "ameaca": e.get("threat_type") or "",
-                "primeiraObs": quando.isoformat(),
-                "confianca": e.get("confidence_level"),
-                "tags": [t for t in (e.get("tags") or "").split(",") if t],
-                "fonte": "ThreatFox (abuse.ch)",
-                # O ThreatFox é público e sem restrição de redistribuição;
-                # tratamos como TLP:CLEAR de forma explícita.
-                "tlp": "tlp:clear",
-            })
+    saida, vigentes = [], {}
+    for id_, e in guardados.items():
+        visto = (e.get("first_seen") or "").removesuffix(" UTC")
+        try:
+            quando = datetime.strptime(visto, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if quando < corte:
+            continue
+        vigentes[id_] = e
+        saida.append({
+            "valor": e.get("ioc") or "",
+            "tipo": e.get("ioc_type") or "desconhecido",
+            "familiaBruta": e.get("malware_printable") or e.get("malware") or "",
+            "ameaca": e.get("threat_type") or "",
+            "primeiraObs": quando.isoformat(),
+            "confianca": e.get("confidence_level"),
+            "tags": e.get("tags") or [],
+            "fonte": "ThreatFox (abuse.ch)",
+            # Indicador público, sem marcação TLP na fonte; tratamos como
+            # TLP:CLEAR de forma explícita.
+            "tlp": "tlp:clear",
+        })
+
+    try:
+        os.makedirs(os.path.dirname(memoria), exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=os.path.dirname(memoria), suffix=".tmp")
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(vigentes, fh, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, memoria)
+    except OSError as e:
+        log(f"ThreatFox: não gravou a memória local ({e})")
     return saida
 
 
@@ -604,7 +653,7 @@ def atualizar_historico(caminho, iocs_fin, retencao_dias=45):
     """Mantém o registro de quando NÓS vimos cada indicador pela primeira vez.
 
     Por que não usar o 'first_seen' da fonte para montar a linha do tempo: o
-    export do ThreatFox é um dump rolante de adições recentes. Ele traz
+    ThreatFox entrega uma janela rolante de adições recentes. Ele traz
     centenas de itens com data de hoje e de ontem, mas só algumas dezenas por
     dia duas semanas atrás — não porque o mundo estava mais calmo, e sim
     porque os itens antigos já saíram da janela do export. Um gráfico montado
@@ -723,6 +772,8 @@ def main():
     ap.add_argument("--saida", default="/var/www/threat-live/threat-live.json")
     ap.add_argument("--historico", default="/var/lib/panorama-ti/historico-diario.json",
                     help="registro de quando cada indicador foi visto por nós pela 1ª vez")
+    ap.add_argument("--memoria-threatfox", default="/var/lib/panorama-ti/threatfox-recentes.json",
+                    help="IoCs do ThreatFox já coletados (a API só devolve 7 dias)")
     ap.add_argument("--dias", type=int, default=14)
     # Extorsão tem volume muito menor que IoC: uma janela de 14 dias renderia
     # meia dúzia de vítimas financeiras e um gráfico vazio. 90 dias dá massa
@@ -743,15 +794,16 @@ def main():
 
     # ThreatFox — sempre, é a origem do nome de família.
     try:
-        tf = coletar_threatfox(args.dias)
+        tf = coletar_threatfox(args.dias, os.environ.get("ABUSECH_AUTH_KEY", "").strip(),
+                               args.memoria_threatfox)
         brutos += tf
-        fontes.append({"nome": "ThreatFox (abuse.ch)", "tipo": "export público",
-                       "licenca": "Uso livre com atribuição (abuse.ch)",
+        fontes.append({"nome": "ThreatFox (abuse.ch)", "tipo": "API com chave",
+                       "licenca": "Uso justo (fair use) com atribuição (abuse.ch)",
                        "indicadores": len(tf), "status": "ok"})
         log(f"ThreatFox: {len(tf)} IoCs na janela de {args.dias}d")
     except Exception as e:                                  # noqa: BLE001
         erros.append(f"ThreatFox: {e}")
-        fontes.append({"nome": "ThreatFox (abuse.ch)", "tipo": "export público",
+        fontes.append({"nome": "ThreatFox (abuse.ch)", "tipo": "API com chave",
                        "indicadores": 0, "status": "indisponível"})
         log(f"ThreatFox FALHOU: {e}")
 

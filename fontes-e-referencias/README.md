@@ -644,16 +644,16 @@ tecnológica.*
 | Fonte | Tipo de acesso | Pergunta que responde | Recorte | Licença/uso | Em uso desde |
 |:-----------------------------------|:-------------------------|:-----------------------------------------------------|:-------------------------------------------|:-------------------------------------------|:-----------|
 | Instância MISP própria (VM CECyber) | API `restSearch` (local) | Que infraestrutura maliciosa existe agora | Por família e tag da taxonomia financeira | Feeds abertos TLP:WHITE/CLEAR sincronizados | 12/08/2026 |
-| ThreatFox (abuse.ch), export direto | Export público em JSON | Qual família de malware está por trás do indicador | Por família | Uso livre com atribuição | 12/08/2026 |
+| ThreatFox (abuse.ch), API direta | API com chave gratuita | Qual família de malware está por trás do indicador | Por família | Uso justo (*fair use*) com atribuição | 12/08/2026 |
 | ransomware.live — recorte setorial | API pública (`sectorvictims`) | Quem está sendo atacado no setor financeiro | Explícito na fonte (*Financial Services*), global | Reivindicações públicas de grupos de extorsão | 12/08/2026 |
 | ransomware.live — recorte Brasil | API pública (`countryvictims`) | Quem está sendo atacado no Brasil, em todos os setores | País (BR), com o setor rotulado por vítima | Reivindicações públicas de grupos de extorsão | 17/08/2026 |
 | CISA KEV | Catálogo oficial em JSON | O que corrigir primeiro | Transversal, sem recorte setorial | Domínio público (governo dos EUA) | 12/08/2026 |
 
 Duas escolhas de coleta que a tabela não mostra e mudam o resultado:
 
-- O **ThreatFox é consumido em duas vias de propósito** — pelo MISP e por export direto. O MISP
+- O **ThreatFox é consumido em duas vias de propósito** — pelo MISP e por API direta. O MISP
   importa feed CSV como um evento agregado, e a família de malware por indicador se perde na
-  importação; é justamente o campo em que o recorte financeiro se apoia. O export direto o preserva.
+  importação; é justamente o campo em que o recorte financeiro se apoia. A API direta o preserva.
 - O **ransomware.live é consultado pelo endpoint setorial, não pelo de vítimas recentes**. O de
   recentes devolve as 100 últimas vítimas de todos os setores — na prática uns três dias e meia
   dúzia de casos financeiros. Anunciar isso como janela de 90 dias seria falso. O arquivo setorial
@@ -685,6 +685,11 @@ um). Desde 24/09/2026 a lista exata em vigor não depende deste texto: a ingest�
 MISP a cada ciclo e publica os feeds e o tamanho do acervo no `threat-live.json`, de onde a aba
 *Fontes & Método* os exibe.
 
+**Fim do acesso anônimo ao abuse.ch (21/10/2026).** O abuse.ch passou a exigir chave em seus exports, e as
+URLs antigas respondem HTTP 410. O ThreatFox direto migrou para a API com chave em dezembro de 2026; os
+feeds ThreatFox, URLhaus e MalwareBazaar dentro do MISP continuam habilitados, mas **sem trazer dado novo**
+desde então. O Feodo Tracker segue aberto.
+
 **Retenção dos feeds-arquivo (24/09/2026).** URLhaus, MalwareBazaar e ThreatFox em formato MISP publicam
 um evento por dia desde 2021, e o MISP baixa o manifesto inteiro: o acervo foi de ~190 mil a
 **26,8 milhões de atributos (21 GB)** e encheu o disco do servidor, parando a publicação do painel de
@@ -694,8 +699,8 @@ seguinte. O painel lê só a janela de 14 dias, então nada do que ele usa é af
 
 O que conta como indicador "do setor financeiro" está definido em
 [`dashboard/ingest/taxonomia-financeira.json`](../dashboard/ingest/taxonomia-financeira.json), com
-justificativa registrada família a família — hoje **32 famílias**, das quais **14 têm alvo
-brasileiro declarado**. As três últimas entraram em 17/08/2026: Bizarro, ChaveCloak e VENON, esta
+justificativa registrada família a família — hoje **32 famílias**, das quais **13 têm alvo
+brasileiro declarado** (o Remcos passou a global em 11/12/2026). As três últimas entraram em 17/08/2026: Bizarro, ChaveCloak e VENON, esta
 um trojan bancário escrito em Rust que mira 33 bancos brasileiros.
 
 **Consulta sem filtro de data (corrigido em 24/09/2026).** A consulta `restSearch` da ingestão não

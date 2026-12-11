@@ -207,12 +207,12 @@
         "detalhe": "Feeds abertos de CIRCL, botvrij.eu, abuse.ch, PrecisionSec, Rösti (bin.re), Rectifyq, Infoblox e NOCACTI; a lista exata em vigor e o tamanho do acervo aparecem logo abaixo, lidos do último ciclo de ingestão. A prioridade é feed em formato MISP, não CSV: o CSV entra como evento agregado e perde a família por indicador, que é justamente o campo em que o recorte financeiro se apoia. Os feeds-arquivo do abuse.ch (um evento por dia desde 2021) têm retenção de 30 dias — o painel só lê a janela de 14."
       },
       {
-        "nome": "ThreatFox (abuse.ch), export direto",
+        "nome": "ThreatFox (abuse.ch), API direta",
         "chaveAoVivo": "ThreatFox (abuse.ch)",
         "responde": "qual família de malware está por trás do indicador",
         "recorte": "por família",
-        "licenca": "uso livre com atribuição",
-        "detalhe": "Consumido fora do MISP de propósito, em segunda via: o export direto preserva o campo de família que a importação CSV descarta."
+        "licenca": "uso justo (fair use) com atribuição",
+        "detalhe": "Consumido fora do MISP de propósito, em segunda via: a API direta preserva o campo de família que a importação CSV descarta. Em 21/10/2026 o abuse.ch encerrou o acesso anônimo; desde então a coleta depende de uma chave gratuita."
       },
       {
         "nome": "ransomware.live — recorte setorial",

@@ -152,8 +152,8 @@
     "remcos": {
       "nome": "Remcos",
       "categoria": "rat",
-      "regiao": "br",
-      "justificativa": "RAT comercial abusado de forma intensa em campanhas de fraude financeira contra alvos brasileiros; incluído por prevalência observada no recorte BR, não por ser bancário por design."
+      "regiao": "global",
+      "justificativa": "RAT comercial de uso global, abusado de forma intensa em campanhas de fraude financeira, inclusive contra alvos brasileiros; incluído por essa prevalência, não por ser bancário por design. Reclassificado de 'br' para 'global' em 2026-12-11: um indicador de Remcos, sozinho, não diz nada sobre o Brasil, e a família respondia por 225 dos 282 indicadores 'com sinal Brasil'."
     },
     "lumma": {
       "nome": "Lumma Stealer",

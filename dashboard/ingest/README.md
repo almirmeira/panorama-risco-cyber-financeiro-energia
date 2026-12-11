@@ -7,7 +7,7 @@ de uma instância MISP própria. Design completo em
 ```
 feeds abertos ──► MISP (VM 41, :8443) ──┐
                                          ├──► ingest_threat_intel.py ──► threat-live.json
-ThreatFox (export direto) ──────────────┘      (systemd timer, 20 min)         │
+ThreatFox (API, com chave) ─────────────┘      (systemd timer, 20 min)         │
                                                                                 ▼
                                                                 nginx /data/ ──► painel
 ```
@@ -21,6 +21,7 @@ JSON estático.
 | :-- | :-- |
 | `taxonomia-financeira.json` | define o que conta como indicador "do setor financeiro" — cada família com justificativa registrada |
 | `ingest_threat_intel.py` | coleta, filtra TLP, aplica o recorte, agrega e escreve o JSON |
+| `test_threatfox.py` | testes da coleta do ThreatFox (`python3 -m unittest -v`, sem rede) |
 | `misp_setup_feeds.py` | habilita os feeds no MISP (idempotente, pode rodar sempre) |
 | `misp-docker-compose.override.yml` | cópia versionada do override aplicado na VM (limites de RAM + healthcheck) |
 | `misp-audit-cap.sh` + `systemd/` | teto de 1 GiB para a tabela `audit_logs` do MISP (ver "O disco da VM 41") |
@@ -79,6 +80,21 @@ Testar sem MISP (só fontes públicas diretas), útil para desenvolvimento:
 ```bash
 ./ingest_threat_intel.py --sem-misp --saida /tmp/t.json --historico /tmp/h.json
 ```
+
+## Chave do abuse.ch (obrigatória desde 21/10/2026)
+
+O abuse.ch encerrou os exports anônimos em 21/10/2026: as URLs antigas respondem **HTTP 410 Gone**. O
+ThreatFox passou a ser lido pela API, que exige uma *Auth-Key* gratuita (https://auth.abuse.ch/). Ela
+fica só na VM, em `~/.panorama-ti.env` (modo 600), na variável `ABUSECH_AUTH_KEY`, e nunca no
+repositório. Sem a chave, ou com ela recusada, o painel mostra "coleta parcial" e diz o motivo.
+
+A API devolve no máximo **7 dias** e o painel trabalha com 14; a diferença vem de
+`/var/lib/panorama-ti/threatfox-recentes.json`, que acumula as coletas. Depois de uma parada longa, a
+janela leva 7 dias para ficar completa.
+
+**Pendente:** os feeds abuse.ch *dentro do MISP* (ThreatFox, URLhaus e MalwareBazaar) usam as mesmas URLs
+encerradas e não trazem mais nada; o Feodo Tracker segue aberto. Antes de religá-los com a URL pessoal,
+meça o disco: o manifesto traz um evento por dia desde 2021 (ver "Reincidência em setembro").
 
 ## O disco da VM 41 (incidente de 2026-08-14)
 
@@ -147,7 +163,7 @@ relatórios de 2015–2016 carimbados como recentes. A recência sai da **data d
 
 **3. O ThreatFox é consumido em duas vias de propósito.** O MISP importa feed CSV como um evento
 agregado por feed, e a família de malware por indicador se perde — que é justamente o campo de que
-o recorte financeiro depende. O export direto preserva `malware_printable`.
+o recorte financeiro depende. A API direta preserva `malware_printable`.
 
 ## Governança
 
