@@ -26,7 +26,7 @@ armar_retorno() { # etapa comando
 
 etapa_sistema() {
   backup /etc/login.defs /etc/fstab /etc/issue /etc/issue.net
-  install -m 644 "$ARQ/60-cis-sysctl.conf" /etc/sysctl.d/60-cis.conf && sysctl -q --system
+  install -m 644 "$ARQ/60-cis-sysctl.conf" /etc/sysctl.d/60-cis.conf
   install -m 644 "$ARQ/60-cis-modprobe.conf" /etc/modprobe.d/60-cis.conf
   install -m 644 "$ARQ/60-cis-limits.conf" /etc/security/limits.d/60-cis.conf
   install -m 644 "$ARQ/issue.net" /etc/issue.net && install -m 644 "$ARQ/issue.net" /etc/issue
@@ -38,9 +38,11 @@ etapa_sistema() {
   # chave, e senha vencida faria o sshd exigir troca e travar a automação.
   sed -i -E 's/^PASS_MAX_DAYS.*/PASS_MAX_DAYS\t365/; s/^PASS_MIN_DAYS.*/PASS_MIN_DAYS\t1/; s/^UMASK.*/UMASK\t\t027/' /etc/login.defs
   install -m 440 "$ARQ/60-cis-sudoers" /etc/sudoers.d/60-cis && visudo -cq || { rm -f /etc/sudoers.d/60-cis; log "sudoers inválido, removido"; return 1; }
-  for s in ModemManager udisks2 upower multipathd multipathd.socket; do systemctl disable --now "$s" 2>/dev/null || true; systemctl mask "$s" 2>/dev/null || true; done
+  # apport: além de ser o relator de falhas, ele recoloca fs.suid_dumpable=2 a cada boot.
+  for s in ModemManager udisks2 upower multipathd multipathd.socket apport; do systemctl disable --now "$s" 2>/dev/null || true; systemctl mask "$s" 2>/dev/null || true; done
   grep -qE '^\S+\s+/dev/shm\s' /etc/fstab || echo 'tmpfs /dev/shm tmpfs defaults,rw,nosuid,nodev,noexec,relatime 0 0' >> /etc/fstab
   mount -o remount /dev/shm
+  sysctl -q --system
   # /tmp em tmpfs: ativado no próximo boot (montar agora esconderia arquivos em uso).
   install -m 644 "$ARQ/tmp.mount" /etc/systemd/system/tmp.mount && systemctl daemon-reload && systemctl enable tmp.mount
   log "sistema ok (/tmp em tmpfs vale após o reboot)"

@@ -35,6 +35,7 @@ chk 1.5.1 "ASLR completo (randomize_va_space=2)" "$(sc kernel.randomize_va_space
 chk 1.5.2 "ptrace restrito (yama>=1)" "$(sc kernel.yama.ptrace_scope)" "[ \"$(sc kernel.yama.ptrace_scope)\" -ge 1 ]"
 chk 1.5.3 "core dump de setuid desligado (fs.suid_dumpable=0)" "$(sc fs.suid_dumpable)" "[ \"$(sc fs.suid_dumpable)\" = 0 ]"
 chk 1.5.4 "core dumps limitados (hard core 0)" "$(grep -hs 'hard *core' /etc/security/limits.conf /etc/security/limits.d/* | head -1)" "grep -hqsE '^\*\s+hard\s+core\s+0' /etc/security/limits.conf /etc/security/limits.d/*"
+chk 1.5.5 "relatório automático de erros (apport) desligado" "$(systemctl is-enabled apport 2>&1)" "! systemctl is-enabled -q apport 2>/dev/null"
 chk 1.6.1 "aviso legal em /etc/issue.net" "$(head -c 60 /etc/issue.net 2>/dev/null | tr '\n' ' ')" "grep -qi 'autorizado' /etc/issue.net"
 # --- 2. Serviços ---------------------------------------------------------------
 for s in ModemManager udisks2 upower multipathd fwupd avahi-daemon cups rpcbind; do
@@ -82,7 +83,7 @@ chk 5.4.3 "só root com UID 0" "$(awk -F: '$3==0{print $1}' /etc/passwd | tr '\n
 chk 6.1.1 "journald persistente e comprimido" "$(grep -hsE '^(Storage|Compress)' /etc/systemd/journald.conf /etc/systemd/journald.conf.d/* | tr '\n' ' ')" "grep -hqs '^Storage=persistent' /etc/systemd/journald.conf /etc/systemd/journald.conf.d/*"
 chk 6.2.1 "auditd ativo" "$(systemctl is-active auditd)" "systemctl is-active -q auditd"
 for k in time-change logins perm_mod mounts session privileged kernel_modules access; do
-  chk "6.2-$k" "auditd: regra $k" "$(auditctl -l 2>/dev/null | grep -c "key=$k")" "auditctl -l | grep -q 'key=$k'"
+  chk "6.2-$k" "auditd: regra $k" "$(auditctl -l 2>/dev/null | grep -cE "(key=|-k )$k")" "auditctl -l | grep -qE '(key=|-k )$k( |\$)'"
 done
 for c in /etc/passwd /etc/shadow /etc/group /etc/sudoers /etc/sudoers.d /var/log/sudo.log; do
   chk "6.2-w${c//\//_}" "auditd vigia $c" "$(auditctl -l 2>/dev/null | grep -- "-w $c" | head -1 | awk '{print $NF}')" "auditctl -l | grep -qE -- '-w $c/? '"
