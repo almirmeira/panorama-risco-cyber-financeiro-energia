@@ -81,8 +81,11 @@ chk 5.4.3 "só root com UID 0" "$(awk -F: '$3==0{print $1}' /etc/passwd | tr '\n
 # --- 6. Log e auditoria ---------------------------------------------------------
 chk 6.1.1 "journald persistente e comprimido" "$(grep -hsE '^(Storage|Compress)' /etc/systemd/journald.conf /etc/systemd/journald.conf.d/* | tr '\n' ' ')" "grep -hqs '^Storage=persistent' /etc/systemd/journald.conf /etc/systemd/journald.conf.d/*"
 chk 6.2.1 "auditd ativo" "$(systemctl is-active auditd)" "systemctl is-active -q auditd"
-for k in time-change identity sudoers logins perm_mod mounts session scope privileged; do
+for k in time-change logins perm_mod mounts session privileged kernel_modules access; do
   chk "6.2-$k" "auditd: regra $k" "$(auditctl -l 2>/dev/null | grep -c "key=$k")" "auditctl -l | grep -q 'key=$k'"
+done
+for c in /etc/passwd /etc/shadow /etc/group /etc/sudoers /etc/sudoers.d /var/log/sudo.log; do
+  chk "6.2-w${c//\//_}" "auditd vigia $c" "$(auditctl -l 2>/dev/null | grep -- "-w $c" | head -1 | awk '{print $NF}')" "auditctl -l | grep -qE -- '-w $c/? '"
 done
 chk 6.2.e "auditd: regras imutáveis (-e 2)" "$(auditctl -s 2>/dev/null | awk '/^enabled/{print $2}')" "[ \"$(auditctl -s | awk '/^enabled/{print $2}')\" = 2 ]"
 chk 6.3.1 "AIDE instalado e inicializado" "$(ls /var/lib/aide/aide.db 2>/dev/null || echo 'sem base')" "[ -s /var/lib/aide/aide.db ]"

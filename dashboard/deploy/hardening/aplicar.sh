@@ -81,10 +81,22 @@ etapa_pam() {
 
 etapa_auditd() {
   backup /etc/audit/rules.d
-  "$DEPLOY/hardening/regras-auditd.sh" > /etc/audit/rules.d/50-cis.rules
+  # Vigilância de caminho repetida (mesmo caminho em outro arquivo, qualquer
+  # chave) dá "Rule exists": o auditctl para ali e o "-e 2" do fim nunca é lido.
+  local outros; outros=$(find /etc/audit/rules.d -name '*.rules' ! -name 50-cis.rules ! -name 99-finalize.rules -exec cat {} + 2>/dev/null)
+  "$DEPLOY/hardening/regras-auditd.sh" | while IFS= read -r l; do
+    if [[ "$l" == "-w "* ]]; then
+      caminho=$(awk '{print $2}' <<<"$l"); caminho=${caminho%/}
+      grep -qE -- "^-w ${caminho}/? " <<<"$outros" && continue
+    fi
+    printf '%s\n' "$l"
+  done > /etc/audit/rules.d/50-cis.rules
   printf -- '-e 2\n' > /etc/audit/rules.d/99-finalize.rules
   augenrules --check >/dev/null 2>&1 || true
   augenrules --load
+  if auditctl -R /etc/audit/audit.rules 2>&1 | grep -q "error in line"; then
+    log "auditd: ERRO ao carregar — $(auditctl -R /etc/audit/audit.rules 2>&1 | grep 'error in line')"
+  fi
   log "auditd: $(auditctl -l | wc -l) regras; modo $(auditctl -s | awk '/^enabled/{print $2}') (2 = imutável até o reboot)"
 }
 
