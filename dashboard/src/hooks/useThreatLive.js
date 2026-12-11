@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useSessao } from './useSessao.js'
+import { veDadosAoVivo } from '../perfis.js'
 
 /**
  * Carrega o JSON da camada operacional (threat-live.json), gerado a cada 20
@@ -9,7 +11,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
  * um rebuild. O painel continua estático — quem conversa com o MISP é o script
  * de ingestão no servidor, nunca o navegador.
  *
- * Estados possíveis: 'carregando' | 'ok' | 'erro'. O 'erro' é tratado como
+ * Estados possíveis: 'carregando' | 'ok' | 'erro' | 'sem-acesso' (perfil que
+ * não lê a camada operacional: nem chega a pedir, o servidor responderia 403). O 'erro' é tratado como
  * estado de primeira classe pelas views: numa vitrine, uma tela que assume
  * dado sempre presente quebra feio na hora errada.
  */
@@ -17,7 +20,9 @@ const CAMINHO = '/data/threat-live.json'
 const INTERVALO_MS = 5 * 60 * 1000
 
 export function useThreatLive() {
-  const [estado, setEstado] = useState('carregando')
+  const { sessao } = useSessao()
+  const permitido = veDadosAoVivo(sessao?.perfil ?? null)
+  const [estado, setEstado] = useState(permitido ? 'carregando' : 'sem-acesso')
   const [dados, setDados] = useState(null)
   const [erro, setErro] = useState(null)
   const [buscadoEm, setBuscadoEm] = useState(null)
@@ -46,13 +51,19 @@ export function useThreatLive() {
 
   useEffect(() => {
     montado.current = true
+    if (!permitido) {
+      setEstado('sem-acesso')
+      return () => {
+        montado.current = false
+      }
+    }
     buscar()
     const id = setInterval(buscar, INTERVALO_MS)
     return () => {
       montado.current = false
       clearInterval(id)
     }
-  }, [buscar])
+  }, [buscar, permitido])
 
   return { estado, dados, erro, buscadoEm, recarregar: buscar }
 }

@@ -14,6 +14,8 @@ import AmeacasAoVivo from './views/AmeacasAoVivo.jsx'
 import ExtorsaoExploracao from './views/ExtorsaoExploracao.jsx'
 import Brasil from './views/Brasil.jsx'
 import { useThreatLive, tempoRelativo, semaforoFrescor } from './hooks/useThreatLive.js'
+import { SessaoContext, useCarregarSessao } from './hooks/useSessao.js'
+import { abasDoPerfil, veDadosAoVivo } from './perfis.js'
 
 // Ordem das abas: a camada operacional vem primeiro.
 //
@@ -39,9 +41,6 @@ const ABAS_TODAS = [
 
 const ABAS = isFinanceiro ? ABAS_TODAS.filter((aba) => aba.id !== 'energia') : ABAS_TODAS
 
-// A aba inicial é sempre a primeira da lista, não um id fixo: assim reordenar
-// ABAS_TODAS não deixa para trás um default apontando para o meio da barra.
-const ABA_INICIAL = ABAS[0].id
 
 const VIEWS = {
   'visao-geral': VisaoGeral,
@@ -79,7 +78,7 @@ function formatarDataCurtaPtBr(dataIso) {
  *   com o mesmo semáforo de frescor da aba ao vivo, para uma ingestão morta
  *   aparecer no topo de todas as abas, e não só numa.
  */
-function CarimboAtualizacao({ geradoEm, verificadoEm }) {
+function CarimboAtualizacao({ geradoEm, verificadoEm, mostrarVivo }) {
   const { estado, dados: vivo } = useThreatLive()
   // Re-render por minuto para o "há N min" não congelar entre as buscas.
   const [, setTique] = useState(0)
@@ -113,13 +112,14 @@ function CarimboAtualizacao({ geradoEm, verificadoEm }) {
     color: cor,
     fontSize: 12,
     fontWeight: 600,
-    whiteSpace: 'nowrap',
+    // Quebra a linha em tela estreita em vez de empurrar o cabeçalho para fora.
+    maxWidth: '100%',
   })
   const ponto = (cor) => ({ width: 8, height: 8, borderRadius: '50%', background: cor, flexShrink: 0 })
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'flex-end' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
         <span
           style={pilula(palette.azul)}
           title="Síntese estratégica (abas Visão Geral a Recomendações). As fontes são revisadas a cada 3 dias; ciclos sem novidade confirmam os dados sem alterá-los."
@@ -127,7 +127,7 @@ function CarimboAtualizacao({ geradoEm, verificadoEm }) {
           <span aria-hidden="true" style={ponto(palette.azul)} />
           {textoPesquisa}
         </span>
-        <span
+        {mostrarVivo && (<span
           style={pilula(corVivo)}
           title={
             geradoVivo
@@ -137,7 +137,7 @@ function CarimboAtualizacao({ geradoEm, verificadoEm }) {
         >
           <span aria-hidden="true" className="ponto-pulsante" style={ponto(corVivo)} />
           {textoVivo}
-        </span>
+        </span>)}
       </div>
       <RelogioSP />
     </div>
@@ -253,12 +253,57 @@ function LegendaSemaforo() {
   )
 }
 
+/**
+ * Quem está vendo o painel, com os atalhos da conta. O "Sair" é um formulário
+ * POST com o token anti-CSRF da sessão: um link GET deixaria qualquer página
+ * de fora derrubar a sessão de quem a visitasse.
+ */
+function MenuUsuario({ sessao }) {
+  const link = { color: palette.azul, fontSize: 13, textDecoration: 'none' }
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 14, fontSize: 13 }}>
+      <span style={{ color: palette.txtCorpo }}>
+        {sessao.nome} <span style={{ color: palette.txtSec }}>· {sessao.rotuloPerfil}</span>
+      </span>
+      <a href="/conta" style={link}>Minha conta</a>
+      {sessao.perfil === 'admin' && <a href="/admin" style={link}>Usuários</a>}
+      <form method="post" action="/sair" style={{ margin: 0 }}>
+        <input type="hidden" name="csrf" value={sessao.csrf} />
+        <button
+          type="submit"
+          style={{ background: 'transparent', border: `1px solid ${palette.borda}`, color: palette.txtCorpo, borderRadius: 6, padding: '3px 10px', fontSize: 13, cursor: 'pointer' }}
+        >
+          Sair
+        </button>
+      </form>
+    </div>
+  )
+}
+
 function App() {
-  const [abaAtiva, setAbaAtiva] = useState(ABA_INICIAL)
+  const contexto = useCarregarSessao()
+  // Espera saber o perfil antes de montar as abas: sem isso o visitante veria
+  // por um instante as abas operacionais, que o servidor não deixa carregar.
+  if (contexto.estado === 'carregando') {
+    return <div className="container" style={{ color: palette.txtSec, paddingTop: 40 }}>Carregando…</div>
+  }
+  return (
+    <SessaoContext.Provider value={contexto}>
+      <Painel sessao={contexto.sessao} />
+    </SessaoContext.Provider>
+  )
+}
+
+export function Painel({ sessao }) {
+  const perfil = sessao?.perfil ?? null
+  const abas = abasDoPerfil(ABAS, perfil)
+  // A aba inicial é sempre a primeira da lista visível, não um id fixo: assim
+  // reordenar ABAS_TODAS ou filtrar por perfil não deixa um default órfão.
+  const [abaAtiva, setAbaAtiva] = useState(abas[0].id)
 
   const meta = dados?.meta ?? {}
   const fontes = dados?.fontes ?? {}
-  const ViewAtiva = VIEWS[abaAtiva] ?? VisaoGeral
+  const ViewAtiva = (abas.some((a) => a.id === abaAtiva) && VIEWS[abaAtiva]) || VIEWS[abas[0].id]
 
   // Na edição "financeiro", cabeçalho reflete o recorte setorial; a edição
   // padrão ("full") continua usando o título/subtítulo do JSON, inalterada.
@@ -270,6 +315,13 @@ function App() {
   return (
     <>
       <header style={{ background: palette.bgPainel, borderBottom: `1px solid ${palette.borda}` }}>
+        {sessao && (
+          <div style={{ borderBottom: `1px solid ${palette.borda}`, background: palette.bgBase }}>
+            <div className="container" style={{ paddingTop: 8, paddingBottom: 8 }}>
+              <MenuUsuario sessao={sessao} />
+            </div>
+          </div>
+        )}
         <div
           className="container"
           style={{
@@ -281,20 +333,36 @@ function App() {
             gap: 16,
           }}
         >
-          <div>
-            <h1 style={{ margin: 0, fontSize: 22 }}>{tituloExibido}</h1>
-            {subtituloExibido && (
-              <p style={{ margin: '6px 0 0', color: palette.txtSec, fontSize: 14, maxWidth: 720 }}>
-                {subtituloExibido}
-              </p>
-            )}
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 20 }}>
+            {/* Variante para fundo escuro do logo oficial ("CE" branco, teal
+                #1898A5), em public/marca/ — o nginx a serve sem login porque a
+                tela de entrada também a usa. */}
+            <img
+              src={`${import.meta.env.BASE_URL}marca/cecyber-claro.png`}
+              alt="CECyber"
+              width="720"
+              height="298"
+              style={{ height: 60, width: 'auto', display: 'block' }}
+            />
+            <div style={{ borderLeft: `1px solid ${palette.borda}`, paddingLeft: 20 }}>
+              <h1 style={{ margin: 0, fontSize: 22 }}>{tituloExibido}</h1>
+              {subtituloExibido && (
+                <p style={{ margin: '6px 0 0', color: palette.txtSec, fontSize: 14, maxWidth: 720 }}>
+                  {subtituloExibido}
+                </p>
+              )}
+            </div>
           </div>
 
-          <CarimboAtualizacao geradoEm={meta.geradoEm} verificadoEm={meta.verificadoEm} />
+          <CarimboAtualizacao
+            geradoEm={meta.geradoEm}
+            verificadoEm={meta.verificadoEm}
+            mostrarVivo={veDadosAoVivo(perfil)}
+          />
         </div>
 
         <div className="container" style={{ paddingTop: 0, paddingBottom: 16 }}>
-          <TabNav abas={ABAS} ativa={abaAtiva} onSelecionar={setAbaAtiva} />
+          <TabNav abas={abas} ativa={abaAtiva} onSelecionar={setAbaAtiva} />
         </div>
       </header>
 

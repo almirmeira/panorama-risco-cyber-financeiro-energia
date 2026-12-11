@@ -85,6 +85,11 @@ COMMIT_AGORA="$(git rev-parse HEAD)"
 
 if [ "$COMMIT_ANTES" != "$COMMIT_AGORA" ]; then
   log "repo atualizado: ${COMMIT_ANTES:0:7} -> ${COMMIT_AGORA:0:7} ($(git log -1 --format=%s))"
+  # O serviço de login roda direto do repo e não relê o código sozinho.
+  if ! git diff --quiet "$COMMIT_ANTES" "$COMMIT_AGORA" -- dashboard/auth; then
+    sudo -n systemctl restart panorama-auth && log "serviço de login reiniciado (dashboard/auth mudou)" \
+      || log "AVISO: não consegui reiniciar o panorama-auth"
+  fi
 else
   log "repo já na main mais recente (${COMMIT_AGORA:0:7})"
 fi
@@ -129,9 +134,15 @@ sudo chown -R root:root "$WEB_ROOT"
 log "publicado em $WEB_ROOT"
 
 # --- 5. Smoke test (com rollback automático) ---------------------------------
-HTTP="$(curl -sk -o /dev/null -w '%{http_code}' --max-time 20 "$SMOKE_URL" || echo 000)"
+# Desde 2026-12-11 o painel exige login. O smoke test entra com uma sessão
+# técnica de 2 minutos emitida pelo próprio serviço de login (mesma chave), e
+# confere à parte que, SEM sessão, o painel manda para o login.
+TOKEN="$(cd "$DASH_DIR" && python3 -m auth token-tecnico 2>/dev/null || true)"
+[ -n "$TOKEN" ] || log "AVISO: não consegui emitir a sessão técnica (dashboard/auth)"
+COOKIE="Cookie: __Host-panorama_sessao=$TOKEN"
+HTTP="$(curl -sk -o /dev/null -w '%{http_code}' -H "$COOKIE" --max-time 20 "$SMOKE_URL" || echo 000)"
 ASSET="$(basename "$BUNDLE")"
-ASSET_HTTP="$(curl -sk -o /dev/null -w '%{http_code}' --max-time 30 "${SMOKE_URL}assets/$ASSET" || echo 000)"
+ASSET_HTTP="$(curl -sk -o /dev/null -w '%{http_code}' -H "$COOKIE" --max-time 30 "${SMOKE_URL}assets/$ASSET" || echo 000)"
 
 if [ "$HTTP" != "200" ] || [ "$ASSET_HTTP" != "200" ]; then
   log "SMOKE TEST FALHOU (index=$HTTP, asset=$ASSET_HTTP) — revertendo"
@@ -140,6 +151,12 @@ if [ "$HTTP" != "200" ] || [ "$ASSET_HTTP" != "200" ]; then
   die "deploy revertido para o backup $TS"
 fi
 log "smoke test ok (index=$HTTP, asset=$ASSET_HTTP)"
+
+ANONIMO="$(curl -sk -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 20 "$SMOKE_URL" || echo 000)"
+case "$ANONIMO" in
+  302\ */login*) log "login exigido ok (sem sessão: $ANONIMO)" ;;
+  *) log "ALERTA: o painel respondeu SEM login ($ANONIMO) — conferir nginx e panorama-auth" ;;
+esac
 
 # --- 6. Estado e limpeza ------------------------------------------------------
 echo "$COMMIT_AGORA" > "$STATE_FILE"

@@ -231,6 +231,7 @@ sudo rsync -a --delete /var/www/.backups/panorama-financeiro-AAAAMMDD-HHMM/ /var
 | `src/views/`          | telas do painel, uma por recorte de navegação — operacionais (Ameaças ao Vivo, **Brasil**, Extorsão & Exploração) e curadas (Visão Geral, Financeiro, Energia, Comparativo, Tendências, Recomendações, Fontes) |
 | `src/hooks/`          | `useThreatLive.js`, que busca o `threat-live.json` em runtime e calcula o frescor do dado    |
 | `src/data/`           | dados curados (`dashboard.json`), embutidos no build e consumidos pelas views setoriais       |
+| `auth/`               | **login e perfis** (admin, consultor, visitante) — serviço que o nginx consulta a cada requisição; ver `auth/README.md` |
 | `ingest/`             | ingestão da camada operacional (MISP, ThreatFox, ransomware.live, CISA KEV), taxonomia financeira e o teto da `audit_logs` — roda na VM, fora do build |
 | `deploy/`             | `deploy-vm41.sh`, o publicador versionado que a VM auto-sincroniza a cada ciclo               |
 | `src/theme.js`        | paleta de cores canônica do repositório e tema visual do ECharts, para manter consistência com os demais diagramas do dossiê |

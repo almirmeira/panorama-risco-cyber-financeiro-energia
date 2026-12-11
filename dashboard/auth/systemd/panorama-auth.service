@@ -1,0 +1,29 @@
+[Unit]
+Description=Login do painel score.cecyber.com (dashboard/auth, 127.0.0.1:8090)
+After=network.target
+
+[Service]
+Type=simple
+User=almir
+Group=almir
+WorkingDirectory=/home/almir/panorama-repo/dashboard
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -m auth servir --porta 8090
+Restart=on-failure
+RestartSec=3
+# Cadastro e chave do HMAC em /var/lib/panorama-auth (700, dono almir).
+StateDirectory=panorama-auth
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target
