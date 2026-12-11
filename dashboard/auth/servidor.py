@@ -50,6 +50,10 @@ def log(msg):
 
 class Servidor(ThreadingHTTPServer):
     daemon_threads = True
+    # Fila de conexões do listen(). O padrão do socketserver é 5, e cada página
+    # do painel dispara dezenas de /verificar em paralelo (um por arquivo):
+    # com 5, conexões eram recusadas sob rajada (achado por teste intermitente).
+    request_queue_size = 128
 
     def __init__(self, endereco, dados):
         self.armazem = n.Armazem(os.path.join(dados, "usuarios.json"))

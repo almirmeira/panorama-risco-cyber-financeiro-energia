@@ -171,8 +171,11 @@ class Endurecimento(Base):
         resultados = []
 
         def tentar():
-            resultados.append(self.req("POST", "/login", cookies={CSRF_LOGIN: csrf},
-                                       form={"usuario": "con", "senha": "errada errada", "csrf": csrf})[0])
+            try:
+                resultados.append(self.req("POST", "/login", cookies={CSRF_LOGIN: csrf},
+                                           form={"usuario": "con", "senha": "errada errada", "csrf": csrf})[0])
+            except OSError as e:          # conexão recusada também é resultado
+                resultados.append(f"erro: {e}")
         ts = [threading.Thread(target=tentar) for _ in range(30)]
         for t in ts:
             t.start()
@@ -181,6 +184,23 @@ class Endurecimento(Base):
         avaliadas = sum(1 for r in resultados if r == 401)
         self.assertLessEqual(avaliadas, srv.MAX_FALHAS_USUARIO)
         self.assertEqual(len(resultados), 30)
+        self.assertEqual([r for r in resultados if isinstance(r, str)], [], "conexões recusadas sob rajada")
+
+    def test_rajada_de_verificacoes_como_uma_pagina_carregando(self):
+        ck = self.sessao("con", "senha do consultor")
+        resultados = []
+
+        def verificar():
+            try:
+                resultados.append(self.verificar(ck, "/assets/x.js"))
+            except OSError as e:
+                resultados.append(f"erro: {e}")
+        ts = [threading.Thread(target=verificar) for _ in range(80)]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
+        self.assertEqual(resultados, [200] * 80)
 
     def test_outro_ip_nao_tranca_o_usuario(self):
         for _ in range(srv.MAX_FALHAS_USUARIO + 1):
