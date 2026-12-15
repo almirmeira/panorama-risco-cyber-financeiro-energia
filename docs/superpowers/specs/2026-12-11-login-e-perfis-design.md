@@ -78,3 +78,19 @@ do HMAC). O serviço relê o `usuarios.json` quando ele muda e grava com escrita
 
 Recuperação de senha por e-mail, autenticação em dois fatores, trilha de auditoria em tela (o journald
 registra logins e falhas).
+
+## Adendo 2026-12-15: "Criar conta" individual e em lote
+
+Pedido do usuário: o admin cria contas de **visitante** uma a uma ou em lote, por um modelo .xlsx baixado na
+própria tela. Decisões:
+
+| Decisão | Por quê |
+| :-- | :-- |
+| Lote cria **só visitantes**; o formulário individual mantém o seletor de perfil (padrão Visitante) | Planilha não deve poder criar admin; promover continua sendo um ato individual e registrado |
+| **Tudo ou nada**, com a lista de problemas por linha do Excel | Criar metade obriga o admin a descobrir qual metade; recusar tudo é previsível |
+| E-mail opcional no cadastro (normalizado em minúsculas, sem repetição) | Identificar a pessoa; não há envio de e-mail (fora do escopo, como a recuperação de senha) |
+| Senhas temporárias na tela **e** numa planilha de credenciais para baixar **uma vez, em 15 min**, só pelo admin que criou | Distribuir 100 senhas copiando da tela é inviável; guardar senha em disco ou por tempo longo é pior |
+| .xlsx em **stdlib** (`planilha.py`), sem openpyxl na VM | O serviço não tem dependências; leitura defensiva (teto por parte do ZIP, XML sem DOCTYPE, 1 MB, 100 linhas) |
+| Rotas `/admin/modelo`, `/admin/lote`, `/admin/credenciais` **sem extensão** | O Cloudflare cacheia `.xlsx` por extensão; o serviço manda `no-store` e o caminho não casa a regra |
+| Teto de **100** pessoas por planilha | PBKDF2 de 600 mil iterações custa 0,54 s na VM 41 (medido); 100 contas ≈ 30 s em 2 threads, longe dos 100 s do Cloudflare |
+

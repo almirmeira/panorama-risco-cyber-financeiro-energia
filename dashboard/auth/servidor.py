@@ -16,6 +16,7 @@ Todos aceitam --dados DIR (padrão /var/lib/panorama-auth).
 import argparse
 import json
 import os
+import re
 import secrets
 import sys
 import time
@@ -24,8 +25,10 @@ from html import escape
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from . import lote
 from . import nucleo as n
 from . import paginas
+from . import planilha
 
 DADOS_PADRAO = "/var/lib/panorama-auth"
 # __Host-: o navegador só aceita o cookie com Secure, Path=/ e sem Domain, o que
@@ -39,6 +42,13 @@ JANELA_S = BLOQUEIO_S = 15 * 60
 # PBKDF2 custa ~0,3 s de CPU; sem teto, uma rajada enfileira dezenas e o login
 # de quem é legítimo leva quase um minuto.
 PBKDF2_SIMULTANEOS = 4
+# Cadastro em lote: o .xlsx de 100 linhas tem ~10 KB; 1 MB é folga, e é o
+# client_max_body_size do nginx nessa rota. Hashes em 2 threads (a VM tem 2 CPUs):
+# medido na VM 41 em 2026-12-15, 0,54 s por senha, 100 senhas em ~30 s.
+LOTE_CORPO_MAXIMO = 1024 * 1024
+LOTE_PARALELOS = 2
+# Planilha de credenciais: fica na memória, baixa uma vez, só pelo admin que criou.
+CREDENCIAIS_VALIDADE_S = 15 * 60
 
 CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; "
        "frame-ancestors 'none'; base-uri 'none'")
@@ -62,7 +72,33 @@ class Servidor(ThreadingHTTPServer):
         self.por_ip = n.Limitador(MAX_FALHAS_IP, JANELA_S, BLOQUEIO_S)
         self.por_conta = n.Limitador(MAX_FALHAS_USUARIO, JANELA_S, BLOQUEIO_S)
         self.pbkdf2 = threading.BoundedSemaphore(PBKDF2_SIMULTANEOS)
+        self.lote = threading.Lock()                 # um lote por vez
+        self.credenciais = {}                        # id -> (admin, expira, bytes, nome do arquivo)
+        self.credenciais_trava = threading.Lock()
         super().__init__(endereco, Handler)
+
+    def _purgar_credenciais(self, agora):
+        for k in [k for k, v in self.credenciais.items() if v[1] < agora]:
+            del self.credenciais[k]
+
+    def guardar_credenciais(self, admin, conteudo, nome_arquivo, agora=None):
+        agora = time.time() if agora is None else agora
+        ident = secrets.token_urlsafe(24)
+        with self.credenciais_trava:
+            self._purgar_credenciais(agora)
+            self.credenciais[ident] = (admin, agora + CREDENCIAIS_VALIDADE_S, conteudo, nome_arquivo)
+        return ident
+
+    def retirar_credenciais(self, admin, ident, agora=None):
+        """Entrega uma vez; outro admin, link vencido ou já usado -> None."""
+        agora = time.time() if agora is None else agora
+        with self.credenciais_trava:
+            self._purgar_credenciais(agora)
+            item = self.credenciais.get(ident or "")
+            if not item or item[0] != admin:
+                return None
+            del self.credenciais[ident]
+        return None if item[1] < agora else item
 
 
 def criar_servidor(host, porta, dados):
@@ -139,6 +175,62 @@ class Handler(BaseHTTPRequestHandler):
         bruto = self.rfile.read(tamanho).decode("utf-8", "replace")
         return {k: v[0] for k, v in urllib.parse.parse_qs(bruto, keep_blank_values=True).items()}
 
+    _LIMITE = re.compile(r'boundary="?([0-9A-Za-z\'()+_,./:=?-]{1,70})"?', re.I)
+    MAX_PARTES = 8
+    MAX_CABECALHO_PARTE = 2048
+
+    def _multipart(self, maximo):
+        """Corpo multipart/form-data -> (campos, arquivos) ou None (resposta já enviada).
+        arquivos: {nome do campo: (nome do arquivo, bytes)}.
+
+        Leitura própria e com tetos (até 8 partes, cabeçalho de parte até 2 KB):
+        o email.parser da stdlib gastava 11 a 16 s de CPU com 900 KB de partes
+        vazias ou parâmetros repetidos, e estourava a pilha com parênteses
+        aninhados (revisão de 2026-12-15)."""
+        tipo = self.headers.get("Content-Type", "")
+        try:
+            tamanho = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            tamanho = -1
+        if tamanho < 0 or tamanho > maximo:
+            self.close_connection = True
+            self._responder(413, paginas.envio_grande_demais())
+            return None
+        corpo = self.rfile.read(tamanho)
+        limite = self._LIMITE.search(tipo) if tipo.lower().startswith("multipart/form-data") else None
+        if not limite:
+            self._responder(400, paginas.erro_formulario())
+            return None
+        delimitador = b"--" + limite.group(1).encode("ascii")
+        pedacos = corpo.split(b"\r\n" + delimitador)
+        # O primeiro delimitador não tem CRLF antes; o que vem antes dele é preâmbulo.
+        if not pedacos[0].startswith(delimitador) or len(pedacos) > self.MAX_PARTES + 1:
+            self._responder(400, paginas.erro_formulario())
+            return None
+        pedacos[0] = pedacos[0][len(delimitador):]
+        campos, arquivos = {}, {}
+        for pedaco in pedacos:
+            if pedaco.startswith(b"--"):
+                break                                   # delimitador final
+            cab, sep, dados = pedaco.partition(b"\r\n\r\n")
+            if not sep or len(cab) > self.MAX_CABECALHO_PARTE or not cab.startswith(b"\r\n"):
+                self._responder(400, paginas.erro_formulario())
+                return None
+            disposicao = ""
+            for linha in cab.decode("utf-8", "replace").split("\r\n"):
+                nome_cab, _, valor = linha.partition(":")
+                if nome_cab.strip().lower() == "content-disposition":
+                    disposicao = valor
+            nome = re.search(r'(?:^|;)\s*name="([^"]{1,64})"', disposicao)
+            arquivo = re.search(r'(?:^|;)\s*filename="([^"]{0,255})"', disposicao)
+            if not nome or nome.group(1) in campos or nome.group(1) in arquivos:
+                continue
+            if arquivo:
+                arquivos[nome.group(1)] = (arquivo.group(1), dados)
+            else:
+                campos[nome.group(1)] = dados.decode("utf-8", "replace")
+        return campos, arquivos
+
     def _csrf_ok(self, form):
         return n.csrf_confere(self.s.segredo, self._token(), form.get("csrf", ""))
 
@@ -154,6 +246,8 @@ class Handler(BaseHTTPRequestHandler):
             "/login": self.get_login,
             "/conta": self.get_conta,
             "/admin": self.get_admin,
+            "/admin/modelo": self.get_admin_modelo,
+            "/admin/credenciais": self.get_admin_credenciais,
             "/api/sessao": self.get_api_sessao,
         }.get(caminho)
         if not rota:
@@ -161,6 +255,8 @@ class Handler(BaseHTTPRequestHandler):
         rota(urllib.parse.parse_qs(consulta))
 
     def do_POST(self):
+        if self.path.partition("?")[0] == "/admin/lote":
+            return self.post_admin_lote()
         rota = {"/login": self.post_login, "/sair": self.post_sair,
                 "/conta": self.post_conta, "/admin": self.post_admin}.get(self.path.partition("?")[0])
         if not rota:
@@ -333,7 +429,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise n.ErroUsuario("Para a sua própria conta, use “Minha conta”.")
             if acao == "criar":
                 senha = n.gerar_senha_temporaria()
-                arm.criar(alvo, form.get("nome", ""), form.get("perfil", ""), senha)
+                arm.criar(alvo, form.get("nome", ""), form.get("perfil", ""), senha,
+                          email=form.get("email", ""))
                 msg = paginas.senha_gerada(alvo, senha, "Usuário criado.")
             elif acao == "senha":
                 senha = n.gerar_senha_temporaria()
@@ -355,6 +452,70 @@ class Handler(BaseHTTPRequestHandler):
             return self._tela_admin(sessao, 400, ("erro", escape(str(e))))
         log(f"admin {sessao['usuario']!r}: {acao} {alvo!r}")
         self._tela_admin(sessao, 200, msg)
+
+    # -- cadastro em lote ---------------------------------------------------
+    def _baixar(self, conteudo, nome_arquivo):
+        self._responder(200, conteudo, planilha.TIPO_XLSX, cabecalhos=[
+            ("Content-Disposition", f'attachment; filename="{nome_arquivo}"')])
+
+    def get_admin_modelo(self, _q):
+        if self._exigir_admin():
+            self._baixar(lote.modelo(), "modelo-cadastro-visitantes.xlsx")
+
+    def get_admin_credenciais(self, q):
+        sessao = self._exigir_admin()
+        if not sessao:
+            return
+        if self.command == "HEAD":
+            # HEAD de antivírus ou gerenciador de download não pode gastar o link único.
+            return self._responder(405, cabecalhos=[("Allow", "GET")])
+        item = self.s.retirar_credenciais(sessao["usuario"], (q.get("c") or [""])[0])
+        if not item:
+            return self._tela_admin(sessao, 410, ("erro", "Este link de credenciais já foi usado ou venceu "
+                                                          "(vale uma vez, por 15 minutos). As senhas não ficam "
+                                                          "guardadas: use “Redefinir senha” para gerar novas."))
+        log(f"admin {sessao['usuario']!r}: baixou a planilha de credenciais {item[3]}")
+        self._baixar(item[2], item[3])
+
+    def post_admin_lote(self):
+        sessao = self._exigir_admin()
+        if not sessao:
+            self.close_connection = True       # corpo não lido
+            return
+        recebido = self._multipart(LOTE_CORPO_MAXIMO)
+        if recebido is None:
+            return
+        campos, arquivos = recebido
+        if not self._csrf_ok(campos):
+            return self._responder(400, paginas.erro_formulario())
+        _, dados = arquivos.get("planilha", ("", b""))
+        if not dados:
+            return self._tela_admin(sessao, 400, ("erro", "Escolha a planilha .xlsx preenchida antes de enviar."))
+        if not self.s.lote.acquire(blocking=False):
+            return self._tela_admin(sessao, 429, ("erro", "Outro cadastro em lote está em andamento. "
+                                                          "Aguarde alguns segundos e envie de novo."))
+        try:
+            try:
+                contas, erros = lote.analisar(dados, self.s.armazem.listar())
+            except Exception as e:  # noqa: BLE001 — defeito inesperado do arquivo não pode virar 502
+                log(f"admin {sessao['usuario']!r}: lote ilegível ({type(e).__name__})")
+                contas, erros = [], ["Não consegui ler a planilha. Baixe o modelo de novo, preencha e envie."]
+            if erros:
+                log(f"admin {sessao['usuario']!r}: lote recusado ({len(erros)} problema(s))")
+                return self._tela_admin(sessao, 400, paginas.lote_recusado(erros))
+            for c in contas:
+                c["senha"] = n.gerar_senha_temporaria()
+            try:
+                self.s.armazem.criar_varios(contas, "visitante", paralelos=LOTE_PARALELOS)
+            except n.ErroUsuario as e:
+                return self._tela_admin(sessao, 400, paginas.lote_recusado([str(e)]))
+        finally:
+            self.s.lote.release()
+        nome_arquivo = time.strftime("credenciais-visitantes-%Y%m%d-%H%M.xlsx", time.gmtime())
+        ident = self.s.guardar_credenciais(sessao["usuario"], lote.credenciais(contas), nome_arquivo)
+        log(f"admin {sessao['usuario']!r}: lote criou {len(contas)} visitante(s): "
+            + ", ".join(c["usuario"] for c in contas))
+        self._tela_admin(sessao, 200, paginas.lote_criado(contas, "/admin/credenciais?c=" + ident))
 
     # -- painel -------------------------------------------------------------
     def get_api_sessao(self, _q):

@@ -9,10 +9,13 @@ import os
 import re
 import tempfile
 import threading
+import time
 import unittest
 import urllib.parse
 
+from auth import lote
 from auth import nucleo as n
+from auth import planilha
 from auth import servidor as srv
 
 SESSAO = srv.COOKIE_SESSAO
@@ -307,7 +310,7 @@ class Perfis(Base):
         self.assertEqual(self.req("GET", "/conta", cookies={SESSAO: tok})[0], 302)
 
 
-class Admin(Base):
+class ComAdmin(Base):
     def setUp(self):
         super().setUp()
         self.ck = self.sessao("adm", "senha do admin 1")
@@ -315,6 +318,9 @@ class Admin(Base):
 
     def acao(self, **form):
         return self.req("POST", "/admin", cookies=self.ck, form={"csrf": self.token, **form})
+
+
+class Admin(ComAdmin):
 
     def test_lista(self):
         s, _, html, _ = self.req("GET", "/admin", cookies=self.ck)
@@ -365,6 +371,156 @@ class Admin(Base):
 
     def test_acao_desconhecida(self):
         self.assertEqual(self.acao(acao="apagar-tudo", usuario="con")[0], 400)
+
+
+def multipart(campos, arquivos):
+    limite = "----limite" + "x" * 12
+    partes = []
+    for k, v in campos.items():
+        partes.append(f'--{limite}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    for k, (nome, dados) in arquivos.items():
+        partes.append(f'--{limite}\r\nContent-Disposition: form-data; name="{k}"; filename="{nome}"\r\n'
+                      f'Content-Type: application/octet-stream\r\n\r\n'.encode() + dados + b"\r\n")
+    partes.append(f"--{limite}--\r\n".encode())
+    return b"".join(partes), {"Content-Type": f"multipart/form-data; boundary={limite}"}
+
+
+class CriarConta(ComAdmin):
+    def enviar(self, dados, cookies=None, csrf=None):
+        corpo, h = multipart({"csrf": self.token if csrf is None else csrf}, {"planilha": ("lista.xlsx", dados)})
+        return self.req("POST", "/admin/lote", cookies=cookies or self.ck, corpo=corpo, cabecalhos=h)
+
+    def planilha(self, *linhas):
+        return planilha.escrever_xlsx([("Visitantes", {"linhas": [list(lote.CABECALHOS), *linhas]})])
+
+    def test_tela_tem_criar_conta_individual_e_em_lote(self):
+        html = self.req("GET", "/admin", cookies=self.ck)[2]
+        self.assertIn('id="criar-conta"', html)
+        self.assertIn('href="/admin/modelo"', html)
+        self.assertIn('action="/admin/lote" enctype="multipart/form-data"', html)
+        self.assertIn('<option value="visitante" selected>', html)
+        self.assertIn('name="email"', html)
+
+    def test_individual_com_email(self):
+        s, _, html, _ = self.acao(acao="criar", usuario="ana", nome="Ana Lima", email=" Ana@X.com ", perfil="visitante")
+        self.assertEqual(s, 200)
+        self.assertEqual(self.arm.obter("ana")["email"], "ana@x.com")
+        self.assertIn('<span class="email">ana@x.com</span>', html)
+        s, _, html, _ = self.acao(acao="criar", usuario="bia", nome="Bia", email="bia@", perfil="visitante")
+        self.assertEqual(s, 400)
+        self.assertIsNone(self.arm.obter("bia"))
+
+    def test_modelo(self):
+        s, h, _, _ = self.req("GET", "/admin/modelo", cookies=self.ck)
+        self.assertEqual(s, 200)
+        self.assertEqual(h["content-type"], planilha.TIPO_XLSX)
+        self.assertIn('attachment; filename="modelo-cadastro-visitantes.xlsx"', h["content-disposition"])
+        self.assertIn("no-store", h["cache-control"])
+
+    def test_so_admin(self):
+        self.assertEqual(self.req("GET", "/admin/modelo")[0], 302)
+        con = self.sessao("con", "senha do consultor")
+        self.assertEqual(self.req("GET", "/admin/modelo", cookies=con)[0], 403)
+        self.assertEqual(self.enviar(self.planilha(["x1", "X"]), cookies=con)[0], 403)
+        self.assertIsNone(self.arm.obter("x1"))
+
+    def test_sem_csrf(self):
+        self.assertEqual(self.enviar(self.planilha(["x1", "X"]), csrf="errado")[0], 400)
+        self.assertIsNone(self.arm.obter("x1"))
+
+    def test_lote_cria_visitantes_e_entrega_credenciais_uma_vez(self):
+        s, _, html, _ = self.enviar(self.planilha(["Ana.Lima", "Ana Lima", "ana@x.com"], ["bia", "Bia <b>", ""]))
+        self.assertEqual(s, 200, html)
+        self.assertIn("2 contas de visitante criadas", html)
+        for u in ("ana.lima", "bia"):
+            self.assertEqual(self.arm.obter(u)["perfil"], "visitante")
+            self.assertTrue(self.arm.obter(u)["trocarSenha"])
+        self.assertNotIn("Bia <b>", html)
+        senha = re.search(r"<td>ana\.lima</td>.*?<code>([^<]+)</code>", html).group(1)
+        self.assertEqual(self.entrar("ana.lima", senha)[1]["location"], "/conta")
+
+        link = re.search(r'href="(/admin/credenciais\?c=[^"]+)"', html).group(1)
+        outro = self.arm
+        outro.criar("adm2", "Outro admin", "admin", "senha do admin 2", trocar_senha=False)
+        self.assertEqual(self.req("GET", link, cookies=self.sessao("adm2", "senha do admin 2"))[0], 410)
+        s, h, _, _ = self.req("GET", link, cookies=self.ck)
+        self.assertEqual((s, h["content-type"]), (200, planilha.TIPO_XLSX))
+        self.assertIn("credenciais-visitantes-", h["content-disposition"])
+        self.assertEqual(self.req("GET", link, cookies=self.ck)[0], 410)      # só uma vez
+
+    def test_conteudo_da_planilha_de_credenciais(self):
+        _, _, html, _ = self.enviar(self.planilha(["ana", "Ana", "ana@x.com"]))
+        senha = re.search(r"<code>([^<]+)</code>", html).group(1)
+        link = re.search(r'href="(/admin/credenciais\?c=[^"]+)"', html).group(1)
+        c = http.client.HTTPConnection("127.0.0.1", self.porta, timeout=10)
+        c.request("GET", link, headers={"Cookie": f"{SESSAO}={self.ck[SESSAO]}"})
+        dados = c.getresponse().read()
+        c.close()
+        self.assertEqual(planilha.ler_primeira_aba(dados)[1][1][:4], ["ana", "Ana", "ana@x.com", senha])
+
+    def test_lote_com_problema_nao_cria_nada(self):
+        s, _, html, _ = self.enviar(self.planilha(["boa", "Boa"], ["con", "Já existe"], ["Má Linha", "X"]))
+        self.assertEqual(s, 400)
+        self.assertIn("Nenhuma conta foi criada", html)
+        self.assertIn("Linha 3: o usuário “con” já existe", html)
+        self.assertIn("Linha 4:", html)
+        self.assertIsNone(self.arm.obter("boa"))
+        self.assertEqual(self.arm.obter("con")["perfil"], "consultor")
+
+    def test_arquivo_que_nao_e_planilha(self):
+        s, _, html, _ = self.enviar(b"usuario;nome\nana;Ana")
+        self.assertEqual(s, 400)
+        self.assertIn("não é uma planilha .xlsx", html)
+
+    def test_sem_arquivo(self):
+        corpo, h = multipart({"csrf": self.token}, {})
+        s, _, html, _ = self.req("POST", "/admin/lote", cookies=self.ck, corpo=corpo, cabecalhos=h)
+        self.assertEqual(s, 400)
+        self.assertIn("Escolha a planilha", html)
+
+    def test_corpo_grande_demais(self):
+        # Declara mais de 1 MB sem enviar tudo: o servidor recusa pelo cabeçalho, sem
+        # ler o corpo (enviar o megabyte inteiro corre contra o fechamento: broken pipe).
+        corpo, h = multipart({"csrf": self.token}, {"planilha": ("x.xlsx", b"x" * 100)})
+        h["Content-Length"] = str(srv.LOTE_CORPO_MAXIMO + 1)
+        s, _, html, _ = self.req("POST", "/admin/lote", cookies=self.ck, corpo=corpo, cabecalhos=h)
+        self.assertEqual(s, 413)
+        self.assertIn("passa de 1 MB", html)
+
+    def test_head_nao_gasta_o_link_unico(self):
+        _, _, html, _ = self.enviar(self.planilha(["ana", "Ana", ""]))
+        link = re.search(r'href="(/admin/credenciais\?c=[^"]+)"', html).group(1)
+        self.assertEqual(self.req("HEAD", link, cookies=self.ck)[0], 405)
+        self.assertEqual(self.req("GET", link, cookies=self.ck)[0], 200)
+
+    def test_credenciais_vencidas_saem_da_memoria(self):
+        self.servidor.guardar_credenciais("adm", b"x", "a.xlsx", agora=0)
+        self.servidor.retirar_credenciais("adm", "outro")
+        self.assertEqual(self.servidor.credenciais, {})
+
+    def test_multipart_hostil_responde_rapido(self):
+        lim = "abc"
+        muitas = (f"--{lim}\r\nContent-Disposition: form-data; name=\"x\"\r\n\r\n\r\n" * 15_000
+                  + f"--{lim}--\r\n").encode()
+        parenteses = (f'--{lim}\r\nContent-Disposition: form-data; name="csrf"; a={"(" * 5000}\r\n\r\n'
+                      f'{self.token}\r\n--{lim}--\r\n').encode()
+        cabecalho = f'--{lim}\r\nContent-Disposition: form-data; name="x"; {"a=b; " * 60000}\r\n\r\nv\r\n--{lim}--\r\n'
+        for corpo in (muitas, parenteses, cabecalho.encode()[:srv.LOTE_CORPO_MAXIMO]):
+            t = time.time()
+            s = self.req("POST", "/admin/lote", cookies=self.ck, corpo=corpo,
+                         cabecalhos={"Content-Type": f"multipart/form-data; boundary={lim}"})[0]
+            self.assertEqual(s, 400)
+            self.assertLess(time.time() - t, 1)
+
+    def test_lote_ilegivel_vira_400_e_nao_derruba(self):
+        corrompido = self.planilha(["ana", "Ana"]).replace(b"PK\x01\x02", b"PK\x09\x09", 1)
+        s, _, html, _ = self.enviar(corrompido)
+        self.assertEqual(s, 400)
+        self.assertEqual(self.enviar(self.planilha(["bia", "Bia"]))[0], 200)
+
+    def test_nao_e_multipart(self):
+        s = self.req("POST", "/admin/lote", cookies=self.ck, form={"csrf": self.token})[0]
+        self.assertEqual(s, 400)
 
 
 class CLI(unittest.TestCase):

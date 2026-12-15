@@ -18,6 +18,9 @@ A regra vale **no servidor**: o visitante recebe 403 em `/data/` (camada operaci
 | :-- | :-- |
 | `nucleo.py` | senha (PBKDF2), sessão (cookie assinado), perfis, bloqueio por tentativas, cadastro |
 | `paginas.py` | telas de login, minha conta e administração (HTML autocontido, sem JS) |
+| `lote.py` | criar conta em lote: modelo .xlsx, leitura e validação da planilha, credenciais |
+| `planilha.py` | .xlsx mínimo em stdlib (escrever e ler a primeira aba), com leitura defensiva |
+| `testdata/` | planilhas gravadas pelo Excel e pelo openpyxl, lidas pela suíte |
 | `servidor.py` | HTTP + linha de comando |
 | `systemd/panorama-auth.service` | unidade do serviço |
 | `../deploy/nginx-score.conf` | cópia versionada do servidor :8080 do nginx |
@@ -28,7 +31,19 @@ O logo da tela de login é `public/marca/cecyber-claro.png`: variante para fundo
 
 ## Operação (na VM: `ssh ttx`, depois `cd ~/panorama-repo/dashboard`)
 
-O jeito normal é a tela **Usuários** (`/admin`). A linha de comando serve para o primeiro admin e para emergência:
+O jeito normal é a tela **Usuários** (`/admin`), seção **Criar conta**:
+
+- **Individual**: usuário, nome completo, e-mail (opcional) e perfil (já vem Visitante).
+- **Em lote (só Visitantes)**: "Baixar modelo .xlsx" → preencher Usuário, Nome completo e E-mail (opcional),
+  uma pessoa por linha, até 100 → "Enviar e criar contas". **Tudo ou nada**: com qualquer linha errada
+  (usuário inválido, repetido ou já existente, nome faltando, e-mail inválido ou repetido) nenhuma conta é
+  criada e a tela lista as linhas a corrigir. Deu certo: a tela mostra as senhas temporárias uma vez e
+  oferece **Baixar credenciais (.xlsx)**, link que vale **uma vez, por 15 minutos**, só para o admin que
+  criou (fica na memória do serviço; reiniciar o serviço o perde, e a saída é "Redefinir senha").
+  O lote nunca cria consultor nem admin: promover é ato individual na tabela.
+  Cada senha custa ~0,5 s de PBKDF2 na VM; 100 pessoas levam ~30 s (2 threads), e o nginx espera até 120 s.
+
+A linha de comando serve para o primeiro admin e para emergência:
 
 ```bash
 python3 -m auth listar
@@ -53,6 +68,9 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ## Cuidados
 
+- O `.xlsx` é escrito e lido à mão (stdlib). A suíte não prova que o Excel abre o arquivo: a prova externa é
+  `python3 scripts/verificar-planilha.py` (openpyxl, na estação) e o modelo foi aberto no Excel em 2026-12-15.
+  Mudou `planilha.py`? Rode o verificador e abra o modelo no Excel antes de publicar.
 - A sessão dura 7 dias. Trocar senha, mudar perfil, desativar ou "Encerrar sessões" derrubam as sessões abertas
   da pessoa na hora (contador `geracao` no cadastro).
 - 5 senhas erradas para o mesmo usuário, ou 20 do mesmo IP, em 15 min bloqueiam por 15 min. O bloqueio fica na

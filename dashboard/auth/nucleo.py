@@ -17,6 +17,7 @@ import secrets
 import tempfile
 import threading
 import time
+import unicodedata
 import urllib.parse
 
 PERFIS = ("admin", "consultor", "visitante")
@@ -33,6 +34,9 @@ DURACAO_SESSAO = 7 * 24 * 3600
 DURACAO_TECNICO = 120          # token do smoke test do deploy
 TECNICO_MAXIMO = 300
 USUARIO_VALIDO = re.compile(r"^[a-z0-9][a-z0-9._-]{1,31}$")
+EMAIL_VALIDO = re.compile(r"^[^@\s<>\"',;]+@[^@\s<>\"',;]+\.[^@\s<>\"',;]{2,}$")
+EMAIL_MAXIMO = 120
+NOME_MAXIMO = 80
 
 
 class ErroUsuario(ValueError):
@@ -354,20 +358,63 @@ class Armazem:
             self._dados["usuarios"][usuario] = novo
             self._gravar()
 
-    def criar(self, usuario, nome, perfil, senha, trocar_senha=True):
-        if not USUARIO_VALIDO.match(usuario or ""):
-            raise ErroUsuario("Usuário inválido: use de 2 a 32 letras minúsculas, números, ponto, hífen ou sublinhado.")
+    def criar(self, usuario, nome, perfil, senha, trocar_senha=True, email=""):
+        self.criar_varios([{"usuario": usuario, "nome": nome, "email": email, "senha": senha}],
+                          perfil, trocar_senha)
+
+    def criar_varios(self, contas, perfil, trocar_senha=True, paralelos=1):
+        """Cria todas as contas ou nenhuma, numa única gravação.
+
+        contas: [{"usuario", "nome", "email", "senha"}]. Os hashes (a parte cara,
+        ~0,3 s cada) são calculados antes da trava, em `paralelos` threads (o
+        PBKDF2 do hashlib solta o GIL); a checagem de duplicidade é refeita
+        dentro da trava, porque outro admin ou a CLI podem ter criado alguém
+        no meio do caminho."""
         if perfil not in PERFIS:
             raise ErroUsuario("Perfil inválido.")
-        nome = (nome or "").strip()[:80] or usuario
+        limpas, vistos = [], set()
+        for c in contas:
+            usuario = c["usuario"]
+            if not USUARIO_VALIDO.match(usuario or ""):
+                raise ErroUsuario("Usuário inválido: use de 2 a 32 letras minúsculas, números, ponto, hífen ou sublinhado.")
+            if usuario in vistos:
+                raise ErroUsuario(f"Usuário repetido: {usuario}.")
+            vistos.add(usuario)
+            email = normalizar_email(c.get("email"))
+            if validar_email(email):
+                raise ErroUsuario(f"E-mail inválido: {email}.")
+            limpas.append({"usuario": usuario, "nome": limpar_nome(c.get("nome")) or usuario,
+                           "email": email, "senha": c["senha"]})
+        if paralelos > 1 and len(limpas) > 1:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=paralelos) as ex:
+                hashes = list(ex.map(gerar_hash, [c["senha"] for c in limpas]))
+        else:
+            hashes = [gerar_hash(c["senha"]) for c in limpas]
         with self._exclusivo():
-            if usuario in self._dados["usuarios"]:
-                raise ErroUsuario("Já existe um usuário com esse nome.")
-            self._dados["usuarios"][usuario] = {
-                "nome": nome, "perfil": perfil, "hash": gerar_hash(senha), "ativo": True,
-                "trocarSenha": trocar_senha, "geracao": 1,
-                "criadoEm": _agora_iso(), "ultimoAcesso": None,
-            }
+            existentes = [c["usuario"] for c in limpas if c["usuario"] in self._dados["usuarios"]]
+            if existentes:
+                raise ErroUsuario("Já existe um usuário com esse nome: " + ", ".join(existentes) + ".")
+            # E-mail também é único; conferido aqui, sob a trava, para valer
+            # contra a criação individual e contra outro lote ao mesmo tempo.
+            por_email = {v.get("email"): k for k, v in self._dados["usuarios"].items() if v.get("email")}
+            novos = {}
+            for c in limpas:
+                e = c["email"]
+                if not e:
+                    continue
+                if e in por_email:
+                    raise ErroUsuario(f"O e-mail {e} já está cadastrado para {por_email[e]}.")
+                if e in novos:
+                    raise ErroUsuario(f"E-mail repetido: {e}.")
+                novos[e] = c["usuario"]
+            agora = _agora_iso()
+            for c, h in zip(limpas, hashes):
+                self._dados["usuarios"][c["usuario"]] = {
+                    "nome": c["nome"], "email": c["email"], "perfil": perfil, "hash": h, "ativo": True,
+                    "trocarSenha": trocar_senha, "geracao": 1,
+                    "criadoEm": agora, "ultimoAcesso": None,
+                }
             self._gravar()
 
     def definir_senha(self, usuario, senha, trocar_senha=False):
@@ -390,6 +437,29 @@ class Armazem:
             if usuario in self._dados["usuarios"]:
                 self._dados["usuarios"][usuario]["ultimoAcesso"] = _agora_iso()
                 self._gravar()
+
+
+def limpar_nome(nome):
+    """Nome para exibição: sem caracteres de controle (C0/C1) nem de formatação
+    invisível (bidi U+202E, largura zero), que deixariam forjar o nome exibido
+    na tabela do admin; espaços colapsados; até 80."""
+    nome = "".join(" " if unicodedata.category(ch) == "Cc" else ch
+                   for ch in str(nome or "") if unicodedata.category(ch) != "Cf")
+    return re.sub(r"\s+", " ", nome).strip()[:NOME_MAXIMO]
+
+
+def normalizar_email(email):
+    return str(email or "").strip().lower()
+
+
+def validar_email(email):
+    """None se vazio ou válido; senão, a mensagem."""
+    email = normalizar_email(email)
+    if not email:
+        return None
+    if len(email) > EMAIL_MAXIMO or not EMAIL_VALIDO.match(email):
+        return "E-mail inválido."
+    return None
 
 
 def _agora_iso():
