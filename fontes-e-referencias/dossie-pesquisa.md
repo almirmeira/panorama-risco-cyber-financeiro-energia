@@ -5458,3 +5458,125 @@ elétrica" atualizado de 22,8%/H1 2025 para 22,71%/3º tri. 2026 — valor anter
 - Lanka Business News. *Kaspersky ICS CERT: Industrial cyberthreats rose in six sectors in Q3 2026*.
   Dezembro de 2026.
   https://www.lankabusinessnews.com/kaspersky-ics-cert-industrial-cyberthreats-rose-in-six-sectors-in-q3-2026/
+
+---
+
+## Registro do refresh — 2026-12-15 (varredura rotativa: grupo 1 — setor financeiro, recorte global + cap. 02)
+
+Ciclo de 3 dias. GRUPO = (dia-do-ano 349 ÷ 3) mod 5 = **1** → `setores[id=financeiro]` itens **globais**
+(custo, *ransomware* contra o setor, motivação DBIR, *deepfake*, DDoS, barra, pizza) + cap. 02 (FS-ISAC,
+IBM, DBIR Finance, Black Kite, Akamai/Cloudflare/Radware). Este mesmo grupo foi auditado em 2026-12-01 (14
+dias atrás), por isso o volume de itens "confirmado atual, sem mudança" é alto, resultado esperado.
+
+| Item do grupo 1 | Veredito | Evidência |
+| :-- | :-: | :-- |
+| Custo médio de violação (IBM CODB 2026, US$ 6,3 mi) | Confirmado atual | Edição anual; próxima só em jul/2027 |
+| *Ransomware* direto (Black Kite, 156→202; Q1 2026 +76%; Q2 2026: 135) | Confirmado atual | Nenhum relatório financeiro trimestral novo da Black Kite localizado (Q2/Q3 2026 específicos do setor) |
+| Motivação DBIR 2026 (98%/3%; 3.336/927 base 2025) | Confirmado atual | Nenhum *Finance Snapshot* 2026 avulso novo; cobertura do DBIR 2026 (American Banker) confirma os mesmos números já incorporados (3.809/1.300, 98% motivação financeira, 88% atores externos) |
+| *Deepfake* (Signicat 6,5%/Entrust 20%) | Confirmado atual | Nenhuma edição 2026 da Signicat localizada; Entrust 2026 (nov/2025) segue a mais recente, sem atualização |
+| DDoS (Akamai SOTI 2026: +738% global; Radware H1 2026: 2º setor, 20,8%) | Confirmado atual | Radware H2 2026 ainda não publicado (padrão histórico aponta início de 2027); sem edição mais nova da Akamai |
+| FS-ISAC *Navigating Cyber 2026* | Não localizado (reconfirmado) | Edição mais recente continua sendo a de maio de 2025 |
+
+Janela recente (item 2) — dois achados incorporados ao cap. 02 e à dimensão "Ransomware" do painel, nenhum
+altera KPI numérico:
+
+1. **Atualização do caso n0n/JPMorgan Chase/Visa/Mastercard (registrado em 2026-12-01):** uma contagem mais
+   granular dos arquivos publicados pelo n0n, feita pela Cybernews e noticiada por TechRadar Pro e
+   Bitdefender, aponta um total agregado de aproximadamente 24 mil registros: cerca de 16 mil endereços de
+   e-mail de clientes do cartão JPMorgan Reserve (a Reuters, separadamente, encontrou ainda cerca de 124
+   endereços de funcionários do próprio JPMorgan nos mesmos arquivos), mais de 6 mil registros de clientes
+   do programa premium da Visa e cerca de 2 mil registros da Mastercard — que a própria Cybernews suspeita
+   serem dados de teste, por estarem malformados; nenhum dos três conjuntos contém dado de cartão de
+   pagamento.
+   - Fonte 1 (independente, imprensa especializada em segurança): TechRadar Pro. *Mastercard and Visa data
+     leaked in breach — ransomware hackers leak information in latest major attack*. Novembro de 2026.
+     https://www.techradar.com/pro/security/mastercard-and-visa-data-leaked-in-breach-ransomware-hackers-leak-information-in-latest-major-attack
+   - Fonte 2 (independente, imprensa especializada em segurança): Bitdefender (HotForSecurity). *n0n
+     Extortion Leaks Data From JPMorgan Chase, Visa, Mastercard*. Novembro de 2026.
+     https://www.bitdefender.com/en-us/blog/hotforsecurity/n0n-extortion-leaks-data-jpmorgan-chase-visa-mastercard
+   - Em pesquisa não relacionada, divulgada no mesmo período, a Wiz documentou uma campanha real de abuso
+     de credenciais de acesso entre contas da AWS da **Qubole** (plataforma de análise de dados em nuvem),
+     ativa entre 14 e 26 de outubro de 2026, que afetou "dezenas" de clientes da Qubole com exfiltração de
+     segredos de nuvem (chaves AWS, segredos do Secrets Manager/SSM Parameter Store, variáveis de ambiente
+     do Lambda); confirmada de forma independente pela BleepingComputer. **Nenhuma das duas fontes menciona
+     JPMorgan, Visa ou Mastercard**, e nenhuma das três empresas confirmou publicamente a Qubole como o
+     fornecedor por trás do vazamento de novembro — o vínculo citado por parte da imprensa secundária entre
+     os dois episódios é **especulativo, não confirmado por fonte primária**, e por isso tratado apenas
+     como hipótese não verificada, não como fato incorporado ao capítulo.
+     - Fonte 1 (pesquisa primária do vendor de segurança): Wiz. *Trusted by Default: Qubole Cross-Account
+       Access Abused in the Wild*. Novembro de 2026. https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild
+     - Fonte 2 (independente, imprensa especializada em segurança): BleepingComputer. *Hackers exploit
+       trusted AWS access to breach multiple cloud environments*. Novembro de 2026.
+       https://www.bleepingcomputer.com/news/security/hackers-exploit-trusted-aws-access-to-breach-multiple-cloud-environments/
+   - **[Fornecedor terceirizado por trás do caso JPMorgan/Visa/Mastercard segue não identificado
+     oficialmente, e a hipótese de ligação com o caso Qubole não está confirmada em 2026-12-15]**.
+
+2. **Novo incidente-marco: ataque cibernético suspende banco digital do BRED Banque Populaire (dezembro de
+   2026):** em **1º de dezembro de 2026**, o banco cooperativo francês BRED Banque Populaire (grupo BPCE,
+   cerca de 1,7 milhão de clientes, quase 400 agências) sofreu um ataque cibernético; em **2 de dezembro**,
+   o banco confirmou um vazamento de dados e suspendeu, por precaução, o internet banking e o aplicativo
+   móvel, mantendo pagamentos por cartão em lojas físicas. O banco não divulgou o vetor de ataque nem a
+   autoria, nem se houve criptografia de sistemas (isto é, se o caso é de fato *ransomware*) — informou
+   apenas que uma investigação inicial não identificou, até o momento da divulgação, impacto financeiro ou
+   atividade fraudulenta ligada ao incidente. A fuga afeta menos de 3% da base de clientes, segundo
+   estimativa do próprio banco; a cobertura diverge sobre o tipo exato de dado exposto (número de
+   identificação pessoal e, para parte dos clientes, IBAN segundo uma fonte; tipo de dado ainda não
+   confirmado publicamente segundo outra). O banco notificou a CNIL e informou que contatará
+   individualmente os clientes afetados.
+   - Fonte 1 (independente, imprensa especializada em segurança): The Record (Recorded Future News).
+     *French bank BRED hit by cyberattack, confirms data breach*. Dezembro de 2026.
+     https://therecord.media/france-cyberattack-bred-breach
+   - Fonte 2 (independente, imprensa especializada em segurança): eSecurity Planet. *French Bank BRED
+     Paused Online Banking After Cyberattack*. Dezembro de 2026.
+     https://www.esecurityplanet.com/threats/news-bred-bank-cyberattack-emea-france/
+   - Observações: nenhuma fonte consultada associou o ataque a um grupo de extorsão/*ransomware*
+     específico, nem encontrou evidência de ligação técnica com os casos Crédit Mutuel Arkéa (já registrado
+     nesta seção) ou com um incidente também noticiado na mesma semana em outro banco francês de menor
+     porte, a Banque Delubac. **[Vetor de ataque, autoria e tipo exato de dado exposto não confirmados
+     oficialmente em 2026-12-15]** — registrado como mais um evento do padrão de incidentes recorrentes em
+     bancos franceses observado nesta janela, sem, por ora, elementos suficientes para classificá-lo na
+     mesma categoria de risco de terceiros dos casos Arkéa e JPMorgan/Visa/Mastercard, já que não há
+     indício público de comprometimento via prestador terceirizado neste caso específico.
+
+Outras checagens da janela recente (item 2): nenhum desfecho novo publicado para o valor exato do desvio
+do Crédit Mutuel Arkéa (segue entre €100-118 milhões, disputado); nenhuma atualização regulatória nova do
+Banco Central do Brasil localizada (fora do recorte deste grupo, que é global); nenhum incidente-marco novo
+em energia localizado nesta janela (checagem qualitativa — o grupo 3/energia foi auditado em profundidade
+em 07/12/2026).
+
+**Não confirmado, não incorporado (nesta janela):** nenhum outro gap do grupo 1 ficou sem arbitragem em
+condições de ser incorporado nesta passagem.
+
+Obsolescência temporal (item 2c): nenhuma ocorrência de prazo/data futura já vencida foi localizada nos
+itens do grupo 1 nem no texto novo incorporado nesta passagem; o prazo de 120 dias da Ordem Executiva 14421
+(EUA, energia — 24/12/2026) permanece corretamente no futuro, ainda não vencido.
+
+Destinos atualizados: `fontes-e-referencias/dossie-pesquisa.md` (este registro), `02-setor-financeiro/README.md`
+(atualização da seção "Ataque a fornecedor compartilhado expõe dados de clientes de JPMorgan Chase, Visa e
+Mastercard" com o detalhamento Qubole/Cybernews, refs. [126]-[129] novas; nova seção "Ataque cibernético
+suspende banco digital do BRED Banque Populaire", refs. [130]-[131] novas) e `dashboard/src/data/dashboard.json`
+(dimensão "Ransomware" do setor financeiro ampliada com os dois achados; `meta.geradoEm`/`meta.verificadoEm`
+atualizados para 2026-12-15; nova entrada em `fontes.incorporacoesRecentes`). Nenhum KPI numérico do bloco
+financeiro precisou mudar. Nenhum SVG pendente novo identificado neste ciclo (pendências já conhecidas de
+ciclos anteriores seguem: `02-mapa-regulatorio-financeiro-br`, `02-superficie-pix-openfinance`,
+`03-mapa-regulatorio-energia-br`, `06-tendencias-radar`, `08-roadmap`).
+
+#### Fontes desta revisão
+
+- TechRadar Pro. *Mastercard and Visa data leaked in breach — ransomware hackers leak information in
+  latest major attack*. Novembro de 2026.
+  https://www.techradar.com/pro/security/mastercard-and-visa-data-leaked-in-breach-ransomware-hackers-leak-information-in-latest-major-attack
+- Bitdefender (HotForSecurity). *n0n Extortion Leaks Data From JPMorgan Chase, Visa, Mastercard*. Novembro
+  de 2026. https://www.bitdefender.com/en-us/blog/hotforsecurity/n0n-extortion-leaks-data-jpmorgan-chase-visa-mastercard
+- Wiz. *Trusted by Default: Qubole Cross-Account Access Abused in the Wild*. Novembro de 2026.
+  https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild
+- BleepingComputer. *Hackers exploit trusted AWS access to breach multiple cloud environments*. Novembro
+  de 2026. https://www.bleepingcomputer.com/news/security/hackers-exploit-trusted-aws-access-to-breach-multiple-cloud-environments/
+- The Record (Recorded Future News). *French bank BRED hit by cyberattack, confirms data breach*. Dezembro
+  de 2026. https://therecord.media/france-cyberattack-bred-breach
+- eSecurity Planet. *French Bank BRED Paused Online Banking After Cyberattack*. Dezembro de 2026.
+  https://www.esecurityplanet.com/threats/news-bred-bank-cyberattack-emea-france/
+- IBM / Verizon / Black Kite / Akamai / Signicat / Entrust / FS-ISAC / Radware. Confirmação de ausência de
+  edições novas (Cost of a Data Breach, DBIR Finance Snapshot, State of Financial Services Report, SOTI
+  financeiro, estudos de fraude por deepfake, Navigating Cyber 2026, Global Threat Report H2) até
+  15/12/2026 (checagem direta das páginas de publicações e busca dedicada). 2026.

@@ -258,6 +258,45 @@ setor financeiro mundial, a mesma categoria de ameaça "ataques à cadeia de sup
 registrada nesta seção para o caso Crédit Mutuel Arkéa e, no recorte Brasil, para os casos C&M Software,
 Sinqia e FictorPay [1][2][108][109][110][118].
 
+**Atualização (2026-12-15):** uma contagem mais granular dos arquivos publicados pelo n0n, feita pela
+Cybernews, aponta um total agregado de aproximadamente 24 mil registros, não apenas os "mais de 16 mil
+e-mails" já citados: cerca de **16 mil endereços de e-mail** de clientes do cartão JPMorgan Reserve (a
+Reuters, separadamente, encontrou ainda cerca de 124 endereços de funcionários do próprio JPMorgan nos
+mesmos arquivos), mais de **6 mil registros** de clientes do programa premium da Visa e cerca de **2 mil
+registros** da Mastercard — que a própria Cybernews suspeita serem dados de teste, por estarem malformados;
+nenhum dos três conjuntos contém dado de cartão de pagamento [126][127]. Em pesquisa não relacionada,
+divulgada no mesmo período, a Wiz documentou — com confirmação independente da BleepingComputer — uma
+campanha real de abuso de credenciais de acesso entre contas da AWS da **Qubole** (plataforma de análise de
+dados em nuvem), ativa entre 14 e 26 de outubro de 2026, que afetou "dezenas" de clientes da Qubole com
+exfiltração de segredos de nuvem; nenhuma das duas fontes menciona JPMorgan, Visa ou Mastercard, e nenhuma
+das três empresas confirmou publicamente a Qubole como o fornecedor por trás do vazamento de novembro — o
+vínculo citado por parte da imprensa secundária entre os dois episódios é especulativo, não confirmado por
+fonte primária [128][129]. **[Fornecedor terceirizado por trás do caso JPMorgan/Visa/Mastercard segue não
+identificado oficialmente, e a hipótese de ligação com o caso Qubole não está confirmada em 2026-12-15]**.
+
+### Ataque cibernético suspende banco digital do BRED Banque Populaire (dezembro de 2026)
+
+Em **1º de dezembro de 2026**, o banco cooperativo francês **BRED Banque Populaire** (grupo BPCE, cerca de
+1,7 milhão de clientes, quase 400 agências) sofreu um ataque cibernético; em **2 de dezembro**, o banco
+confirmou um vazamento de dados e suspendeu, por precaução, o internet banking e o aplicativo móvel,
+mantendo o funcionamento de pagamentos por cartão em lojas físicas, com parte das transferências pelo
+aplicativo também temporariamente suspensas. O banco não divulgou publicamente o vetor de ataque, a
+autoria, nem se houve criptografia de sistemas (isto é, se o caso é de fato *ransomware*) — informou apenas
+que uma investigação inicial não identificou, até o momento da divulgação, impacto financeiro ou atividade
+fraudulenta ligada ao incidente. A fuga afeta menos de 3% da base de clientes do banco, segundo estimativa
+do próprio BRED; a cobertura diverge sobre o tipo exato de dado exposto — parte da imprensa cita número de
+identificação pessoal e, para parte dos clientes, IBAN, enquanto outra cobertura da mesma semana afirma que
+o tipo exato de dado ainda não havia sido confirmado publicamente. O banco notificou a CNIL (autoridade
+francesa de proteção de dados) e informou que contatará individualmente os clientes afetados [130][131].
+Nenhuma das fontes consultadas associou o ataque a um grupo de extorsão/*ransomware* específico, nem
+encontrou evidência de ligação técnica com os casos Crédit Mutuel Arkéa (acima) ou com um incidente também
+noticiado na mesma semana em outro banco francês de menor porte, a Banque Delubac [131]. **[Vetor de
+ataque, autoria e tipo exato de dado exposto não confirmados oficialmente em 2026-12-15]** — o caso é
+registrado aqui como mais um evento do padrão de incidentes recorrentes em bancos franceses observado nesta
+janela, sem, por ora, elementos suficientes para classificá-lo na mesma categoria de risco de terceiros dos
+casos Arkéa e JPMorgan/Visa/Mastercard acima, já que não há indício público de comprometimento via
+prestador terceirizado neste caso.
+
 ### Deepfake e engenharia social: a nova fronteira da fraude
 
 Tentativas de fraude por *deepfake* cresceram **2.137%** em três anos, passando de 0,1% para **6,5%** de
@@ -1116,3 +1155,22 @@ outubro de 2026. https://mercadoeconsumo.com.br/23/10/2026/economia/cmn-e-bc-atu
 
 [125] Capital Aberto. *BC endurece regras de parcerias no Open Finance*. Outubro de 2026.
 https://capitalaberto.com.br/regulacao/2026/10/bc-endurece-regras-de-parcerias-no-open-finance
+
+[126] TechRadar Pro. *Mastercard and Visa data leaked in breach — ransomware hackers leak information in
+latest major attack*. Novembro de 2026.
+https://www.techradar.com/pro/security/mastercard-and-visa-data-leaked-in-breach-ransomware-hackers-leak-information-in-latest-major-attack
+
+[127] Bitdefender (HotForSecurity). *n0n Extortion Leaks Data From JPMorgan Chase, Visa, Mastercard*.
+Novembro de 2026. https://www.bitdefender.com/en-us/blog/hotforsecurity/n0n-extortion-leaks-data-jpmorgan-chase-visa-mastercard
+
+[128] Wiz. *Trusted by Default: Qubole Cross-Account Access Abused in the Wild*. Novembro de 2026.
+https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild
+
+[129] BleepingComputer. *Hackers exploit trusted AWS access to breach multiple cloud environments*.
+Novembro de 2026. https://www.bleepingcomputer.com/news/security/hackers-exploit-trusted-aws-access-to-breach-multiple-cloud-environments/
+
+[130] The Record (Recorded Future News). *French bank BRED hit by cyberattack, confirms data breach*.
+Dezembro de 2026. https://therecord.media/france-cyberattack-bred-breach
+
+[131] eSecurity Planet. *French Bank BRED Paused Online Banking After Cyberattack*. Dezembro de 2026.
+https://www.esecurityplanet.com/threats/news-bred-bank-cyberattack-emea-france/
