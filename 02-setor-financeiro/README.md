@@ -462,10 +462,12 @@ Em **22 de outubro de 2026**, o CMN e o Banco Central editaram a **Resolução C
 altera a Resolução Conjunta nº 1/2020 (norma de implementação do Open Finance) e passa a exigir **contrato
 de parceria formal** no âmbito do Open Finance antes de instituições participantes — ou prestadoras de
 agregação de dados a terceiros — repassarem dados do ecossistema a empresas fora do sistema financeiro;
-instituições com repasses já contratados devem comunicar ao BC a relação de entidades parceiras até **1º de
-dezembro de 2026**. A norma também facilita o compartilhamento de dados por clientes pessoa jurídica
-[124][125]. É a resposta regulatória mais recente ao risco de terceiros na camada de dados do Open Finance,
-o mesmo vetor de ataque descrito acima.
+instituições com repasses já contratados deveriam comunicar ao BC a relação de entidades parceiras até **1º
+de dezembro de 2026** — prazo já vencido na data desta revisão (19/12/2026), sem confirmação pública
+disponível sobre o cumprimento pelas instituições **[DESFECHO NÃO CONFIRMADO em 2026-12-19]**. A norma
+também facilita o compartilhamento de dados por clientes pessoa jurídica [124][125]. É a resposta
+regulatória mais recente ao risco de terceiros na camada de dados do Open Finance, o mesmo vetor de ataque
+descrito acima.
 
 ### Regulação: Resolução CMN nº 4.893/2021 e Resolução BCB nº 85/2021
 
@@ -596,8 +598,8 @@ terceiros/PSTI acima, a Pefisa é participante direta do Pix, não uma prestador
 qualitativamente mais próximo do vazamento de dados do Banco Neon do que dos episódios de desvio de
 recursos via fornecedor.
 
-O caso Pefisa é o terceiro de uma série de **cinco episódios do mesmo tipo em 2026**, que somam mais de
-**37,6 mil chaves Pix** expostas no ano — em todos, segundo o Banco Central, sem acesso a saldos, senhas,
+O caso Pefisa é o terceiro de uma série de **seis episódios do mesmo tipo em 2026**, que somam mais de
+**38,1 mil chaves Pix** expostas no ano — em todos, segundo o Banco Central, sem acesso a saldos, senhas,
 extratos ou movimentação de recursos. O **1º** foi o **Agibank**, comunicado pelo BC em **13 de fevereiro de
 2026**: **5.290 chaves Pix** com dados cadastrais expostos entre 26/12/2025 e 30/1/2026, por falha pontual
 em sistemas do próprio banco. O **2º** envolveu o **Ministério Público de Goiás (MPGO)**, comunicado em
@@ -611,7 +613,13 @@ identificado em **4 de novembro de 2026** e divulgado publicamente em **12 de no
 de **30 mil cadastros** (nome, CPF, e-mail) do portal e-Serviços e cerca de **4 mil chaves Pix** de
 beneficiários de pagamentos federais, com dados das respectivas transações; o órgão não identificou prejuízo
 financeiro e apontou como principal risco o uso das informações por terceiros para golpes e comunicações
-enganosas, tendo comunicado o caso à ANPD [114][115].
+enganosas, tendo comunicado o caso à ANPD [114][115]. O **6º**, comunicado pelo Banco Central em **16 de
+dezembro de 2026**, envolveu novamente um órgão público — o **Ministério Público do Paraná (MPPR)**: acesso
+indevido a sistema do órgão expôs dados cadastrais vinculados a cerca de **530 chaves Pix**, identificado
+e interrompido pela própria equipe técnica do MPPR durante verificação de rotina; o comunicado do BC, à
+semelhança dos casos anteriores, não registra exposição de senhas, saldos ou sigilo bancário. O MPPR
+informou que publicará em seu site oficial orientações para que os titulares verifiquem se seus dados
+foram expostos [134][135].
 
 Em **22 de março de 2026** (domingo), o **BTG Pactual** identificou atividades atípicas em operações Pix,
 suspendeu o serviço preventivamente e o retomou no dia seguinte, após um ataque que desviou cerca de
@@ -684,8 +692,22 @@ uso indevido de certificado digital combinado à exploração de uma interface d
 divergem publicamente sobre a origem do incidente — o BRB aponta origem externa ao ambiente que administra,
 o tribunal sustenta que ocorreu em ambiente de propriedade e gestão do banco. O BRB acionou o mecanismo de
 devolução do Pix, comunicou o Banco Central e se comprometeu a restituir o valor total às contas judiciais;
-o caso tem repercussão no STF, por estar ligado a um contrato em disputa judicial. Até a data desta revisão,
-não havia confirmação pública de conclusão da apuração nem do volume efetivamente recuperado [93][94].
+o caso tem repercussão no STF, por estar ligado a um contrato em disputa judicial [93][94].
+
+**Atualização 2026-12-19:** a disputa sobre o próprio contrato de custódia dos depósitos judiciais do TJBA
+com o BRB (Reclamação em trâmite no STF, ministro Luiz Fux) avançou desde o registro anterior deste
+capítulo. Em **25 de agosto de 2026**, Fux havia determinado a manutenção do contrato por mais 90 dias,
+após o TJBA ter firmado acordo emergencial com a Caixa Econômica Federal para os novos depósitos. Em **24 de
+novembro de 2026**, Fux **negou** ao BRB uma nova prorrogação de 180 dias, por falta de documentação que
+comprovasse a continuidade das tratativas; em **26 de novembro de 2026**, após novo pedido acompanhado de
+documentos, o ministro **reverteu parcialmente** a decisão e concedeu uma prorrogação de **15 dias** a
+partir do fim de vigência então previsto (27/11/2026), suspendendo a transferência dos novos depósitos à
+Caixa que começaria no dia seguinte, e determinou que a Caixa se manifestasse nos autos sobre os documentos
+apresentados pelo BRB — inclusive sobre eventual compra do banco pela instituição federal. Não foi
+localizada decisão pública posterior ao vencimento desse prazo (~11-12/12/2026); o desfecho final da
+disputa contratual, incluindo se o contrato permanece com o BRB ou foi efetivamente transferido à Caixa,
+**segue sem confirmação pública na data desta revisão [DESFECHO NÃO CONFIRMADO em 2026-12-19]**
+[93][94][132][133].
 
 ## Superfície de ataque: Pix e Open Finance
 
@@ -747,7 +769,7 @@ exigência-chave associada [23][26][27][28][29].*
 | Resolução CMN nº 5.274/2025 + BCB nº 538/2025 | CMN / Banco Central do Brasil | Atualização do marco de segurança cibernética | MFA, *security by design*, pentest anual independente, trilhas de auditoria | Vencido em 1º/3/2026  |
 | Resolução BCB nº 587/2026                  | Banco Central do Brasil  | Participantes do Pix                       | Marcação de suspeita de fraude no DICT (até 5 anos), bloqueio e contestação | Imediato (18/9/2026); demais itens 1º/2/2027 e 1º/7/2027 |
 | Resolução BCB nº 552/2026                  | Banco Central do Brasil  | Prestadoras de Serviços de Ativos Virtuais (PSAVs) | Estende a BCB 85/2021: política de segurança cibernética documentada e demais normativos de conformidade | Em vigor desde 3/3/2026 |
-| Resolução Conjunta nº 21/2026               | CMN / Banco Central do Brasil | Instituições participantes do Open Finance e agregadoras de dados a terceiros | Contrato de parceria formal para repasse de dados a terceiros fora do SFN | Em vigor desde 22/10/2026; comunicação de contratos vigentes ao BC até 1º/12/2026 |
+| Resolução Conjunta nº 21/2026               | CMN / Banco Central do Brasil | Instituições participantes do Open Finance e agregadoras de dados a terceiros | Contrato de parceria formal para repasse de dados a terceiros fora do SFN | Em vigor desde 22/10/2026; prazo de comunicação de contratos vigentes ao BC venceu em 1º/12/2026 — cumprimento não confirmado publicamente |
 
 ## Fontes
 
@@ -1174,3 +1196,23 @@ Dezembro de 2026. https://therecord.media/france-cyberattack-bred-breach
 
 [131] eSecurity Planet. *French Bank BRED Paused Online Banking After Cyberattack*. Dezembro de 2026.
 https://www.esecurityplanet.com/threats/news-bred-bank-cyberattack-emea-france/
+
+[132] STF — Notícias do Supremo Tribunal Federal (fonte primária/oficial). *STF nega nova prorrogação de
+contrato do BRB com Tribunal de Justiça da Bahia* (24/11/2026) e *Supremo prorroga por 15 dias contrato
+entre BRB e TJ da Bahia* (26/11/2026). Novembro de 2026.
+https://noticias.stf.jus.br/postsnoticias/stf-nega-nova-prorrogacao-de-contrato-do-brb-com-tribunal-de-justica-da-bahia/
+(ver também https://noticias.stf.jus.br/?p=168236)
+
+[133] Correio 24 Horas / Correio da Bahia. *Fux muda decisão e prorroga contrato do BRB com TJ-BA por mais
+15 dias*. Novembro de 2026. https://www.correio24horas.com.br/bahia/fux-muda-decisao-e-prorroga-contrato-do-brb-com-tj-ba-por-mais-15-dias-1126
+(ver também Times Brasil, *Fux determina renovação de contrato do BRB com Justiça da Bahia*, novembro de
+2026, https://timesbrasil.com.br/brasil/fux-determina-renovacao-de-contrato-do-brb-com-justica-da-bahia/)
+
+[134] Convergência Digital. *Banco Central relata vazamento de dados de chaves Pix no Ministério Público
+do Paraná*. 16 de dezembro de 2026.
+https://convergenciadigital.com.br/seguranca/banco-central-relata-vazamento-de-dados-de-chaves-pix-no-ministerio-publico-do-parana/
+
+[135] A Crítica de Campo Grande (citando o MPPR). *Banco Central comunica incidente envolvendo chaves
+Pix no Ministério Público do Paraná*. Dezembro de 2026.
+https://acritica.net/economia/banco-central-incidente-chaves-pix-ministerio-publico-parana/
+(ver também BPMoney, https://bpmoney.com.br/politica/banco-central/dados-530-chaves-pix-expostos-parana-agosto/)
