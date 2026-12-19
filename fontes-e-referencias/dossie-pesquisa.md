@@ -1886,6 +1886,117 @@ recente confirmado por múltiplas fontes.
 
 ---
 
+### Atualização 2026-12-19 — varredura rotativa (grupo 2/5): setor financeiro, recorte Brasil
+
+Grupo da rotação de 2026-12-19 (dia do ano 353 → (353÷3)%5 = 2): mesmo recorte dos ciclos anteriores (grupo
+2, 2026-10-04/10-19/11-19/12-04) — `setores[id=financeiro]` itens do BRASIL (golpes, Open Finance,
+incidentes reportados ao BC, Pix/MED, terceiros/PSTI, regulação CMN/BCB) + cap. 02. Esta passagem
+reverifica cada item do grupo contra a edição mais recente publicada até hoje (15 dias após o ciclo
+anterior).
+
+| Item do grupo 2 | Veredito | Evidência |
+| :-- | :-- | :-- |
+| Fraude Pix (28 mi casos jan–set/2025, ADDP; 24 mi vítimas jul/2024–jun/2025) | Confirmado atual | Sem edição mais recente localizada |
+| Prejuízo com golpes financeiros no Brasil (R$ 10,1 bi, 2024, Febraban) | Confirmado atual | Pesquisa Febraban de Tecnologia Bancária 2026 (Deloitte) segue sem balanço oficial de prejuízo de 2025 em reais nas coberturas localizadas (foco em investimento em tecnologia — R$ 50,4 bi em 2026 — e volume de transações); mantido o dado de 2024 como mais recente da série |
+| Prejuízo Pix formalmente apurado (R$ 2,7 bi/2 anos, +43%, Febraban) | Confirmado atual | Sem mudança |
+| Golpe da falsa venda (174 mil ocorrências, +314% a/a, Febraban, 1º sem./2025) | Confirmado atual | Sem edição mais nova |
+| Estelionato FBSP (2,26 milhões de registros em 2025, +2,7%) | Confirmado atual | 20ª edição do Anuário (jul/2026) segue a mais recente |
+| GASA — Estado dos Golpes no Brasil 2026 (~16,5 mi vítimas; ~R$ 21,2 bi) | Confirmado atual | Sem edição mais nova |
+| Open Finance — consentimentos ativos (~288,2 milhões, out/2026) | Confirmado atual — nenhuma leitura nov–dez/2026 localizada | Busca direcionada não encontrou atualização do Dashboard do Cidadão ou de cobertura da BIP além de outubro/2026; mantido o valor já registrado |
+| Incidentes relevantes/cibernéticos reportados ao BC (99 em jan–set/2026, 68 fraude) | Confirmado atual — ainda o valor com cobertura múltipla mais recente | A cifra de "115 incidentes/78 fraudes" ganhou atribuição mais específica nesta janela (ver detalhamento abaixo), mas segue **[NÃO CONFIRMADO]** por falta de segunda fonte com os mesmos números exatos; mantido 99 incidentes (REF, 27/10/2026) |
+| Regulação CMN 4.893/2021, BCB 85/2021, CMN 5.274/2025, BCB 538/2025 (prazo vencido em 1º/3/2026) | Confirmado atual | Sem mudança |
+| MED 2.0 — Resolução BCB nº 493/2025 / Resolução BCB nº 587/2026 | Confirmados atuais | Sem mudança |
+| Regulação de credenciamento de PSTI (Res. BCB nº 498/2025, IN 664/2025, Res. BCB nº 547/2026) | Confirmado atual | Sem mudança |
+| Regulação — PSAVs (Res. BCB nº 552/2026) | Confirmado atual | Sem mudança |
+| **Regulação — Open Finance, parcerias com terceiros (Resolução Conjunta nº 21/2026)** | **Obsolescência temporal corrigida (item 2c)** | O prazo de comunicação ao BC (1º/12/2026) já venceu; nenhuma fonte localizada confirma se as instituições cumpriram — texto do cap. 02 e do painel deixou de tratar o prazo como futuro — ver detalhamento abaixo |
+| **Vazamentos de chaves Pix (série de 2026: Agibank, MPGO, Pefisa, Credifit, Tesouro Nacional; >37,6 mil chaves)** | **Atualizado — 6º episódio** | Localizado um 6º episódio, envolvendo o Ministério Público do Paraná (MPPR) — ver detalhamento abaixo |
+| Casos de terceiros/PSTI (C&M, Sinqia, FictorPay, Banco do Nordeste, BTG Pactual, Pane Seca, TAG/Stone) | Confirmados atuais, sem mudança | Sem novo caso localizado nesta janela |
+| **Caso BRB/TJBA (520 Pix, R$ 53,1 milhões, 17/9/2026) — disputa contratual** | **Atualizado — desfecho judicial parcial** | O pedido de prorrogação de 180 dias foi **negado** pelo STF em 24/11/2026; em 26/11/2026 o ministro concedeu uma prorrogação de **15 dias** após novo pedido documentado; desfecho final ainda **[NÃO CONFIRMADO]** — ver detalhamento abaixo |
+| Atores de ameaça (Slim Spider, BREEZE COMET, Qilin, FIN7 etc.) | Confirmados atuais | Sem novo ator localizado nesta janela |
+
+**Gaps identificados e incorporados nesta janela (ao capítulo `02-setor-financeiro/README.md`,
+`dashboard/src/data/dashboard.json` e à tabela-resumo abaixo):**
+
+- **Caso BRB/TJBA — STF nega prorrogação de 180 dias e concede 15 dias (24 e 26 de novembro de 2026):** a
+  disputa sobre o contrato de custódia dos depósitos judiciais do TJBA com o BRB, registrada neste dossiê
+  desde 2026-10-16 e acompanhada nos ciclos de 2026-11-19 e 2026-12-04, avançou: em **24 de novembro de
+  2026**, o ministro Luiz Fux (STF) **negou** ao BRB o pedido de prorrogação por 180 dias, por falta de
+  documentação que comprovasse a continuidade das tratativas (o banco havia apenas solicitado nova
+  prorrogação às vésperas do término do prazo anterior, sem anexos). Em **26 de novembro de 2026**, após
+  novo pedido acompanhado de documentos, Fux **reverteu parcialmente** a decisão e concedeu uma
+  prorrogação de **15 dias** contados do fim de vigência então previsto (27/11/2026) — suspendendo a
+  transferência dos novos depósitos à Caixa Econômica Federal, que começaria no dia seguinte (28/11/2026) —
+  e determinou que a Caixa se manifestasse nos autos sobre os documentos apresentados pelo BRB, inclusive
+  quanto a estudos de uma eventual compra do banco pela instituição federal. Cobertura de imprensa da
+  mesma janela (bahianoticias.com.br, 25/11/2026) chegou a noticiar o encerramento do contrato e a
+  retomada da transferência à Caixa a partir de 27–28/11/2026, o que é cronologicamente anterior à
+  concessão da prorrogação de 15 dias do dia seguinte (26/11) e portanto não reflete o estado mais atual
+  do processo. Não foi localizada nenhuma decisão pública posterior ao vencimento do prazo de 15 dias
+  (~11–12/12/2026); o desfecho final — se o contrato permanece com o BRB, foi efetivamente transferido à
+  Caixa, ou segue em novo regime de transição — **não pôde ser confirmado com as fontes disponíveis nesta
+  janela**.
+  - Fonte 1 (primária/oficial): STF — Notícias do Supremo Tribunal Federal. *STF nega nova prorrogação de
+    contrato do BRB com Tribunal de Justiça da Bahia*. 24/11/2026.
+    https://noticias.stf.jus.br/postsnoticias/stf-nega-nova-prorrogacao-de-contrato-do-brb-com-tribunal-de-justica-da-bahia/
+    e *Supremo prorroga por 15 dias contrato entre BRB e TJ da Bahia*. 26/11/2026.
+    https://noticias.stf.jus.br/?p=168236
+  - Fonte 2 (independente, mesma sequência de decisões): Correio 24 Horas. *Fux muda decisão e prorroga
+    contrato do BRB com TJ-BA por mais 15 dias*. Novembro de 2026.
+    https://www.correio24horas.com.br/bahia/fux-muda-decisao-e-prorroga-contrato-do-brb-com-tj-ba-por-mais-15-dias-1126
+  - Observações: corroborado adicionalmente por Times Brasil, BPMoney, Muita Informação e SBT News, todos
+    de novembro de 2026. A divergência de datas entre coberturas sobre o fim exato do contrato (27/8, 27/11
+    ou 28/8, conforme a fonte) é tratada como ruído jornalístico sobre uma sequência de prazos em cascata
+    (90 dias em 25/8 → negativa de 180 dias em 24/11 → 15 dias em 26/11), não como fatos contraditórios
+    sobre o mesmo prazo. **[DESFECHO NÃO CONFIRMADO em 2026-12-19]** quanto ao resultado após o vencimento
+    dos 15 dias.
+
+- **Ministério Público do Paraná (MPPR) — 6º episódio da série de vazamentos de chaves Pix em 2026
+  (comunicado pelo BC em 16/12/2026):** acesso indevido a sistema do MPPR expôs dados cadastrais vinculados
+  a cerca de **530 chaves Pix** (nome, CPF/CNPJ, chave e dados da conta vinculada), identificado e
+  interrompido pela própria equipe técnica do órgão durante verificação de rotina. À semelhança dos cinco
+  episódios anteriores da série (Agibank, MPGO, Pefisa, Credifit, Tesouro Nacional), o Banco Central não
+  registra exposição de senhas, saldos, extratos ou movimentação de recursos. O MPPR informou que
+  publicará, em seu site oficial, orientações para que os titulares verifiquem se seus dados foram
+  expostos. Eleva o total agregado da série de 2026 de mais de 37,6 mil para mais de **38,1 mil chaves
+  Pix** expostas no ano, em seis episódios.
+  - Fonte 1: Convergência Digital. *Banco Central relata vazamento de dados de chaves Pix no Ministério
+    Público do Paraná*. 16/12/2026.
+    https://convergenciadigital.com.br/seguranca/banco-central-relata-vazamento-de-dados-de-chaves-pix-no-ministerio-publico-do-parana/
+  - Fonte 2 (independente, citando diretamente o MPPR): A Crítica de Campo Grande. *Banco Central comunica
+    incidente envolvendo chaves Pix no Ministério Público do Paraná*. Dezembro de 2026.
+    https://acritica.net/economia/banco-central-incidente-chaves-pix-ministerio-publico-parana/
+  - Observações: corroborado adicionalmente por BPMoney, Boca.com.br e Times Brasil, todos de dezembro de
+    2026. O número de chaves (530) é consistente entre A Crítica/BPMoney/Boca; a cobertura do Times Brasil
+    registra que o comunicado oficial do BC, por si só, não detalha a quantidade — tratado como
+    "aproximadamente 530", não como número oficialmente confirmado pelo BC em texto primário (acesso direto
+    ao comunicado do BC bloqueado pelo proxy de saída deste ambiente, mesma limitação já registrada para
+    outras fontes .gov ao longo deste dossiê). Com este episódio, o Brasil acumula o maior número de
+    vazamentos de chaves Pix cadastrais já registrado em um único ano desde o lançamento do sistema em
+    2020.
+
+- **Resolução Conjunta nº 21/2026 — prazo de comunicação ao BC vencido (obsolescência temporal, item 2c):**
+  o prazo que a norma fixava para instituições com parcerias de repasse de dados do Open Finance já
+  vigentes comunicarem ao Banco Central a relação de entidades parceiras — **1º de dezembro de 2026** —
+  já passou na data desta revisão. Nenhuma fonte foi localizada confirmando se as instituições cumpriram o
+  prazo, se houve prorrogação, ou se o Banco Central já processou as comunicações recebidas. O texto do
+  cap. 02 (`02-setor-financeiro/README.md`) e a tabela de obrigações regulatórias foram ajustados para não
+  tratar mais esse prazo como futuro, registrando-o como **[DESFECHO NÃO CONFIRMADO em 2026-12-19]** em vez
+  de manter o tempo verbal de expectativa. Não altera nenhum KPI numérico do painel.
+
+**Verificado e não corroborado, não incorporado (nesta janela):** a cifra de "115 incidentes cibernéticos
+(78 fraudes) em 2026" — já registrada como não confirmada em 2026-12-04 — ganhou atribuição mais precisa:
+segundo o Let's Money (citando o jornal Valor Econômico), o número foi mencionado por **Aristides
+Cavalcante**, chefe do Departamento de Gestão Estratégica e Supervisão Especializada do Banco Central, em
+17/11/2026, nos congressos de PLDFT e GRISC da Febraban — no mesmo evento em que o BC alertou sobre o uso
+de agentes de IA em ataques cibernéticos contra instituições financeiras desde outubro de 2026. Ainda
+assim, **não foi localizada uma segunda cobertura jornalística independente repetindo os mesmos números
+exatos** (115 incidentes / 78 fraude) atribuídos a essa fala — apenas a reportagem do Let's Money/Valor.
+**[NÃO CONFIRMADO em 2026-12-19 — fonte única para os números exatos, apesar de agora atribuída a um nome
+e evento específicos]**; mantido o valor de 99 incidentes (68 fraude, jan–set/2026, REF de 27/10/2026)
+como o mais recente confirmado por múltiplas fontes.
+
+---
+
 ### Tabela-resumo — Financeiro
 
 | Métrica | Valor | Relatório primário | Status |
@@ -1926,9 +2037,13 @@ recente confirmado por múltiplas fontes.
 | Regulação — credenciamento de PSTI (Res. BCB nº 498/2025, IN BCB nº 664/2025, Res. BCB nº 547/2026) | Capital mínimo R$ 15 milhões; requisitos de governança, auditoria e continuidade para PSTIs com acesso à RSFN | Banco Central (via Machado Meyer / Okai) | Confirmado (2 fontes); incorporado em 2026-10-19 — corrige classificação equivocada de ciclos anteriores |
 | Incidentes cibernéticos no SFN (jan–set/2026) | 99 incidentes (68 fraude, ~69%); já supera os 76 de todo 2025 | Banco Central (Relatório de Estabilidade Financeira, Vol. 25, 27/10/2026) | Confirmado (3 fontes); incorporado em 2026-11-19 |
 | Vazamento Tesouro Nacional / chaves Pix (5º de 2026, nov/2026) | ~30 mil cadastros + ~4 mil chaves Pix; apenas dados cadastrais | Tesouro Nacional (via IstoÉ / Times Brasil) | Confirmado (2 fontes); incorporado em 2026-11-19 |
-| Agregado — vazamentos de chaves Pix em 2026 (5 episódios) | Mais de 37,6 mil chaves Pix expostas no ano | Banco Central (soma de Agibank+MPGO+Pefisa+Credifit+Tesouro Nacional) | Confirmado (2 fontes); incorporado em 2026-11-19 |
+| Agregado — vazamentos de chaves Pix em 2026 (5 episódios) | **[SUPERADO em 2026-12-19 — ver linha abaixo]** Mais de 37,6 mil chaves Pix expostas no ano | Banco Central (soma de Agibank+MPGO+Pefisa+Credifit+Tesouro Nacional) | Confirmado (2 fontes); incorporado em 2026-11-19 |
 | Regulação — PSAVs / segurança cibernética (Res. BCB nº 552/2026) | Estende a política de segurança cibernética da Res. BCB nº 85/2021 às Prestadoras de Serviços de Ativos Virtuais | Banco Central (via Capital Aberto / Convergência Digital) | Confirmado (2 fontes); incorporado em 2026-11-19 |
 | Consentimentos ativos — Open Finance Brasil (out/2026) | ~288,2 milhões (+7% sobre set/2026); 166,8 milhões de consentimentos únicos | BIP *Evolução do Open Finance no Brasil* (via Let's Money) / Dashboard do Cidadão oficial (via Finsiders Brasil) | Confirmado (2 fontes); incorporado em 2026-12-04; substitui o intervalo de 208,8–239,8 mi (jul/2026) |
+| Regulação — Open Finance, parcerias de dados com terceiros (Resolução Conjunta nº 21/2026) | Exige contrato de parceria formal para repasse de dados do Open Finance a terceiros fora do SFN; prazo de comunicação ao BC venceu em 1º/12/2026, cumprimento não confirmado | Banco Central/CMN (via Mercado&Consumo / Capital Aberto) | Confirmado (2 fontes); incorporado em 2026-12-04; obsolescência temporal corrigida em 2026-12-19 — **[DESFECHO NÃO CONFIRMADO em 2026-12-19]** |
+| Vazamento MP do Paraná (MPPR) / chaves Pix (6º de 2026, dez/2026) | ~530 chaves Pix; apenas dados cadastrais | Banco Central (via Convergência Digital / A Crítica de Campo Grande) | Confirmado (2 fontes); incorporado em 2026-12-19 |
+| Agregado — vazamentos de chaves Pix em 2026 (6 episódios) | Mais de 38,1 mil chaves Pix expostas no ano | Banco Central (soma de Agibank+MPGO+Pefisa+Credifit+Tesouro Nacional+MPPR) | Confirmado (2 fontes); incorporado em 2026-12-19 |
+| Caso BRB/TJBA (520 Pix, R$ 53,1 milhões, 17/9/2026) — disputa contratual | STF negou prorrogação de 180 dias (24/11/2026) e concedeu 15 dias (26/11/2026); desfecho final não confirmado | STF (via Correio 24 Horas / Times Brasil) | Confirmado (2 fontes) para as decisões; **[DESFECHO NÃO CONFIRMADO em 2026-12-19]** quanto ao resultado final |
 | Regulação — Open Finance, parcerias de dados com terceiros (Resolução Conjunta nº 21/2026) | Exige contrato de parceria formal para repasse de dados do Open Finance a terceiros fora do SFN; prazo de comunicação ao BC até 1º/12/2026 | Banco Central/CMN (via Mercado&Consumo / Capital Aberto) | Confirmado (2 fontes); incorporado em 2026-12-04 |
 
 **Legenda:** idêntica à da tabela-resumo Global. Itens "Parcialmente confirmado" indicam que o valor numérico
