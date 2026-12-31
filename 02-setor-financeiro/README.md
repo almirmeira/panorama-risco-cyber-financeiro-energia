@@ -52,6 +52,7 @@ brasileiro — Pix, Open Finance, regulação do Banco Central e incidentes conh
 | *Ransomware* setor financeiro, Q1 2026 vs. Q1 2025            | +76% (65 incidentes)                     | Black Kite [10][11]             |
 | Fraude por *deepfake* (evolução em 3 anos, dado de 2025)      | 0,1% → 6,5% das tentativas (+2.137%)    | Signicat [67][68]               |
 | *Deepfake* nas tentativas de fraude biométrica (2025)         | 1 em cada 5 (20%)                        | Entrust 2026 [69][70]           |
+| *Deepfake* — concentração no setor financeiro (2026)          | 93,5% de todos os *deepfakes* detectados; bancos digitais +714% a/a | Entrust 2027 [136][137] |
 | Incidentes relevantes reportados ao BC — Brasil (2024→2025)   | 59 → 76 incidentes (+29%)                | Banco Central (Relatório Integrado) [38][39] |
 | Incidentes cibernéticos no SFN — Brasil (jan–set/2026)        | 99 incidentes (68 fraude, ~69%); já supera o total de 2025 | Banco Central (Relatório de Estabilidade Financeira) [111][112][113] |
 
@@ -324,6 +325,16 @@ bi em 2025 e US$ 764 milhões no 1º semestre de 2026) e o *Identity Fraud Index
 projetada de 495% em 2026) — mas ambos medem fraude de identidade agregada e cross-setorial, não a taxa
 específica de tentativas no setor financeiro medida pela Signicat/Entrust; por isso não substituem nem se
 somam aos números de 6,5%/20% acima, que seguem como os mais recentes e comparáveis para este capítulo.
+**Atualização (2026-12-31):** a Entrust publicou, em 18 de novembro de 2026, a edição seguinte de sua
+série anual — o *2027 Identity Fraud Report* — com uma métrica mais específica ao tema deste capítulo:
+o **setor financeiro respondeu por 93,5% de todos os *deepfakes* detectados pela Entrust** no período
+(setembro de 2025 a agosto/setembro de 2026, conforme a fonte), com ataques contra bancos
+"*digital-first*" em alta de **714%** no ano; as detecções totais de *deepfake* (todos os setores)
+cresceram 165% ano a ano, cerca de uma a cada três minutos em média [136][137]. Esse número mede algo
+distinto do "20%" da edição 2026 (proporção de *deepfakes* dentro da fraude biométrica, e não
+concentração setorial) — por isso o valor de 2026 é preservado acima como referência histórica, e o de
+2027 entra como complemento mais atual e mais específico ao recorte financeiro, não como substituição
+numérica direta.
 
 Em **5 de agosto de 2026**, essa tendência ganhou um caso concreto de grande escala: uma onda coordenada de
 ataques de *vishing* com clonagem de voz por IA atingiu simultaneamente várias das maiores gestoras de recursos
@@ -1216,3 +1227,14 @@ https://convergenciadigital.com.br/seguranca/banco-central-relata-vazamento-de-d
 Pix no Ministério Público do Paraná*. Dezembro de 2026.
 https://acritica.net/economia/banco-central-incidente-chaves-pix-ministerio-publico-parana/
 (ver também BPMoney, https://bpmoney.com.br/politica/banco-central/dados-530-chaves-pix-expostos-parana-agosto/)
+
+[136] Entrust. *The Professionalization of Fraud: 2027 Identity Fraud Report* e *Deepfake Statistics
+2027: The Rise of Deepfake Fraud at Scale*. Novembro de 2026.
+https://www.entrust.com/sites/default/files/documentation/2026-11/2027-identity-fraud-report.pdf
+e https://www.entrust.com/blog/rise-of-sophisticated-fraud-and-deepfakes-at-scale
+
+[137] CFO Dive. *Deepfake detections surge as fraudsters utilize AI, report finds*. Novembro de 2026.
+https://www.cfodive.com/news/deepfake-detections-surge-fraudsters-utilize-ai-report-finds/875693/
+(ver também Business Wire, *Entrust 2027 Identity Fraud Report: Professional Fraud Networks Drive
+Record Growth in AI-Fortified and Human-Targeted Attacks*, 18 de novembro de 2026,
+https://www.businesswire.com/news/home/20261116407063/en/Entrust-2027-Identity-Fraud-Report-Professional-Fraud-Networks-Drive-Record-Growth-in-AI-Fortified-and-Human-Targeted-Attacks)

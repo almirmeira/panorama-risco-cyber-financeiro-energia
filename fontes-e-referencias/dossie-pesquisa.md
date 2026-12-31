@@ -1997,6 +1997,76 @@ como o mais recente confirmado por múltiplas fontes.
 
 ---
 
+### Atualização 2026-12-31 — varredura rotativa (grupo 1/5): setor financeiro, recorte global
+
+Grupo da rotação de 2026-12-31 (dia do ano 365 → (365÷3)%5 = 1): `setores[id=financeiro]` itens
+GLOBAIS (custo médio de violação, *ransomware* direto contra o setor, motivação DBIR, *deepfake*,
+DDoS, gráficos de barra e pizza) + cap. 02 (FS-ISAC, IBM, DBIR Finance, Black Kite,
+Akamai/Cloudflare/Radware). Ciclo anterior do mesmo grupo: 2026-12-15 (sem novidade localizada,
+registrado apenas em `dashboard.json`, sem seção própria neste dossiê).
+
+| Item do grupo 1 | Veredito | Evidência |
+| :-- | :-- | :-- |
+| Custo médio de violação — setor financeiro (USD 6,3 mi, IBM CODB 2026) | Confirmado atual | Próxima edição só em jul/2027; sem atualização setorial fora do ciclo anual |
+| *Ransomware* direto contra o setor (Black Kite, 156→202; Q1 2026 +76%; Q2 2026: 135 não divulgados) | Confirmado atual | Nenhum relatório trimestral financeiro novo da Black Kite (Q3/Q4 2026) localizado nesta janela |
+| Motivação das violações — DBIR 2026 (financeira 98% / espionagem 3%) | Confirmado atual | Próxima edição do Verizon DBIR só em meados de 2027 |
+| DDoS no setor (Akamai SOTI 2026: +738% duração mediana; Radware H1 2026: 2º setor, 20,8%) | Confirmado atual | Nenhuma edição H2 2026 da Radware nem Q4 2026 da Cloudflare publicada até 31/12/2026; o Cloudflare Q3 2026 não cita financeiro entre os setores mais atacados; FS-ISAC *Navigating Cyber 2026* continua não publicado |
+| *Deepfake* — fraude no setor financeiro (Signicat 6,5%; Entrust 2026: 20% da fraude biométrica) | **Atualizado** | Localizada edição mais recente da série Entrust — ver detalhamento abaixo |
+| Gráfico de barra (*ransomware* 2024→2025) e de pizza (motivação DBIR 2026) do painel | Confirmados atuais, sem mudança de valor | Mesma fonte primária dos itens acima, sem edição nova |
+
+**Gap identificado e incorporado nesta janela (ao capítulo `02-setor-financeiro/README.md` e a
+`dashboard/src/data/dashboard.json`):**
+
+- **Entrust 2027 Identity Fraud Report (publicado em 18/11/2026) é a edição mais recente da série
+  anual da Entrust sobre fraude de identidade, sucedendo o *Entrust 2026 Identity Fraud Report*
+  (18/11/2025) já citado neste capítulo.** O novo relatório, com janela de dados entre setembro de
+  2025 e agosto/setembro de 2026 (a data exata do corte varia conforme a fonte secundária), traz uma
+  métrica mais específica ao tema deste capítulo: o **setor financeiro respondeu por 93,5% de todos
+  os *deepfakes* detectados pela Entrust** no período (cross-setorial), com ataques contra bancos
+  "*digital-first*" em alta de **714%** no ano; as detecções totais de *deepfake* (todos os setores)
+  cresceram **165%** ano a ano, cerca de uma detecção a cada 3 minutos em média. **Nota
+  metodológica:** o número da edição 2026 (20% das tentativas de fraude *biométrica* são *deepfake*)
+  e o da edição 2027 (93,5% dos *deepfakes* detectados recaem sobre o setor financeiro) medem
+  grandezas diferentes — a primeira é uma proporção dentro da fraude biométrica, a segunda é a
+  concentração setorial da fraude por *deepfake* — por isso o valor de 2026 é preservado no capítulo
+  e no painel como referência histórica, e o de 2027 entra como complemento mais atual e mais
+  específico ao recorte financeiro, não como substituição numérica direta.
+  - Fonte 1 (primária/oficial): Entrust. *The Professionalization of Fraud: 2027 Identity Fraud
+    Report* e *Deepfake Statistics 2027: The Rise of Deepfake Fraud at Scale* (resumo em blog).
+    Novembro de 2026.
+    https://www.entrust.com/sites/default/files/documentation/2026-11/2027-identity-fraud-report.pdf
+    e https://www.entrust.com/blog/rise-of-sophisticated-fraud-and-deepfakes-at-scale
+  - Fonte 2 (secundária, cobertura jornalística independente que reproduz os mesmos números
+    centrais): CFO Dive. *Deepfake detections surge as fraudsters utilize AI, report finds*.
+    Novembro de 2026. https://www.cfodive.com/news/deepfake-detections-surge-fraudsters-utilize-ai-report-finds/875693/
+    (ver também Business Wire, *Entrust 2027 Identity Fraud Report: Professional Fraud Networks
+    Drive Record Growth in AI-Fortified and Human-Targeted Attacks*, 18/11/2026,
+    https://www.businesswire.com/news/home/20261116407063/en/Entrust-2027-Identity-Fraud-Report-Professional-Fraud-Networks-Drive-Record-Growth-in-AI-Fortified-and-Human-Targeted-Attacks,
+    e CIO Influence, mesmo título, novembro de 2026,
+    https://cioinfluence.com/security/entrust-2027-identity-fraud-report-professional-fraud-networks-drive-record-growth-in-ai-fortified-and-human-targeted-attacks/)
+  - Observações: acesso direto via *fetch* automatizado a entrust.com, businesswire.com e
+    cioinfluence.com foi bloqueado neste ambiente (host fora da lista de domínios permitidos pelo
+    proxy de saída, mesma limitação já registrada ao longo do dossiê); o dado foi confirmado por
+    convergência entre os resumos de busca de múltiplas coberturas independentes e consistentes
+    quanto aos números centrais (93,5%, 714%, 165%) — a imprensa diverge apenas no arredondamento
+    (94% vs. 93,5%), adotando-se aqui o valor da página oficial da Entrust (93,5%) por maior
+    precisão.
+
+**Localizado mas não promovido a KPI (nesta janela):** *Sophos — The State of Ransomware in
+Financial Services 2026* (6ª edição, 177 respondentes do setor) traz achados qualitativos relevantes
+(85% dos ataques com vetor inicial baseado em identidade; 59% das vítimas tiveram dados
+criptografados; 52% relatam ansiedade crescente quanto a ataques futuros, a maior taxa entre os
+setores pesquisados pela Sophos; entre vítimas de ataque baseado em credencial, 96% tinham MFA
+ativado e, mesmo assim, 70% foram criptografadas) — mas é uma pesquisa de percepção de 177
+respondentes, com metodologia distinta da série de contagem de incidentes da Black Kite já usada como
+KPI principal de *ransomware* deste capítulo, e a cobertura secundária diverge nos valores de resgate
+mediano (US$ 1 milhão citado por uma fonte vs. US$ 3 milhões por outra) e de taxa de pagamento (50%
+vs. 67%) entre si, sem acesso direto ao relatório primário para arbitrar. **[NÃO PROMOVIDO A KPI —
+metodologia de pesquisa de percepção não comparável à série Black Kite; números de resgate/pagamento
+divergentes entre fontes secundárias e não confirmados contra o relatório primário]**.
+
+---
+
 ### Tabela-resumo — Financeiro
 
 | Métrica | Valor | Relatório primário | Status |
@@ -2045,6 +2115,7 @@ como o mais recente confirmado por múltiplas fontes.
 | Agregado — vazamentos de chaves Pix em 2026 (6 episódios) | Mais de 38,1 mil chaves Pix expostas no ano | Banco Central (soma de Agibank+MPGO+Pefisa+Credifit+Tesouro Nacional+MPPR) | Confirmado (2 fontes); incorporado em 2026-12-19 |
 | Caso BRB/TJBA (520 Pix, R$ 53,1 milhões, 17/9/2026) — disputa contratual | STF negou prorrogação de 180 dias (24/11/2026) e concedeu 15 dias (26/11/2026); desfecho final não confirmado | STF (via Correio 24 Horas / Times Brasil) | Confirmado (2 fontes) para as decisões; **[DESFECHO NÃO CONFIRMADO em 2026-12-19]** quanto ao resultado final |
 | Regulação — Open Finance, parcerias de dados com terceiros (Resolução Conjunta nº 21/2026) | Exige contrato de parceria formal para repasse de dados do Open Finance a terceiros fora do SFN; prazo de comunicação ao BC até 1º/12/2026 | Banco Central/CMN (via Mercado&Consumo / Capital Aberto) | Confirmado (2 fontes); incorporado em 2026-12-04 |
+| *Deepfake* — concentração no setor financeiro (2026) | 93,5% de todos os *deepfakes* detectados pela Entrust; bancos digitais +714% a/a | Entrust 2027 Identity Fraud Report (via CFO Dive / Business Wire) | Confirmado (2 fontes); incorporado em 2026-12-31; complementa (não substitui) os 20% da edição Entrust 2026 — métricas distintas, ver observação na seção acima |
 
 **Legenda:** idêntica à da tabela-resumo Global. Itens "Parcialmente confirmado" indicam que o valor numérico
 central foi localizado e é consistente entre as fontes disponíveis, mas ao menos uma condição da regra de ouro
