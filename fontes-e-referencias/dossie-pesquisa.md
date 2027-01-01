@@ -5766,3 +5766,62 @@ ciclos anteriores seguem: `02-mapa-regulatorio-financeiro-br`, `02-superficie-pi
   edições novas (Cost of a Data Breach, DBIR Finance Snapshot, State of Financial Services Report, SOTI
   financeiro, estudos de fraude por deepfake, Navigating Cyber 2026, Global Threat Report H2) até
   15/12/2026 (checagem direta das páginas de publicações e busca dedicada). 2026.
+
+## Registro do refresh — 2027-01-01 (varredura rotativa: grupo 0 — Global/Comparativo + caps. 01 e 04)
+
+Ciclo de 3 dias. GRUPO = (dia-do-ano 1 ÷ 3) mod 5 = **0** → `global`, `comparativoGlobal`, `comparativo` +
+cap. 01 (Panorama Global) e cap. 04 (Comparativo). Este grupo foi auditado isoladamente em 2026-12-28 (4
+dias atrás, dentro do intervalo esperado pela rotação de ~15 dias).
+
+| Item do grupo 0 | Veredito | Evidência |
+| :-- | :-: | :-- |
+| Custo médio global de violação (IBM CODB 2026, US$ 4,99 mi, +12% a/a) | Confirmado atual | Busca dedicada confirma US$ 4,99 mi/+12% a/a como o número oficial da edição 2026 (IBM/newsroom, ASIS, Insurance Journal); próxima edição só em jul/2027 |
+| Dwell time mediano global (M-Trends 2026, 14 dias) | Confirmado atual | M-Trends é anual (abril); sem edição 2027 esperada nesta janela |
+| Ransomware em violações confirmadas (48%, Verizon DBIR 2026) | Confirmado atual | DBIR é anual (abril/maio); sem edição 2027 esperada nesta janela |
+| IA como principal driver de mudança (94%, WEF *Global Cybersecurity Outlook*) | Confirmado atual | A edição 2026 foi publicada em 12/1/2026; busca dedicada não localizou a edição 2027 — ainda não publicada em 1/1/2027 (esperada por volta da Reunião Anual de Davos, meados de janeiro) |
+| CrowdStrike *Global Threat Report* | Confirmado atual (sem edição nova) | Edição 2026 publicada em 24/2/2026; próxima edição (2027) não localizada, padrão histórico aponta para fundidos/início de 2027 |
+| ENISA *Threat Landscape* 2026 | Confirmado atual (sem edição nova) | Já incorporado integralmente em ciclos anteriores (09-28 a 11-28/2026); ameaça a OT (18,2% das categorias) **permanece [NÃO CONFIRMADO]** — buscas adicionais desta janela não localizaram segunda fonte independente com número equivalente na edição 2026 |
+| Sophos *State of Ransomware* / Mandiant *M-Trends* / Microsoft MDDR | Confirmado atual | Ciclos de publicação anuais já mapeados; nenhuma edição nova esperada nesta janela |
+
+Janela recente (item 2): nenhum incidente-marco de escala verdadeiramente global em financeiro/energia
+localizado entre 29/12/2026 e 1/1/2027 (período de baixa atividade noticiosa, fim de ano). Nenhuma edição
+nova de relatório primário do grupo 0 localizada além das já incorporadas.
+
+Obsolescência temporal (item 2c): revisão dos capítulos 01 e 04 não encontrou linguagem de prazo futuro já
+vencido sem tratamento — "prazo final… já vencido" (02-setor-financeiro) já está corretamente no passado.
+Verificados também, fora do grupo de hoje mas como checagem de rotina: a nota **[DESFECHO NÃO CONFIRMADO]**
+sobre o rascunho de padrão PQC do NIST HQC (cap. 06) segue válida — busca desta janela (fonte datada de
+dezembro/2026) reconfirma que o NIST ainda não publicou o rascunho; e a nota sobre o ciclo de revisão da
+RO-CB.BR.01 do ONS "previsto para ocorrer ao longo de 2026" (cap. 03) também segue válida como registrada
+em 7/12/2026 — o PDF `RO-CB.BR.01_Rev.02.pdf` localizado no site do ONS é a revisão de 22/3/2023, já referida
+no próprio dossiê, e não o resultado do ciclo de revisão de 2026; nenhuma fonte independente confirma
+publicação de uma revisão posterior. Nenhuma edição destes dois itens justifica mudança de texto nesta
+passagem (ambos já carregam a marcação de incerteza correta); ambos pertencem aos grupos 4 e 3,
+respectivamente, e serão reavaliados em profundidade em suas próprias rotações.
+
+**Não confirmado, não incorporado (nesta janela):** nenhum gap novo do grupo 0 fora do já listado acima.
+
+Destinos atualizados: apenas `dashboard/src/data/dashboard.json` (`meta.verificadoEm` → 2027-01-01). Nenhum
+KPI numérico do grupo 0 precisou mudar — ciclo "sem novidade" conforme item 8 das instruções de refresh;
+commit direto na `main`, sem PR. Nenhum SVG pendente novo identificado (pendências já conhecidas seguem:
+`02-mapa-regulatorio-financeiro-br`, `02-superficie-pix-openfinance`, `03-mapa-regulatorio-energia-br`,
+`06-tendencias-radar`, `08-roadmap`).
+
+#### Fontes desta revisão
+
+- IBM Security. *Cost of a Data Breach Report 2026* (newsroom/press release). Julho de 2026.
+  https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average
+- Insurance Journal. *Cost of a Data Breach Reaches Record $5 Million on Average*. 2026.
+  https://www.insurancejournal.com/?p=881426
+- World Economic Forum. *Global Cybersecurity Outlook 2026* (confirmação de data de publicação, 12/1/2026,
+  e ausência de edição 2027 até 1/1/2027). https://www.weforum.org/publications/global-cybersecurity-outlook-2026/
+- CrowdStrike / Businesswire. *2026 CrowdStrike Global Threat Report* (confirmação de data de publicação,
+  24/2/2026, e ausência de edição 2027). https://www.businesswire.com/news/home/20260224017260/en/2026-CrowdStrike-Global-Threat-Report-AI-Accelerates-Adversaries-and-Reshapes-the-Attack-Surface
+- SecurityWeek / ComplexDiscovery / Cloud Security Alliance. Busca adicional pelo equivalente a "ameaças a
+  OT" na edição 2026 do ENISA Threat Landscape — sem segunda fonte independente com número equivalente
+  localizada nesta janela. 2026.
+- PostQuantum.com / Hacker News (thread). Reconfirmação (dezembro de 2026) de que o NIST não publicou o
+  rascunho de padrão do HQC (futuro FIPS 207) até o fim de 2026. 2026.
+- Vortex Security / ONS. *Manual de Procedimentos da Operação — Submódulo 5.13, RO-CB.BR.01_Rev.02.pdf*
+  (revisão de 22/3/2023, não relacionada ao ciclo de revisão de 2026). Consultado em 1/1/2027.
+  https://www.ons.org.br//MPO/Documento%20Normativo/4.%20Rotinas%20Operacionais%20-%20SM%205.13/4.1.%20Rotinas%20Gerais/4.1.11.%20Seguran%C3%A7a%20Cibern%C3%A9tica/RO-CB.BR.01_Rev.02.pdf
